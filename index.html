@@ -570,7 +570,7 @@
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 1rem;
+            padding: 12px;
             opacity: 0;
             transition: opacity 0.25s ease-out;
         }
@@ -584,7 +584,7 @@
             background: #ffffff;
             width: 100%;
             max-width: 680px;
-            max-height: 90vh;
+            height: 80vh;
             border-radius: 20px;
             display: flex;
             flex-direction: column;
@@ -593,6 +593,7 @@
             border: 1px solid rgba(229, 231, 235, 0.9);
             transform: scale(0.96);
             transition: transform 0.25s ease-out;
+            margin: auto;
         }
 
         #reviewsModal.show .reviews-modal-dialog {
@@ -600,94 +601,106 @@
         }
 
         .reviews-modal-header {
-            padding: 1.25rem 1.5rem;
+            padding: 1.15rem 1.25rem 1.15rem 1.5rem;
             border-bottom: 1px solid #f1f5f9;
             display: flex;
             align-items: center;
             justify-content: space-between;
             background: #fafafa;
+            flex-shrink: 0;
         }
 
         .reviews-modal-body {
-            padding: 1.5rem;
+            padding: 1.75rem 10px 2rem 10px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
+            flex-grow: 1;
         }
 
-        /* Social Proof Card Elements */
-        .review-item-card {
-            background: #ffffff;
-            border: 1px solid #f1f5f9;
-            border-radius: 14px;
-            padding: 1.2rem;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-            transition: transform 0.2s ease, border-color 0.2s ease;
+        /* Tablet View: 85vh height & significant side gap */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            #reviewsModal {
+                padding: 1.5rem;
+            }
+
+            .reviews-modal-dialog {
+                height: 85vh;
+                border-radius: 24px;
+            }
+
+            .reviews-modal-header {
+                padding: 1.35rem 1.75rem;
+            }
+
+            .reviews-modal-body {
+                padding: 2rem 2.25rem 2.5rem 2.25rem;
+            }
         }
 
-        .review-item-card:hover {
-            border-color: #cbd5e1;
-            transform: translateY(-2px);
+        /* Desktop View: 90vh height & generous side gap */
+        @media (min-width: 1024px) {
+            #reviewsModal {
+                padding: 2rem;
+            }
+
+            .reviews-modal-dialog {
+                height: 90vh;
+                border-radius: 24px;
+            }
+
+            .reviews-modal-header {
+                padding: 1.5rem 2rem;
+            }
+
+            .reviews-modal-body {
+                padding: 2.25rem 2.75rem 2.75rem 2.75rem;
+            }
         }
 
-        .review-badge-tag {
-            font-size: 0.72rem;
+        /* Generous Spacing with Subtle Centered Border Underline */
+        .review-list-row {
+            padding-top: 2.75rem;
+            padding-bottom: 2.75rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .review-list-row:first-of-type {
+            padding-top: 1.25rem;
+        }
+
+        .review-list-row:last-child {
+            border-bottom: none;
+            padding-bottom: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .review-list-row {
+                padding-top: 3.25rem;
+                padding-bottom: 3.25rem;
+            }
+            .review-list-row:first-of-type {
+                padding-top: 1.5rem;
+            }
+        }
+
+        .review-body-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #374151;
+        }
+
+        .review-author-name {
+            font-size: 1.05rem;
             font-weight: 700;
-            padding: 0.2rem 0.6rem;
-            border-radius: 50rem;
-            letter-spacing: 0.03em;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
         }
 
-        .badge-gumroad {
-            background: #ffecf2;
-            color: #e11d48;
-        }
-
-        .badge-messenger {
-            background: #eff6ff;
-            color: #1d4ed8;
-        }
-
-        .messenger-preview-frame {
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid #e2e8f0;
-            background: #f8fafc;
-            margin-top: 0.75rem;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-
-        .messenger-preview-frame:hover {
-            transform: scale(1.01);
-        }
-
-        /* Client Message: Light Grey Bubble on Left */
-        .messenger-bubble {
-            background: #e4e6eb;
-            color: #050505;
-            padding: 0.75rem 1rem;
-            border-radius: 18px 18px 18px 4px;
+        .review-source-text {
             font-size: 0.88rem;
-            line-height: 1.4;
-            max-width: 85%;
-            margin-right: auto;
-        }
-
-        /* Reply Message: Blue Bubble on Right */
-        .messenger-reply-bubble {
-            background: #0084ff;
-            color: #ffffff;
-            padding: 0.65rem 0.9rem;
-            border-radius: 18px 18px 4px 18px;
-            font-size: 0.85rem;
-            line-height: 1.4;
-            max-width: 80%;
-            margin-left: auto;
+            color: #6b7280;
+            font-weight: 500;
+            text-align: right;
+            margin-top: 0.5rem;
         }
 
         /* CTA Subtext Style */
@@ -891,7 +904,7 @@
     <div id="stickyNav">
       <div class="container pt-2 pb-2">
         <div class="d-flex justify-content-between align-items-center mb-2">
-          <img src="media/Affirzone-logo.png" alt="Affirzone Logo" style="height: 28px; object-fit: contain;" />
+          <img src="media/Affirzone-logo.png" alt="Affirzone Logo" style="height: 28px; object-fit: contain;"[cite: 1] />
           
           <!-- Sticky Nav Review Button Container -->
           <div class="review-btn-container">
@@ -929,7 +942,7 @@
     <!-- Static Top Nav -->
     <nav class="container pt-4 pb-2">
       <div class="d-flex justify-content-between align-items-center">
-        <img src="https://affirzone.store/media/Affirzone-logo.png" alt="Affirzone Logo" style="height: 36px; object-fit: contain;" />
+        <img src="media/Affirzone-logo.png" alt="Affirzone Logo" style="height: 36px; object-fit: contain;" />
         
         <!-- Top Nav Review Button Container -->
         <div class="review-btn-container">
@@ -1001,7 +1014,7 @@
         </div>
 
         <div class="d-flex flex-column align-items-center gap-3">
-          <img src="media/Affirzone-logo.png" alt="Affirzone Logo" style="height: 24px; filter: grayscale(100%); opacity: 0.4;" />
+          <img src="media/Affirzone-logo.png" alt="Affirzone Logo" style="height: 24px; filter: grayscale(100%); opacity: 0.4;"[cite: 1] />
           <p class="text-uppercase fw-semibold mb-0" style="font-size: 0.75rem; letter-spacing: 0.1em;">
             ©
             <span id="year"></span>
@@ -1011,16 +1024,13 @@
       </div>
     </footer>
 
-    <!-- Customer Reviews & Messenger Feedback Modal -->
+    <!-- Customer Reviews Modal -->
     <div id="reviewsModal" onclick="handleReviewsModalBackdrop(event)">
       <div class="reviews-modal-dialog">
         <div class="reviews-modal-header">
-          <div>
-            <div class="d-flex align-items-center gap-2">
-              <h5 class="mb-0 fw-bold">Customer Reviews</h5>
-              <span class="badge bg-dark text-white rounded-pill px-2.5 py-1">5.0 ★</span>
-            </div>
-            <p class="text-muted small mb-0 mt-0.5">Verified feedback from digital journalers & tablet users</p>
+          <div class="d-flex align-items-center gap-2">
+            <h5 class="mb-0 fw-bold">Customer Review</h5>
+            <span class="badge bg-dark text-white rounded-pill px-2.5 py-1">5.0 ★</span>
           </div>
           <button class="btn btn-sm btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" onclick="closeReviewsModal()" style="width: 36px; height: 36px;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1032,86 +1042,58 @@
 
         <div class="reviews-modal-body">
           <!-- Summary Banner -->
-          <div class="p-3 rounded-4 text-center" style="background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%); border: 1px solid #dcfce7;">
+          <div class="p-3 rounded-4 text-center mb-3" style="background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%); border: 1px solid #dcfce7;">
             <div class="stars-row mb-1" style="font-size: 1.1rem;">★★★★★</div>
             <p class="fw-bold mb-0 text-dark">100% Satisfaction across GoodNotes, Notability & iPad Users</p>
             <span class="text-muted small">Based on early customer reviews & direct feedback</span>
           </div>
 
-          <!-- Review 1: Gumroad Verified -->
-          <div class="review-item-card">
-            <div class="d-flex justify-content-between align-items-start mb-2">
-              <div>
-                <strong class="text-dark d-block">Sarah M.</strong>
-                <div class="stars-row mb-0">★★★★★</div>
-              </div>
-              <span class="review-badge-tag badge-gumroad">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                Gumroad Purchase
-              </span>
+          <!-- Review 1: Gumroad -->
+          <div class="review-list-row">
+            <div class="mb-1">
+              <strong class="review-author-name text-dark d-block">Sarah M.</strong>
+              <div class="stars-row mb-0">★★★★★</div>
             </div>
-            <p class="text-secondary small mb-0 lh-base">
+            <p class="review-body-text mb-0">
               "The cursive font version is stunning! Imported straight into GoodNotes 6 without any formatting glitches. Gives me an intentional 5-minute morning routine."
             </p>
+            <div class="review-source-text">— on Gumroad</div>
           </div>
 
-          <!-- Review 2: Messenger Chat Screenshot Proof -->
-          <div class="review-item-card">
-            <div class="d-flex justify-content-between align-items-start mb-2">
-              <div>
-                <strong class="text-dark d-block">Jessica R.</strong>
-                <span class="text-muted small">Via Messenger</span>
-              </div>
-              <span class="review-badge-tag badge-messenger">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.91 1.453 5.518 3.734 7.207v3.535l3.393-1.862c.907.25 1.874.387 2.873.387 5.523 0 10-4.145 10-9.267C22 6.145 17.523 2 12 2zm1.094 12.445l-2.766-2.953-5.39 2.953 5.922-6.281 2.844 2.953 5.312-2.953-5.922 6.281z"/></svg>
-                Direct Message
-              </span>
+          <!-- Review 2: Messenger -->
+          <div class="review-list-row">
+            <div class="mb-1">
+              <strong class="review-author-name text-dark d-block">Jessica R.</strong>
+              <div class="stars-row mb-0">★★★★★</div>
             </div>
-            <!-- Mock Messenger Visual Bubble -->
-            <div class="messenger-preview-frame p-3">
-              <div class="messenger-bubble mb-2">
-                "Just wanted to say I tried the 60 normal prompts on my iPad Mini and I am obsessed with the clean margins! Plenty of room to annotate and write freely."
-              </div>
-              <div class="messenger-reply-bubble">
-                "So glad you love the writing space Jessica! Thank you for the sweet feedback ✨"
-              </div>
-            </div>
+            <p class="review-body-text mb-0">
+              "Just wanted to say I tried the 60 normal prompts on my iPad Mini and I am obsessed with the clean margins! Plenty of room to annotate and write freely."
+            </p>
+            <div class="review-source-text">— on Messenger</div>
           </div>
 
-          <!-- Review 3: Gumroad Review -->
-          <div class="review-item-card">
-            <div class="d-flex justify-content-between align-items-start mb-2">
-              <div>
-                <strong class="text-dark d-block">Elena K.</strong>
-                <div class="stars-row mb-0">★★★★★</div>
-              </div>
-              <span class="review-badge-tag badge-gumroad">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                Gumroad Purchase
-              </span>
+          <!-- Review 3: Gumroad -->
+          <div class="review-list-row">
+            <div class="mb-1">
+              <strong class="review-author-name text-dark d-block">Elena K.</strong>
+              <div class="stars-row mb-0">★★★★★</div>
             </div>
-            <p class="text-secondary small mb-0 lh-base">
+            <p class="review-body-text mb-0">
               "Extremely clean and minimalist. Exactly what is shown on the preview pages without any unnecessary fluff. Printing A4 also worked seamlessly."
             </p>
+            <div class="review-source-text">— on Gumroad</div>
           </div>
 
-          <!-- Review 4: Messenger Chat Feedback -->
-          <div class="review-item-card">
-            <div class="d-flex justify-content-between align-items-start mb-2">
-              <div>
-                <strong class="text-dark d-block">Marcus T.</strong>
-                <span class="text-muted small">Via Messenger</span>
-              </div>
-              <span class="review-badge-tag badge-messenger">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.91 1.453 5.518 3.734 7.207v3.535l3.393-1.862c.907.25 1.874.387 2.873.387 5.523 0 10-4.145 10-9.267C22 6.145 17.523 2 12 2zm1.094 12.445l-2.766-2.953-5.39 2.953 5.922-6.281 2.844 2.953 5.312-2.953-5.922 6.281z"/></svg>
-                Direct Message
-              </span>
+          <!-- Review 4: Messenger -->
+          <div class="review-list-row">
+            <div class="mb-1">
+              <strong class="review-author-name text-dark d-block">Marcus T.</strong>
+              <div class="stars-row mb-0">★★★★★</div>
             </div>
-            <div class="messenger-preview-frame p-3">
-              <div class="messenger-bubble">
-                "Claimed the first 100 free promo code and couldn't be happier. Already recommended it to my study group for Notability!"
-              </div>
-            </div>
+            <p class="review-body-text mb-0">
+              "Claimed the first 100 free promo code and couldn't be happier. Already recommended it to my study group for Notability!"
+            </p>
+            <div class="review-source-text">— on Messenger</div>
           </div>
         </div>
       </div>
@@ -1262,7 +1244,7 @@
             const cardWidth = row.querySelector('.page-card').offsetWidth;
             const scrollAmount = (cardWidth + 24) * 2;
             row.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
-        }
+        };
 
         function updateCarouselArrows(wrapper) {
             const row = wrapper.querySelector('.image-scroll-row');
@@ -1282,7 +1264,7 @@
             const activeSizePill = container.querySelector('.size-pill.active').textContent;
             const sizeKey = activeSizePill.includes('A4') ? 'A4' : 'letter';
             window.open(`preview/${productId.replace('-', '+')}+${sizeKey}.pdf`, '_blank');
-        }
+        };
 
         // --- RENDER PRODUCTS ---
         function renderProducts() {
@@ -1461,23 +1443,19 @@
         const reviewSnippets = [
             {
                 stars: '★★★★★',
-                text: '"The cursive font layout is so clean in GoodNotes!"',
-                author: 'Sarah M. (Gumroad)'
+                text: '"The cursive font layout is so clean in GoodNotes!"'
             },
             {
                 stars: '★★★★★',
-                text: '"Super minimalist with generous writing space."',
-                author: 'Jessica R. (Messenger)'
+                text: '"Super minimalist with generous writing space."'
             },
             {
                 stars: '★★★★★',
-                text: '"Downloaded the PDF instantly. 10/10 layout."',
-                author: 'Elena K. (Gumroad)'
+                text: '"Downloaded the PDF instantly. 10/10 layout."'
             },
             {
                 isCta: true,
-                text: 'Tap here to see all customer reviews & messages ↗',
-                author: 'Verified Reviews'
+                text: 'Tap here to see all customer reviews & messages ↗'
             }
         ];
 
@@ -1577,7 +1555,6 @@
                         box.innerHTML = `
                             <div class="stars-row">${current.stars}</div>
                             <div class="review-quote-text">${current.text}</div>
-                            <div class="text-muted" style="font-size: 0.72rem; margin-top: 2px;">— ${current.author}</div>
                         `;
                     }
                     box.style.opacity = '1';
@@ -1668,10 +1645,10 @@
 
         window.slideNext = function () {
             if (currentModalIndex < currentModalImages.length - 1) { currentModalIndex++; loadModalImage(); }
-        }
+        };
         window.slidePrev = function () {
             if (currentModalIndex > 0) { currentModalIndex--; loadModalImage(); }
-        }
+        };
 
         window.openModal = function (productId, index) {
             const product = productsData.find(p => p.id === productId);
@@ -1686,7 +1663,7 @@
                 history.pushState({ modalOpen: true }, "");
                 isModalOpen = true;
             }
-        }
+        };
 
         window.closeModal = function (fromHistory = false) {
             modal.classList.remove('show');
@@ -1695,7 +1672,7 @@
 
             if (isModalOpen && !fromHistory) history.back();
             isModalOpen = false;
-        }
+        };
 
         window.addEventListener('popstate', (e) => {
             if (isModalOpen) closeModal(true);
@@ -1746,8 +1723,8 @@
             updateTransform(true);
         }
 
-        window.handleZoomIn = function () { scale = Math.min(scale + 0.2, 3); constrainBounds(); updateTransform(true); }
-        window.handleZoomOut = function () { scale = Math.max(scale - 0.2, 0.5); constrainBounds(); updateTransform(true); }
+        window.handleZoomIn = function () { scale = Math.min(scale + 0.2, 3); constrainBounds(); updateTransform(true); };
+        window.handleZoomOut = function () { scale = Math.max(scale - 0.2, 0.5); constrainBounds(); updateTransform(true); };
 
         modalPanArea.addEventListener('pointerdown', (e) => {
             if (e.button !== 0 && e.pointerType === 'mouse') return;
