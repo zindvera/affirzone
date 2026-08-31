@@ -1,40 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head> 
-
+  <head>
     <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
+      (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
             t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         })(window, document, "clarity", "script", "xg32oivvqi");
     </script>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Affirzone - Digital Annotation Journals</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
-
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Affirzone - Digital Annotation Journals
+    </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
     <style>
-        :root {
+      :root {
             --brand-green: #1cc191;
             --brand-blue: #1390f0;
             --offer-bg: #f0fdf4;
             --offer-border: #bbf7d0;
             --offer-text: #166534;
+            --star-gold: #f59e0b;
         }
 
         body {
             font-family: 'Inter', sans-serif;
-            /* Brought back to a near-white look with only a very subtle hint of color */
             background: linear-gradient(to bottom right, rgba(239, 246, 255, 0.5), rgba(209, 250, 229, 0.25), rgba(255, 228, 230, 0.35));
             min-height: 100vh;
             color: #111827;
@@ -339,7 +333,6 @@
             border-color: #1f2937 transparent transparent transparent;
         }
 
-        /* New Format Tooltip Styles (Indigo color) */
         .format-tooltip {
             position: absolute;
             bottom: calc(100% + 14px);
@@ -373,8 +366,8 @@
 
         .tooltip-close {
             position: absolute;
-            top: 2px;
-            right: 4px;
+            top: 4px;
+            right: 6px;
             background: none;
             border: none;
             color: #9ca3af;
@@ -385,7 +378,7 @@
         }
 
         .tooltip-close:hover {
-            color: white;
+            color: #111827;
         }
 
         .opacity-0 {
@@ -394,15 +387,307 @@
         }
 
         @keyframes bounceTooltip {
-
-            0%,
-            100% {
+            0%, 100% {
                 transform: translate(-50%, 0);
             }
-
             50% {
                 transform: translate(-50%, -4px);
             }
+        }
+
+        /* --- REVIEWS BUTTON & RESPONSIVE ANCHORED TOOLTIP --- */
+        .review-btn-container {
+            position: relative;
+            display: inline-flex;
+        }
+
+        .review-nav-btn {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 231, 235, 0.9);
+            color: #111827;
+            padding: 0.4rem 0.85rem;
+            border-radius: 50rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .review-nav-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+            background: #ffffff;
+            color: #000;
+        }
+
+        .review-nav-btn .star-icon {
+            color: var(--star-gold);
+            fill: var(--star-gold);
+        }
+
+        .review-nav-btn .review-count-badge {
+            background: #111827;
+            color: white;
+            font-size: 0.72rem;
+            padding: 0.1rem 0.45rem;
+            border-radius: 50rem;
+            font-weight: 700;
+        }
+
+        /* Responsive Light Guided Review Tooltip */
+        .review-smart-tooltip {
+            position: absolute;
+            top: calc(100% + 14px);
+            right: 0;
+            width: 270px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            color: #1f2937;
+            padding: 1rem 1.1rem 0.85rem 1.1rem;
+            border-radius: 16px;
+            font-size: 0.84rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 18px 38px -10px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.9);
+            z-index: 1055;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            transform-origin: top right;
+            cursor: pointer;
+        }
+
+        /* Pointer triangle points at the Review Button */
+        .review-smart-tooltip::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            right: 48px;
+            border-width: 8px;
+            border-style: solid;
+            border-color: transparent transparent #e2e8f0 transparent;
+        }
+
+        .review-smart-tooltip::after {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            right: 49px;
+            border-width: 7px;
+            border-style: solid;
+            border-color: transparent transparent #ffffff transparent;
+        }
+
+        .review-slide-box {
+            min-height: 52px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .stars-row {
+            color: var(--star-gold);
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            line-height: 1;
+            margin-bottom: 0.35rem;
+        }
+
+        .review-quote-text {
+            font-weight: 600;
+            color: #1e293b;
+            line-height: 1.35;
+            font-size: 0.83rem;
+        }
+
+        .review-cta-final {
+            color: var(--brand-blue);
+            font-weight: 700;
+            font-size: 0.85rem;
+            line-height: 1.35;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Light Dot Shift Indicators */
+        .review-dots-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 0.85rem;
+            padding-top: 0.3rem;
+        }
+
+        .review-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .review-dot.active {
+            width: 18px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--brand-green), var(--brand-blue));
+            box-shadow: 0 2px 6px rgba(28, 193, 145, 0.35);
+        }
+
+        /* Footer Prompts Card */
+        .footer-prompts-banner {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(229, 231, 235, 0.8);
+            border-radius: 16px;
+            padding: 1.5rem;
+            max-width: 580px;
+            margin: 0 auto;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .footer-prompts-banner:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- REVIEWS MODAL STYLES --- */
+        #reviewsModal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 1080;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            transition: opacity 0.25s ease-out;
+        }
+
+        #reviewsModal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .reviews-modal-dialog {
+            background: #ffffff;
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            border: 1px solid rgba(229, 231, 235, 0.9);
+            transform: scale(0.96);
+            transition: transform 0.25s ease-out;
+        }
+
+        #reviewsModal.show .reviews-modal-dialog {
+            transform: scale(1);
+        }
+
+        .reviews-modal-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fafafa;
+        }
+
+        .reviews-modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* Social Proof Card Elements */
+        .review-item-card {
+            background: #ffffff;
+            border: 1px solid #f1f5f9;
+            border-radius: 14px;
+            padding: 1.2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .review-item-card:hover {
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+        }
+
+        .review-badge-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 50rem;
+            letter-spacing: 0.03em;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge-gumroad {
+            background: #ffecf2;
+            color: #e11d48;
+        }
+
+        .badge-messenger {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .messenger-preview-frame {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            margin-top: 0.75rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .messenger-preview-frame:hover {
+            transform: scale(1.01);
+        }
+
+        /* Client Message: Light Grey Bubble on Left */
+        .messenger-bubble {
+            background: #e4e6eb;
+            color: #050505;
+            padding: 0.75rem 1rem;
+            border-radius: 18px 18px 18px 4px;
+            font-size: 0.88rem;
+            line-height: 1.4;
+            max-width: 85%;
+            margin-right: auto;
+        }
+
+        /* Reply Message: Blue Bubble on Right */
+        .messenger-reply-bubble {
+            background: #0084ff;
+            color: #ffffff;
+            padding: 0.65rem 0.9rem;
+            border-radius: 18px 18px 4px 18px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            max-width: 80%;
+            margin-left: auto;
         }
 
         /* CTA Subtext Style */
@@ -600,143 +885,284 @@
             }
         }
     </style>
-</head>
-
-<body>
-
+  </head>
+  <body>
     <!-- Sticky Nav -->
     <div id="stickyNav">
-        <div class="container pt-2 pb-2">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-                <img src="https://affirzone.store/media/Affirzone-logo.png" alt="Affirzone Logo"
-                    style="height: 28px; object-fit: contain;">
+      <div class="container pt-2 pb-2">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <img src="media/Affirzone-logo.png" alt="Affirzone Logo" style="height: 28px; object-fit: contain;" />
+          
+          <!-- Sticky Nav Review Button Container -->
+          <div class="review-btn-container">
+            <button class="review-nav-btn" onclick="openReviewsModal()" aria-label="Customer Reviews">
+              <svg class="star-icon" width="14" height="14" viewBox="0 0 24 24">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>Reviews</span>
+              <span class="review-count-badge">5.0 ★</span>
+            </button>
 
-                <a href="prompts.html" target="_blank"
-                    class="text-decoration-none fw-semibold d-flex align-items-center gap-1 text-dark"
-                    style="font-size: 0.95rem;">
-                    <span>Prompts</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                </a>
+            <!-- Sticky Tooltip Clone -->
+            <div id="reviewStickyTooltip" class="review-smart-tooltip opacity-0 d-none" onclick="openReviewsModal()">
+              <button class="tooltip-close" onclick="dismissReviewTooltip(event)" aria-label="Dismiss">&times;</button>
+              <div class="review-slide-box"></div>
+              <div class="review-dots-container">
+                <span class="review-dot active"></span>
+                <span class="review-dot"></span>
+                <span class="review-dot"></span>
+                <span class="review-dot"></span>
+              </div>
             </div>
-            <div class="text-center">
-                <div class="minimalist-offer" style="transform: scale(0.9); transform-origin: top;">
-                    <span>The first 100 people will get the PDF <strong style="color: var(--brand-green);">100%
-                            FREE</strong></span>
-                </div>
-            </div>
+          </div>
         </div>
+        <div class="text-center">
+          <div class="minimalist-offer" style="transform: scale(0.9); transform-origin: top;">
+            <span>The first 100 people will get the PDF
+              <strong style="color: var(--brand-green);">100% FREE</strong>
+            </span>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Static Top Nav -->
     <nav class="container pt-4 pb-2">
-        <div class="d-flex justify-content-between align-items-center">
-            <img src="https://affirzone.store/media/Affirzone-logo.png" alt="Affirzone Logo"
-                style="height: 36px; object-fit: contain;">
+      <div class="d-flex justify-content-between align-items-center">
+        <img src="https://affirzone.store/media/Affirzone-logo.png" alt="Affirzone Logo" style="height: 36px; object-fit: contain;" />
+        
+        <!-- Top Nav Review Button Container -->
+        <div class="review-btn-container">
+          <button class="review-nav-btn" onclick="openReviewsModal()" aria-label="Customer Reviews">
+            <svg class="star-icon" width="15" height="15" viewBox="0 0 24 24">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>Reviews</span>
+            <span class="review-count-badge">5.0 ★</span>
+          </button>
 
-            <a href="prompts.html" target="_blank"
-                class="text-decoration-none fw-semibold d-flex align-items-center gap-1 text-dark">
-                <span>Prompts</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-            </a>
+          <!-- Top Static Tooltip -->
+          <div id="reviewStaticTooltip" class="review-smart-tooltip opacity-0 d-none" onclick="openReviewsModal()">
+            <button class="tooltip-close" onclick="dismissReviewTooltip(event)" aria-label="Dismiss">&times;</button>
+            <div class="review-slide-box"></div>
+            <div class="review-dots-container">
+              <span class="review-dot active"></span>
+              <span class="review-dot"></span>
+              <span class="review-dot"></span>
+              <span class="review-dot"></span>
+            </div>
+          </div>
         </div>
+      </div>
     </nav>
 
     <!-- Header -->
     <header id="mainHeader" class="container text-center py-5 mb-3">
-        <div class="text-center mb-5">
-            <div class="minimalist-offer shadow-sm py-2 px-4">
-                <span>The first 100 people will get the PDF <strong style="color: var(--brand-green);">100%
-                        FREE</strong></span>
-            </div>
+      <div class="text-center mb-5">
+        <div class="minimalist-offer shadow-sm py-2 px-4">
+          <span>The first 100 people will get the PDF
+            <strong style="color: var(--brand-green);">100% FREE</strong>
+          </span>
         </div>
-        <h1 class="hero-title fw-bolder mb-5" style="letter-spacing: -0.02em; line-height: 1.2;">
-            Minimalist Journals for <br class="d-none d-sm-block">
-            <span class="brand-gradient-text mt-2">Digital Annotation</span>
-        </h1>
-        <p class="lead text-secondary mx-auto mb-4 lh-lg"
-            style="max-width: 48rem; font-weight: 500; font-size: 1.15rem;">
-            Beautifully crafted PDF prompts designed to build positivity. Ready to import instantly into
-            <span class="app-highlight px-1">GoodNotes</span>,
-            <span class="app-highlight px-1">Notability</span>,
-            or any
-            <span class="app-highlight px-1">other tablet app</span>.
-        </p>
+      </div>
+      <h1 class="hero-title fw-bolder mb-5" style="letter-spacing: -0.02em; line-height: 1.2;">
+        Minimalist Journals for
+        <br class="d-none d-sm-block" />
+        <span class="brand-gradient-text mt-2">Digital Annotation</span>
+      </h1>
+      <p class="lead text-secondary mx-auto mb-4 lh-lg" style="max-width: 48rem; font-weight: 500; font-size: 1.15rem;">
+        Beautifully crafted PDF prompts designed to build positivity. Ready to import instantly into
+        <span class="app-highlight px-1">GoodNotes</span>,
+        <span class="app-highlight px-1">Notability</span>,
+        or any
+        <span class="app-highlight px-1">other tablet app</span>.
+      </p>
     </header>
 
-    <main id="products-container" class="container pb-5"></main>
+    <main id="products-container" class="container pb-5">
+    </main>
 
-    <footer class="text-center text-muted py-5 mt-5">
-        <div class="d-flex flex-column align-items-center gap-3">
-            <img src="https://affirzone.store/media/Affirzone-logo.png" alt="Affirzone Logo"
-                style="height: 24px; filter: grayscale(100%); opacity: 0.4;">
-            <p class="text-uppercase fw-semibold mb-0" style="font-size: 0.75rem; letter-spacing: 0.1em;">© <span
-                    id="year"></span> Affirzone. All rights reserved.</p>
+    <!-- Footer with Prompts Link -->
+    <footer class="text-center text-muted py-5 mt-5 border-top border-light-subtle">
+      <div class="container">
+        <!-- Prompts Directory Card -->
+        <div class="footer-prompts-banner mb-5 text-start d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+          <div>
+            <h6 class="fw-bold text-dark mb-1">Affirmations & Journal Prompts</h6>
+            <p class="text-secondary small mb-0">Explore our curated collection of free guided prompts and topics designed to bring clarity to your daily routine.</p>
+          </div>
+          <a href="prompts.html" target="_blank" class="btn btn-sm btn-dark rounded-pill fw-semibold px-3 py-2 text-nowrap align-self-start align-self-sm-center d-flex align-items-center gap-1">
+            <span>Browse Prompts</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
         </div>
+
+        <div class="d-flex flex-column align-items-center gap-3">
+          <img src="media/Affirzone-logo.png" alt="Affirzone Logo" style="height: 24px; filter: grayscale(100%); opacity: 0.4;" />
+          <p class="text-uppercase fw-semibold mb-0" style="font-size: 0.75rem; letter-spacing: 0.1em;">
+            ©
+            <span id="year"></span>
+            Affirzone. All rights reserved.
+          </p>
+        </div>
+      </div>
     </footer>
+
+    <!-- Customer Reviews & Messenger Feedback Modal -->
+    <div id="reviewsModal" onclick="handleReviewsModalBackdrop(event)">
+      <div class="reviews-modal-dialog">
+        <div class="reviews-modal-header">
+          <div>
+            <div class="d-flex align-items-center gap-2">
+              <h5 class="mb-0 fw-bold">Customer Reviews</h5>
+              <span class="badge bg-dark text-white rounded-pill px-2.5 py-1">5.0 ★</span>
+            </div>
+            <p class="text-muted small mb-0 mt-0.5">Verified feedback from digital journalers & tablet users</p>
+          </div>
+          <button class="btn btn-sm btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" onclick="closeReviewsModal()" style="width: 36px; height: 36px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="reviews-modal-body">
+          <!-- Summary Banner -->
+          <div class="p-3 rounded-4 text-center" style="background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%); border: 1px solid #dcfce7;">
+            <div class="stars-row mb-1" style="font-size: 1.1rem;">★★★★★</div>
+            <p class="fw-bold mb-0 text-dark">100% Satisfaction across GoodNotes, Notability & iPad Users</p>
+            <span class="text-muted small">Based on early customer reviews & direct feedback</span>
+          </div>
+
+          <!-- Review 1: Gumroad Verified -->
+          <div class="review-item-card">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <strong class="text-dark d-block">Sarah M.</strong>
+                <div class="stars-row mb-0">★★★★★</div>
+              </div>
+              <span class="review-badge-tag badge-gumroad">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                Gumroad Purchase
+              </span>
+            </div>
+            <p class="text-secondary small mb-0 lh-base">
+              "The cursive font version is stunning! Imported straight into GoodNotes 6 without any formatting glitches. Gives me an intentional 5-minute morning routine."
+            </p>
+          </div>
+
+          <!-- Review 2: Messenger Chat Screenshot Proof -->
+          <div class="review-item-card">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <strong class="text-dark d-block">Jessica R.</strong>
+                <span class="text-muted small">Via Messenger</span>
+              </div>
+              <span class="review-badge-tag badge-messenger">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.91 1.453 5.518 3.734 7.207v3.535l3.393-1.862c.907.25 1.874.387 2.873.387 5.523 0 10-4.145 10-9.267C22 6.145 17.523 2 12 2zm1.094 12.445l-2.766-2.953-5.39 2.953 5.922-6.281 2.844 2.953 5.312-2.953-5.922 6.281z"/></svg>
+                Direct Message
+              </span>
+            </div>
+            <!-- Mock Messenger Visual Bubble -->
+            <div class="messenger-preview-frame p-3">
+              <div class="messenger-bubble mb-2">
+                "Just wanted to say I tried the 60 normal prompts on my iPad Mini and I am obsessed with the clean margins! Plenty of room to annotate and write freely."
+              </div>
+              <div class="messenger-reply-bubble">
+                "So glad you love the writing space Jessica! Thank you for the sweet feedback ✨"
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3: Gumroad Review -->
+          <div class="review-item-card">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <strong class="text-dark d-block">Elena K.</strong>
+                <div class="stars-row mb-0">★★★★★</div>
+              </div>
+              <span class="review-badge-tag badge-gumroad">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                Gumroad Purchase
+              </span>
+            </div>
+            <p class="text-secondary small mb-0 lh-base">
+              "Extremely clean and minimalist. Exactly what is shown on the preview pages without any unnecessary fluff. Printing A4 also worked seamlessly."
+            </p>
+          </div>
+
+          <!-- Review 4: Messenger Chat Feedback -->
+          <div class="review-item-card">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <strong class="text-dark d-block">Marcus T.</strong>
+                <span class="text-muted small">Via Messenger</span>
+              </div>
+              <span class="review-badge-tag badge-messenger">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.91 1.453 5.518 3.734 7.207v3.535l3.393-1.862c.907.25 1.874.387 2.873.387 5.523 0 10-4.145 10-9.267C22 6.145 17.523 2 12 2zm1.094 12.445l-2.766-2.953-5.39 2.953 5.922-6.281 2.844 2.953 5.312-2.953-5.922 6.281z"/></svg>
+                Direct Message
+              </span>
+            </div>
+            <div class="messenger-preview-frame p-3">
+              <div class="messenger-bubble">
+                "Claimed the first 100 free promo code and couldn't be happier. Already recommended it to my study group for Notability!"
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Full Image Viewer Modal -->
     <div id="imageModal">
-        <div class="modal-controls">
-            <button class="modal-close-btn" onclick="closeModal()">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-        </div>
-
-        <button id="modalLeftArrow" class="modal-nav-arrow left d-none d-lg-block" onclick="slidePrev()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
+      <div class="modal-controls">
+        <button class="modal-close-btn" onclick="closeModal()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
-        <button id="modalRightArrow" class="modal-nav-arrow right d-none d-lg-block" onclick="slideNext()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
+      </div>
+      <button id="modalLeftArrow" class="modal-nav-arrow left d-none d-lg-block" onclick="slidePrev()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button id="modalRightArrow" class="modal-nav-arrow right d-none d-lg-block" onclick="slideNext()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+      <div class="zoom-dock">
+        <button onclick="handleZoomOut()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
         </button>
-
-        <div class="zoom-dock">
-            <button onclick="handleZoomOut()">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    <line x1="8" y1="11" x2="14" y2="11"></line>
-                </svg>
-            </button>
-            <span id="zoomLevelText" style="width: 48px; text-align: center; font-weight: bold;">100%</span>
-            <button onclick="handleZoomIn()">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    <line x1="11" y1="8" x2="11" y2="14"></line>
-                    <line x1="8" y1="11" x2="14" y2="11"></line>
-                </svg>
-            </button>
-        </div>
-
-        <div id="modalPanArea">
-            <img id="modalImage" src="" alt="Preview Document">
-        </div>
+        <span id="zoomLevelText" style="width: 48px; text-align: center; font-weight: bold;">100%</span>
+        <button onclick="handleZoomIn()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="11" y1="8" x2="11" y2="14"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="modalPanArea">
+        <img id="modalImage" src="" alt="Preview Document" />
+      </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
     <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
+      document.getElementById('year').textContent = new Date().getFullYear();
 
         // --- DATA STRUCTURE ---
         const productsData = [
@@ -869,7 +1295,6 @@
                 const typeClasses = isCursive ? "font-cursive fw-bold text-decoration-underline" : "fw-bolder text-dark";
                 const typeStyle = isCursive ? "text-underline-offset: 6px; text-decoration-thickness: 2px;" : "";
                 
-                // Check if this is a 30-affirmation product
                 const isFreeOffer = product.id.startsWith('30');
 
                 let imagesHtml = '';
@@ -955,7 +1380,7 @@
             // Attach scroll listeners for arrows
             document.querySelectorAll('.image-scroll-row').forEach(row => {
                 row.addEventListener('scroll', () => updateCarouselArrows(row.closest('.scroll-container-wrapper')));
-                updateCarouselArrows(row.closest('.scroll-container-wrapper')); // Init
+                updateCarouselArrows(row.closest('.scroll-container-wrapper'));
             });
 
             initTooltips();
@@ -969,7 +1394,6 @@
             const productCard = document.getElementById(`product-card-${productId}`);
             if (productCard) { productCard.setAttribute('data-size', sizeFormat); }
 
-            // Find the correct product data object using its unique ID
             const product = productsData.find(p => p.id === productId);
             const gumroadLink = document.getElementById(`gumroad-link-${productId}`);
 
@@ -981,7 +1405,6 @@
                 }
             }
         }
-
 
         // --- TOOLTIP LOGIC ---
         function initTooltips() {
@@ -1033,6 +1456,189 @@
                 }
             }
         }
+
+        // --- SMART REVIEW TOOLTIP ANIMATION (TRIGGERED AT 7 SECONDS & SYNCED ACROSS NAVS) ---
+        const reviewSnippets = [
+            {
+                stars: '★★★★★',
+                text: '"The cursive font layout is so clean in GoodNotes!"',
+                author: 'Sarah M. (Gumroad)'
+            },
+            {
+                stars: '★★★★★',
+                text: '"Super minimalist with generous writing space."',
+                author: 'Jessica R. (Messenger)'
+            },
+            {
+                stars: '★★★★★',
+                text: '"Downloaded the PDF instantly. 10/10 layout."',
+                author: 'Elena K. (Gumroad)'
+            },
+            {
+                isCta: true,
+                text: 'Tap here to see all customer reviews & messages ↗',
+                author: 'Verified Reviews'
+            }
+        ];
+
+        let reviewAnimationTimer = null;
+        let reviewStepIndex = 0;
+        let isReviewTooltipActive = false;
+
+        function startReviewTooltipSequence() {
+            if (localStorage.getItem('reviewTooltipDismissed') === 'true') return;
+
+            setTimeout(() => {
+                if (localStorage.getItem('reviewTooltipDismissed') === 'true') return;
+                isReviewTooltipActive = true;
+                syncActiveReviewTooltip();
+                runReviewSlideStep();
+            }, 7000);
+        }
+
+        function syncActiveReviewTooltip() {
+            if (!isReviewTooltipActive) return;
+            const stickyNav = document.getElementById('stickyNav');
+            const isStickyVisible = stickyNav && stickyNav.classList.contains('visible');
+
+            const staticTip = document.getElementById('reviewStaticTooltip');
+            const stickyTip = document.getElementById('reviewStickyTooltip');
+
+            if (isStickyVisible) {
+                if (staticTip) {
+                    staticTip.classList.add('opacity-0');
+                    staticTip.classList.add('d-none');
+                }
+                if (stickyTip) {
+                    stickyTip.classList.remove('d-none');
+                    setTimeout(() => stickyTip.classList.remove('opacity-0'), 20);
+                }
+            } else {
+                if (stickyTip) {
+                    stickyTip.classList.add('opacity-0');
+                    stickyTip.classList.add('d-none');
+                }
+                if (staticTip) {
+                    staticTip.classList.remove('d-none');
+                    setTimeout(() => staticTip.classList.remove('opacity-0'), 20);
+                }
+            }
+        }
+
+        function updateReviewDots(activeIndex) {
+            document.querySelectorAll('.review-dots-container').forEach(container => {
+                const dots = container.querySelectorAll('.review-dot');
+                dots.forEach((dot, idx) => {
+                    if (idx === activeIndex) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            });
+        }
+
+        function runReviewSlideStep() {
+            if (!isReviewTooltipActive) return;
+
+            const staticTip = document.getElementById('reviewStaticTooltip');
+            const stickyTip = document.getElementById('reviewStickyTooltip');
+
+            if (reviewStepIndex >= reviewSnippets.length) {
+                if (staticTip) staticTip.classList.add('opacity-0');
+                if (stickyTip) stickyTip.classList.add('opacity-0');
+                setTimeout(() => {
+                    if (staticTip) staticTip.classList.add('d-none');
+                    if (stickyTip) stickyTip.classList.add('d-none');
+                    isReviewTooltipActive = false;
+                    localStorage.setItem('reviewTooltipDismissed', 'true');
+                }, 500);
+                return;
+            }
+
+            const currentIdx = reviewStepIndex;
+            const current = reviewSnippets[currentIdx];
+
+            const slideBoxes = document.querySelectorAll('.review-slide-box');
+            slideBoxes.forEach(box => {
+                box.style.opacity = '0';
+                box.style.transform = 'translateY(4px)';
+            });
+
+            setTimeout(() => {
+                slideBoxes.forEach(box => {
+                    if (current.isCta) {
+                        box.innerHTML = `
+                            <div class="review-cta-final">
+                                <span>${current.text}</span>
+                            </div>
+                        `;
+                    } else {
+                        box.innerHTML = `
+                            <div class="stars-row">${current.stars}</div>
+                            <div class="review-quote-text">${current.text}</div>
+                            <div class="text-muted" style="font-size: 0.72rem; margin-top: 2px;">— ${current.author}</div>
+                        `;
+                    }
+                    box.style.opacity = '1';
+                    box.style.transform = 'translateY(0)';
+                });
+
+                updateReviewDots(currentIdx);
+
+                reviewStepIndex++;
+                const duration = current.isCta ? 3200 : 2200;
+                reviewAnimationTimer = setTimeout(runReviewSlideStep, duration);
+            }, 250);
+        }
+
+        window.dismissReviewTooltip = function(e) {
+            if (e) e.stopPropagation();
+            isReviewTooltipActive = false;
+            clearTimeout(reviewAnimationTimer);
+            
+            const staticTip = document.getElementById('reviewStaticTooltip');
+            const stickyTip = document.getElementById('reviewStickyTooltip');
+
+            if (staticTip) {
+                staticTip.classList.add('opacity-0');
+                setTimeout(() => staticTip.classList.add('d-none'), 400);
+            }
+            if (stickyTip) {
+                stickyTip.classList.add('opacity-0');
+                setTimeout(() => stickyTip.classList.add('d-none'), 400);
+            }
+            localStorage.setItem('reviewTooltipDismissed', 'true');
+        };
+
+        // --- REVIEWS MODAL LOGIC ---
+        const reviewsModal = document.getElementById('reviewsModal');
+        let isReviewsModalOpen = false;
+
+        window.openReviewsModal = function() {
+            dismissReviewTooltip();
+            reviewsModal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            if (!isReviewsModalOpen) {
+                history.pushState({ reviewsModalOpen: true }, "");
+                isReviewsModalOpen = true;
+            }
+        };
+
+        window.closeReviewsModal = function(fromHistory = false) {
+            reviewsModal.classList.remove('show');
+            document.body.style.overflow = '';
+            if (isReviewsModalOpen && !fromHistory) {
+                history.back();
+            }
+            isReviewsModalOpen = false;
+        };
+
+        window.handleReviewsModalBackdrop = function(e) {
+            if (e.target === reviewsModal) {
+                closeReviewsModal();
+            }
+        };
 
         // --- MODAL, ZOOM & PANNING LOGIC ---
         const modal = document.getElementById('imageModal');
@@ -1093,6 +1699,14 @@
 
         window.addEventListener('popstate', (e) => {
             if (isModalOpen) closeModal(true);
+            if (isReviewsModalOpen || reviewsModal.classList.contains('show')) closeReviewsModal(true);
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (reviewsModal.classList.contains('show')) closeReviewsModal();
+                if (modal.classList.contains('show')) closeModal();
+            }
         });
 
         function updateTransform(smooth = false) {
@@ -1200,12 +1814,18 @@
         const mainHeader = document.getElementById('mainHeader');
         window.addEventListener('scroll', () => {
             const headerRect = mainHeader.getBoundingClientRect();
-            stickyNav.classList.toggle('visible', headerRect.bottom < -50);
+            const shouldBeVisible = headerRect.bottom < -50;
+            const wasVisible = stickyNav.classList.contains('visible');
+            
+            stickyNav.classList.toggle('visible', shouldBeVisible);
+
+            if (shouldBeVisible !== wasVisible) {
+                syncActiveReviewTooltip();
+            }
         });
 
         renderProducts();
-
+        startReviewTooltipSequence();
     </script>
-</body>
-
+  </body>
 </html>
