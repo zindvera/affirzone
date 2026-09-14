@@ -23,9 +23,6 @@
       :root {
             --brand-green: #1cc191;
             --brand-blue: #1390f0;
-            --offer-bg: #f0fdf4;
-            --offer-border: #bbf7d0;
-            --offer-text: #166534;
             --star-gold: #f59e0b;
         }
 
@@ -59,23 +56,6 @@
             background: linear-gradient(90deg, var(--brand-green), var(--brand-blue));
             border-radius: 2px;
             opacity: 0.25;
-        }
-
-        .minimalist-offer {
-            background-color: var(--offer-bg);
-            border: 1px solid var(--offer-border);
-            color: var(--offer-text);
-            max-width: max-content;
-            margin: 0 auto;
-            border-radius: 50rem;
-            padding: 0.5rem 1.25rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            font-weight: 500;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
-            letter-spacing: 0.01em;
         }
 
         #stickyNav {
@@ -197,7 +177,6 @@
             pointer-events: none;
         }
 
-        /* Responsive Sizing Rules */
         @media (max-width: 767px) {
             .image-scroll-row {
                 gap: 1rem;
@@ -236,7 +215,6 @@
             }
         }
 
-        /* Desktop Scroll Arrows */
         .scroll-arrow {
             position: absolute;
             top: 50%;
@@ -269,7 +247,6 @@
             right: -1.5rem;
         }
 
-        /* Custom Size Pills */
         .size-pills {
             position: relative;
             display: inline-flex;
@@ -297,7 +274,6 @@
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
         }
 
-        /* Tooltip Styles */
         .preview-btn-wrapper {
             position: relative;
             display: flex;
@@ -397,7 +373,6 @@
             }
         }
 
-        /* --- REVIEWS BUTTON & RESPONSIVE ANCHORED TOOLTIP --- */
         .review-btn-container {
             position: relative;
             display: inline-flex;
@@ -443,12 +418,11 @@
             font-weight: 700;
         }
 
-        /* Responsive Light Guided Review Tooltip */
         .review-smart-tooltip {
             position: absolute;
             top: calc(100% + 14px);
             right: 0;
-            width: 270px;
+            width: 280px;
             background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
@@ -464,7 +438,6 @@
             cursor: pointer;
         }
 
-        /* Pointer triangle points at the Review Button */
         .review-smart-tooltip::before {
             content: '';
             position: absolute;
@@ -518,7 +491,6 @@
             gap: 4px;
         }
 
-        /* Light Dot Shift Indicators */
         .review-dots-container {
             display: flex;
             align-items: center;
@@ -543,7 +515,6 @@
             box-shadow: 0 2px 6px rgba(28, 193, 145, 0.35);
         }
 
-        /* Footer Prompts Card */
         .footer-prompts-banner {
             background: rgba(255, 255, 255, 0.7);
             backdrop-filter: blur(8px);
@@ -561,7 +532,6 @@
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
         }
 
-        /* --- REVIEWS MODAL STYLES --- */
         #reviewsModal {
             position: fixed;
             inset: 0;
@@ -639,7 +609,6 @@
             flex-grow: 1;
         }
 
-        /* Tablet View: 85vh height & significant side gap */
         @media (min-width: 768px) and (max-width: 1023px) {
             #reviewsModal {
                 padding: 1.5rem;
@@ -659,7 +628,6 @@
             }
         }
 
-        /* Desktop View: 90vh height & generous side gap */
         @media (min-width: 1024px) {
             #reviewsModal {
                 padding: 2rem;
@@ -679,10 +647,9 @@
             }
         }
 
-        /* Generous Spacing with Subtle Centered Border Underline */
         .review-list-row {
-            padding-top: 2.75rem;
-            padding-bottom: 2.75rem;
+            padding-top: 1.75rem;
+            padding-bottom: 1.75rem;
             border-bottom: 1px solid #e2e8f0;
         }
 
@@ -697,8 +664,8 @@
 
         @media (min-width: 768px) {
             .review-list-row {
-                padding-top: 3.25rem;
-                padding-bottom: 3.25rem;
+                padding-top: 2.25rem;
+                padding-bottom: 2.25rem;
             }
             .review-list-row:first-of-type {
                 padding-top: 1.5rem;
@@ -706,7 +673,7 @@
         }
 
         .review-body-text {
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             line-height: 1.6;
             color: #374151;
         }
@@ -724,7 +691,6 @@
             margin-top: 0.5rem;
         }
 
-        /* CTA Subtext Style */
         .cta-subtext {
             font-size: 0.8rem;
             font-weight: 600;
@@ -734,7 +700,6 @@
             margin-top: 1rem;
         }
 
-        /* Modal Styles */
         #imageModal {
             position: fixed;
             inset: 0;
@@ -868,18 +833,12 @@
             transform-origin: center center;
         }
 
-        /* --- Breakpoints --- */
         .app-highlight {
             font-size: 1.1rem;
         }
 
         .hero-title {
             font-size: 2.25rem;
-        }
-
-        .minimalist-offer {
-            font-size: 0.8rem;
-            padding: 0.4rem 1rem;
         }
 
         .cta-price {
@@ -893,11 +852,6 @@
 
             .hero-title {
                 font-size: 3.5rem;
-            }
-
-            .minimalist-offer {
-                font-size: 0.95rem;
-                padding: 0.5rem 1.5rem;
             }
 
             .cta-price {
@@ -923,13 +877,12 @@
   <body>
     <!-- Sticky Nav -->
     <div id="stickyNav">
-      <div class="container pt-2 pb-2">
-        <div class="d-flex justify-content-between align-items-center mb-2">
+      <div class="container py-2">
+        <div class="d-flex justify-content-between align-items-center">
           <img src="media/Affirzone-logo.png" alt="Affirzone Logo" style="height: 28px; object-fit: contain;" />
           
-          <!-- Sticky Nav Review Button Container -->
           <div class="review-btn-container">
-            <button class="review-nav-btn" onclick="openReviewsModal()" aria-label="Customer Reviews">
+            <button class="review-nav-btn" onclick="openReviewsModal()" aria-label="Customer Feedback">
               <svg class="star-icon" width="14" height="14" viewBox="0 0 24 24">
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
               </svg>
@@ -937,7 +890,6 @@
               <span class="review-count-badge">5.0 ★</span>
             </button>
 
-            <!-- Sticky Tooltip Clone -->
             <div id="reviewStickyTooltip" class="review-smart-tooltip opacity-0 d-none" onclick="openReviewsModal()">
               <button class="tooltip-close" onclick="dismissReviewTooltip(event)" aria-label="Dismiss">&times;</button>
               <div class="review-slide-box"></div>
@@ -950,13 +902,6 @@
             </div>
           </div>
         </div>
-        <div class="text-center">
-          <div class="minimalist-offer" style="transform: scale(0.9); transform-origin: top;">
-            <span>The first 100 people will get the PDF
-              <strong style="color: var(--brand-green);">100% FREE</strong>
-            </span>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -965,9 +910,8 @@
       <div class="d-flex justify-content-between align-items-center">
         <img src="media/Affirzone-logo.png" alt="Affirzone Logo" style="height: 36px; object-fit: contain;" />
         
-        <!-- Top Nav Review Button Container -->
         <div class="review-btn-container">
-          <button class="review-nav-btn" onclick="openReviewsModal()" aria-label="Customer Reviews">
+          <button class="review-nav-btn" onclick="openReviewsModal()" aria-label="Customer Feedback">
             <svg class="star-icon" width="15" height="15" viewBox="0 0 24 24">
               <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
             </svg>
@@ -975,7 +919,6 @@
             <span class="review-count-badge">5.0 ★</span>
           </button>
 
-          <!-- Top Static Tooltip -->
           <div id="reviewStaticTooltip" class="review-smart-tooltip opacity-0 d-none" onclick="openReviewsModal()">
             <button class="tooltip-close" onclick="dismissReviewTooltip(event)" aria-label="Dismiss">&times;</button>
             <div class="review-slide-box"></div>
@@ -992,13 +935,6 @@
 
     <!-- Header -->
     <header id="mainHeader" class="container text-center py-5 mb-3">
-      <div class="text-center mb-5">
-        <div class="minimalist-offer shadow-sm py-2 px-4">
-          <span>The first 100 people will get the PDF
-            <strong style="color: var(--brand-green);">100% FREE</strong>
-          </span>
-        </div>
-      </div>
       <h1 class="hero-title fw-bolder mb-5" style="letter-spacing: -0.02em; line-height: 1.2;">
         Minimalist Journals for
         <br class="d-none d-sm-block" />
@@ -1019,7 +955,6 @@
     <!-- Footer with Prompts Link -->
     <footer class="text-center text-muted py-5 mt-5 border-top border-light-subtle">
       <div class="container">
-        <!-- Prompts Directory Card -->
         <div class="footer-prompts-banner mb-5 text-start d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
           <div>
             <h6 class="fw-bold text-dark mb-1">Affirmations & Journal Prompts</h6>
@@ -1050,8 +985,8 @@
       <div class="reviews-modal-dialog">
         <div class="reviews-modal-header">
           <div class="d-flex align-items-center gap-2">
-            <h5 class="mb-0 fw-bold">Customer Review</h5>
-            <span class="badge bg-dark text-white rounded-pill px-2.5 py-1">5.0 ★</span>
+            <h5 class="mb-0 fw-bold">Customer Feedback</h5>
+            <span class="badge bg-dark text-white rounded-pill px-2.5 py-1">Ratings & Messages</span>
           </div>
           <button class="modal-close-btn-lg" onclick="closeReviewsModal()" aria-label="Close modal">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1062,57 +997,102 @@
         </div>
 
         <div class="reviews-modal-body">
-          <!-- Summary Banner -->
           <div class="p-3 rounded-4 text-center mb-3" style="background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%); border: 1px solid #dcfce7;">
-            <div class="stars-row mb-1" style="font-size: 1.1rem;">★★★★★</div>
-            <p class="fw-bold mb-0 text-dark">100% Satisfaction across GoodNotes, Notability & iPad Users</p>
-            <span class="text-muted small">Based on early customer reviews & direct feedback</span>
+            <p class="fw-bold mb-0 text-dark">Real Feedback Across Gumroad & Messenger</p>
+            <span class="text-muted small">Honest 5-star ratings and direct message feedback from verified users</span>
           </div>
 
-          <!-- Review 1: Gumroad -->
+          <!-- 1: Eileen (Messenger) -->
           <div class="review-list-row">
             <div class="mb-1">
-              <strong class="review-author-name text-dark d-block">Sarah M.</strong>
-              <div class="stars-row mb-0">★★★★★</div>
+              <strong class="review-author-name text-dark d-block">Eileen</strong>
             </div>
             <p class="review-body-text mb-0">
-              "The cursive font version is stunning! Imported straight into GoodNotes 6 without any formatting glitches. Gives me an intentional 5-minute morning routine."
-            </p>
-            <div class="review-source-text">— on Gumroad</div>
-          </div>
-
-          <!-- Review 2: Messenger -->
-          <div class="review-list-row">
-            <div class="mb-1">
-              <strong class="review-author-name text-dark d-block">Jessica R.</strong>
-              <div class="stars-row mb-0">★★★★★</div>
-            </div>
-            <p class="review-body-text mb-0">
-              "Just wanted to say I tried the 60 normal prompts on my iPad Mini and I am obsessed with the clean margins! Plenty of room to annotate and write freely."
+              "I thought the planner was very well thought out and very minimalist in keeping with the simplicity of life."
             </p>
             <div class="review-source-text">— on Messenger</div>
           </div>
 
-          <!-- Review 3: Gumroad -->
+          <!-- 2: Amalina (Messenger) -->
           <div class="review-list-row">
             <div class="mb-1">
-              <strong class="review-author-name text-dark d-block">Elena K.</strong>
-              <div class="stars-row mb-0">★★★★★</div>
+              <strong class="review-author-name text-dark d-block">Amalina</strong>
             </div>
             <p class="review-body-text mb-0">
-              "Extremely clean and minimalist. Exactly what is shown on the preview pages without any unnecessary fluff. Printing A4 also worked seamlessly."
+              "I like it very much. Very minimalist as I love and I will use it for my journal."
             </p>
+            <div class="review-source-text">— on Messenger</div>
+          </div>
+
+          <!-- 3: Schuster (Gumroad) -->
+          <div class="review-list-row">
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <strong class="review-author-name text-dark">Schuster</strong>
+              <div class="stars-row mb-0">★★★★★</div>
+            </div>
+            <p class="review-body-text mb-0">Schuster left a 5-star rating on Gumroad</p>
             <div class="review-source-text">— on Gumroad</div>
           </div>
 
-          <!-- Review 4: Messenger -->
+          <!-- 4: Megan (Messenger) -->
           <div class="review-list-row">
             <div class="mb-1">
-              <strong class="review-author-name text-dark d-block">Marcus T.</strong>
-              <div class="stars-row mb-0">★★★★★</div>
+              <strong class="review-author-name text-dark d-block">Megan</strong>
             </div>
             <p class="review-body-text mb-0">
-              "Claimed the first 100 free promo code and couldn't be happier. Already recommended it to my study group for Notability!"
+              "The journal is nice. The setup and navigation is simple, and I like the affirmations"
+            </p>
+            <div class="review-source-text">— on Messenger</div>
+          </div>
+
+          <!-- 5: Johani (Gumroad) -->
+          <div class="review-list-row">
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <strong class="review-author-name text-dark">Johani</strong>
+              <div class="stars-row mb-0">★★★★★</div>
+            </div>
+            <p class="review-body-text mb-0">Johani left a 5-star rating on Gumroad</p>
+            <div class="review-source-text">— on Gumroad</div>
+          </div>
+
+          <!-- 6: Gale (Gumroad) -->
+          <div class="review-list-row">
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <strong class="review-author-name text-dark">Gale</strong>
+              <div class="stars-row mb-0">★★★★★</div>
+            </div>
+            <p class="review-body-text mb-0">Gale left a 5-star rating on Gumroad</p>
+            <div class="review-source-text">— on Gumroad</div>
+          </div>
+
+          <!-- 7: Laura (Messenger) -->
+          <div class="review-list-row">
+            <div class="mb-1">
+              <strong class="review-author-name text-dark d-block">Laura</strong>
+            </div>
+            <p class="review-body-text mb-0">
+              "I love it"
+            </p>
+            <div class="review-source-text">— on Messenger</div>
+          </div>
+
+          <!-- 8: Hamdlina (Gumroad) -->
+          <div class="review-list-row">
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <strong class="review-author-name text-dark">Hamdlina</strong>
+              <div class="stars-row mb-0">★★★★★</div>
+            </div>
+            <p class="review-body-text mb-0">Hamdlina left a 5-star rating on Gumroad</p>
+            <div class="review-source-text">— on Gumroad</div>
+          </div>
+
+          <!-- 9: Sheree (Messenger) -->
+          <div class="review-list-row">
+            <div class="mb-1">
+              <strong class="review-author-name text-dark d-block">Sheree</strong>
+            </div>
+            <p class="review-body-text mb-0">
+              "It's great thanks"
             </p>
             <div class="review-source-text">— on Messenger</div>
           </div>
@@ -1167,7 +1147,6 @@
     <script>
       document.getElementById('year').textContent = new Date().getFullYear();
 
-        // --- DATA STRUCTURE ---
         const productsData = [
             {
                 id: '30-cursive',
@@ -1176,8 +1155,8 @@
                 type: 'Cursive',
                 titleSuffix: 'Affirmations & Journal Prompts PDF',
                 price: 2.99,
-                linkLetter: 'https://affirzone.gumroad.com/l/30-affirmations-journal-cursive-minimalist-black-letter-pdf/FIRST100',
-                linkA4: 'https://affirzone.gumroad.com/l/30-affirmations-journal-cursive-minimalist-black-A4-pdf/FIRST100',
+                linkLetter: 'https://affirzone.gumroad.com/l/30-affirmations-journal-cursive-minimalist-black-letter-pdf',
+                linkA4: 'https://affirzone.gumroad.com/l/30-affirmations-journal-cursive-minimalist-black-A4-pdf',
                 pages: ['media/journal/30 cursive/01-Journal-Cover.png', 'media/journal/30 cursive/02-Prompt-Showcase.png', 'media/journal/30 cursive/03-Writing-Space-Zoom.png', 'media/journal/30 cursive/04-Categories-Fan.png', 'media/journal/30 cursive/07-Complete-Bundle-Showcase.png', 'media/journal/30 cursive/08-App-Compatibility.png', 'media/journal/30 cursive/05-When-to-Use.png', 'media/journal/30 cursive/06-How-to-Use.png']
             },
             {
@@ -1187,8 +1166,8 @@
                 type: 'Normal',
                 titleSuffix: 'Affirmations & Journal Prompts PDF',
                 price: 2.99,
-                linkLetter: 'https://affirzone.gumroad.com/l/30-affirmations-journal-minimalist-black-letter-pdf/FIRST100',
-                linkA4: 'https://affirzone.gumroad.com/l/30-affirmations-journal-minimalist-black-A4-pdf/FIRST100',
+                linkLetter: 'https://affirzone.gumroad.com/l/30-affirmations-journal-minimalist-black-letter-pdf',
+                linkA4: 'https://affirzone.gumroad.com/l/30-affirmations-journal-minimalist-black-A4-pdf',
                 pages: ['media/journal/30 normal/01-Journal-Cover.png', 'media/journal/30 normal/02-Prompt-Showcase.png', 'media/journal/30 normal/03-Writing-Space-Zoom.png', 'media/journal/30 normal/04-Categories-Fan.png', 'media/journal/30 normal/07-Complete-Bundle-Showcase.png', 'media/journal/30 normal/08-App-Compatibility.png', 'media/journal/30 normal/05-When-to-Use.png', 'media/journal/30 normal/06-How-to-Use.png']
             },
             {
@@ -1237,7 +1216,6 @@
             }
         ];
 
-        // --- URL LOGIC ---
         function getSortedProducts() {
             let sorted = [...productsData];
             const urlParams = new URLSearchParams(window.location.search);
@@ -1258,7 +1236,6 @@
             return sorted;
         }
 
-        // --- CAROUSEL LOGIC (MAIN PAGE) ---
         window.scrollCarousel = function (btn, direction) {
             const wrapper = btn.closest('.scroll-container-wrapper');
             const row = wrapper.querySelector('.image-scroll-row');
@@ -1279,7 +1256,6 @@
             else rightBtn.classList.remove('opacity-0', 'pe-none');
         }
 
-        // --- PDF PREVIEW ---
         window.openPreview = function (productId, btnElement) {
             const container = btnElement.closest('.py-5');
             const activeSizePill = container.querySelector('.size-pill.active').textContent;
@@ -1287,7 +1263,6 @@
             window.open(`preview/${productId.replace('-', '+')}+${sizeKey}.pdf`, '_blank');
         };
 
-        // --- RENDER PRODUCTS ---
         function renderProducts() {
             const container = document.getElementById('products-container');
             const products = getSortedProducts();
@@ -1297,8 +1272,6 @@
                 const isCursive = product.type === 'Cursive';
                 const typeClasses = isCursive ? "font-cursive fw-bold text-decoration-underline" : "fw-bolder text-dark";
                 const typeStyle = isCursive ? "text-underline-offset: 6px; text-decoration-thickness: 2px;" : "";
-                
-                const isFreeOffer = product.id.startsWith('30');
 
                 let imagesHtml = '';
                 product.pages.forEach((imgUrl, iIndex) => {
@@ -1335,26 +1308,13 @@
                                 </div>
                             </div>
                             
-                            <!-- MAIN BUTTON CARD -->
                             <div class="bg-glass rounded-4 p-3 p-md-5 mx-3 mx-md-0 d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 gap-md-5">
-                                
-                                <!-- DYNAMIC PRICING BLOCK -->
-                                ${isFreeOffer ? `
-                                <div class="text-center text-md-end d-flex flex-column align-items-center align-items-md-end">
-                                    <span class="text-uppercase fw-bold text-muted mb-1" style="font-size: 11px; letter-spacing: 1px;">Launch Offer</span>
-                                    <div class="d-flex align-items-center gap-3">
-                                        <span class="cta-price text-secondary fw-bolder text-decoration-line-through opacity-75">$${product.price}</span>
-                                        <span class="display-5 fw-black text-dark lh-1">FREE</span>
-                                    </div>
-                                </div>
-                                ` : `
                                 <div class="text-center text-md-end d-flex flex-column align-items-center align-items-md-end">
                                     <span class="text-uppercase fw-bold text-muted mb-1" style="font-size: 11px; letter-spacing: 1px;">Instant Download</span>
                                     <div class="d-flex align-items-center gap-3">
                                         <span class="display-5 fw-black text-dark lh-1">$${product.price}</span>
                                     </div>
                                 </div>
-                                `}
 
                                 <div class="d-none d-md-block border-end border-2" style="height: 50px; border-color: rgba(0,0,0,0.05) !important;"></div>
                                 <div class="d-flex gap-2 gap-md-3 w-100 justify-content-center" style="max-width: 400px;">
@@ -1365,12 +1325,11 @@
                                         ${pIndex === 0 ? `<div id="preview-tooltip" class="custom-tooltip opacity-0 d-none"><button class="tooltip-close" aria-label="Dismiss">&times;</button><div class="pt-1 pb-1">Take a peek inside the PDF before downloading!</div></div>` : ''}
                                     </div>
                                     <a id="gumroad-link-${product.id}" href="${product.linkLetter}" target="_blank" class="btn btn-dark fw-bold py-2 py-md-3 px-2 px-md-4 flex-grow-1 d-flex align-items-center justify-content-center gap-2 text-nowrap">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Get PDF
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></polyline><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Get PDF
                                     </a>
                                 </div>
                             </div>
                             
-                            <!-- CENTERED SUB-TEXT DIRECTLY UNDER THE CONTAINER CARD -->
                             <div class="text-center cta-subtext">
                                 Available on Gumroad
                             </div>
@@ -1380,7 +1339,6 @@
             });
             container.innerHTML = htmlContent;
 
-            // Attach scroll listeners for arrows
             document.querySelectorAll('.image-scroll-row').forEach(row => {
                 row.addEventListener('scroll', () => updateCarouselArrows(row.closest('.scroll-container-wrapper')));
                 updateCarouselArrows(row.closest('.scroll-container-wrapper'));
@@ -1390,7 +1348,6 @@
             initFirstTimeScrollPeek();
         }
 
-        // --- FIRST TIME SCROLL PEEK INSTRUCTION ---
         function initFirstTimeScrollPeek() {
             if (localStorage.getItem('firstTimePeekSeen') === 'true') return;
 
@@ -1413,14 +1370,12 @@
                     const visibleHeight = Math.max(0, visibleBottom - visibleTop);
                     const visibilityRatio = visibleHeight / rect.height;
 
-                    // When at least 80% of the product carousel is inside viewport
                     if (visibilityRatio >= 0.8) {
                         if (peekTimer) clearTimeout(peekTimer);
 
                         peekTimer = setTimeout(() => {
                             if (hasTriggered || localStorage.getItem('firstTimePeekSeen') === 'true') return;
 
-                            // Re-verify visibility after 1-second pause
                             const checkRect = wrapper.getBoundingClientRect();
                             const checkTop = Math.max(0, checkRect.top);
                             const checkBottom = Math.min(vHeight, checkRect.bottom);
@@ -1431,7 +1386,6 @@
                                 localStorage.setItem('firstTimePeekSeen', 'true');
                                 window.removeEventListener('scroll', handleScrollIdle);
 
-                                // Temporarily disable scroll-snap for fluid peek animation
                                 row.style.scrollSnapType = 'none';
                                 row.style.transition = 'scroll-left 0.4s ease';
 
@@ -1490,9 +1444,7 @@
             }
         }
 
-        // --- TOOLTIP LOGIC ---
         function initTooltips() {
-            // Preview Tooltip
             if (localStorage.getItem('previewTooltipDismissed') !== 'true') {
                 const previewTooltip = document.getElementById('preview-tooltip');
                 if (previewTooltip) {
@@ -1516,7 +1468,6 @@
                 }
             }
 
-            // Format Tooltip
             if (localStorage.getItem('formatTooltipDismissed') !== 'true') {
                 const formatTooltip = document.getElementById('format-tooltip');
                 if (formatTooltip) {
@@ -1541,23 +1492,27 @@
             }
         }
 
-        // --- SMART REVIEW TOOLTIP ANIMATION (TRIGGERED AT 7 SECONDS & SYNCED ACROSS NAVS) ---
         const reviewSnippets = [
             {
-                stars: '★★★★★',
-                text: '"The cursive font layout is so clean in GoodNotes!"'
+                showStars: false,
+                text: '"I thought the planner was very well thought out and very minimalist in keeping with the simplicity of life."'
             },
             {
-                stars: '★★★★★',
-                text: '"Super minimalist with generous writing space."'
+                showStars: false,
+                text: '"I like it very much. Very minimalist as I love and I will use it for my journal."'
             },
             {
+                showStars: true,
                 stars: '★★★★★',
-                text: '"Downloaded the PDF instantly. 10/10 layout."'
+                text: 'Schuster left a 5-star rating on Gumroad'
+            },
+            {
+                showStars: false,
+                text: '"The journal is nice. The setup and navigation is simple, and I like the affirmations"'
             },
             {
                 isCta: true,
-                text: 'Tap here to see all customer reviews & messages ↗'
+                text: 'Tap here to see all customer reviews & ratings ↗'
             }
         ];
 
@@ -1653,9 +1608,13 @@
                                 <span>${current.text}</span>
                             </div>
                         `;
-                    } else {
+                    } else if (current.showStars) {
                         box.innerHTML = `
                             <div class="stars-row">${current.stars}</div>
+                            <div class="review-quote-text">${current.text}</div>
+                        `;
+                    } else {
+                        box.innerHTML = `
                             <div class="review-quote-text">${current.text}</div>
                         `;
                     }
@@ -1666,7 +1625,7 @@
                 updateReviewDots(currentIdx);
 
                 reviewStepIndex++;
-                const duration = current.isCta ? 3200 : 2200;
+                const duration = current.isCta ? 3200 : 2500;
                 reviewAnimationTimer = setTimeout(runReviewSlideStep, duration);
             }, 250);
         }
@@ -1690,7 +1649,6 @@
             localStorage.setItem('reviewTooltipDismissed', 'true');
         };
 
-        // --- REVIEWS MODAL LOGIC ---
         const reviewsModal = document.getElementById('reviewsModal');
         let isReviewsModalOpen = false;
 
@@ -1719,7 +1677,6 @@
             }
         };
 
-        // --- MODAL, ZOOM & PANNING LOGIC ---
         const modal = document.getElementById('imageModal');
         const modalImage = document.getElementById('modalImage');
         const zoomLevelText = document.getElementById('zoomLevelText');
