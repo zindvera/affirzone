@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Affirzone — Minimalist Pinterest Pin Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html-to-image for exact 1:1 DOM + live CSS snapshot -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+  <!-- Google Fonts: Inter, Cormorant Garamond & Dancing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link id="google-fonts-link" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" crossorigin="anonymous" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            cursive: ['Dancing Script', 'cursive'],
+          },
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#141414',
+            pine: '#1E3A2F',
+            berry: '#8B2635',
+            gold: '#C5A059',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Responsive preview wrapper for exact 1000x1500 Pinterest 2:3 no-crop canvas */
+    .pin-stage-outer {
+      width: 340px;
+      height: 510px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(20, 20, 20, 0.12);
+    }
+    @media (min-width: 640px) {
+      .pin-stage-outer {
+        width: 400px;
+        height: 600px;
+      }
+    }
+    #pin-canvas {
+      width: 1000px;
+      height: 1500px;
+      transform-origin: top left;
+      transform: scale(0.34);
+    }
+    @media (min-width: 640px) {
+      #pin-canvas {
+        transform: scale(0.4);
+      }
+    }
+    #pin-canvas.is-exporting {
+      transform: none !important;
+    }
+
+    /* Self-contained Pin Typography & Layout Rules for 1:1 DOM-to-PNG Serialization */
+    #pin-canvas, #pin-canvas * {
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    #pin-canvas .pin-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif !important;
+    }
+    #pin-canvas .pin-cursive {
+      font-family: 'Dancing Script', cursive !important;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased selection:bg-pine selection:text-white min-h-screen">
+
+  <!-- Minimalist Top Bar -->
+  <header class="w-full bg-white border-b border-neutral-200/80 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-xs sm:text-sm font-semibold tracking-[0.28em] uppercase text-ink">AFFIRZONE</span>
+        <span class="text-neutral-300">|</span>
+        <span class="text-xs sm:text-sm font-semibold text-pine">Pinterest Pin Studio</span>
+      </div>
+      <a
+        href="https://zindvera.github.io/affirzone/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs sm:text-sm font-semibold text-neutral-600 hover:text-ink underline underline-offset-4"
+      >
+        Open Affirzone &#8599;
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Two-Column Studio -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- LEFT CONTROLS PANEL (7 cols) -->
+      <section aria-label="Pin Customization Controls" class="lg:col-span-7 bg-white border border-neutral-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-pine">Minimalist Pin Generator</span>
+          <h1 class="text-2xl sm:text-3xl font-bold text-ink mt-1">Create Pinterest Gift Pin</h1>
+          <p class="text-sm text-neutral-500 mt-1">
+            Exact Pinterest <strong>2:3 no-crop ratio (1000&times;1500)</strong> featuring both <strong>From / To</strong> input fields, the personalized gift tag, and the journal cover.
+          </p>
+        </div>
+
+        <!-- Quick One-Tap Presets -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">
+            Quick Relationship &amp; Name Presets
+          </label>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="applyPreset('Your Daughter', 'Mom')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FAF9F6] hover:bg-neutral-100 border border-neutral-200 text-ink transition-colors cursor-pointer">
+              Mom &larr; Your Daughter
+            </button>
+            <button type="button" onclick="applyPreset('Your Son', 'Dad')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FAF9F6] hover:bg-neutral-100 border border-neutral-200 text-ink transition-colors cursor-pointer">
+              Dad &larr; Your Son
+            </button>
+            <button type="button" onclick="applyPreset('Your Bestie', 'My Best Friend')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FAF9F6] hover:bg-neutral-100 border border-neutral-200 text-ink transition-colors cursor-pointer">
+              My Best Friend &larr; Your Bestie
+            </button>
+            <button type="button" onclick="applyPreset('Your Favorite Sibling', 'My Sister')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FAF9F6] hover:bg-neutral-100 border border-neutral-200 text-ink transition-colors cursor-pointer">
+              My Sister &larr; Favorite Sibling
+            </button>
+            <button type="button" onclick="applyPreset('Emily', 'Sarah')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FAF9F6] hover:bg-neutral-100 border border-neutral-200 text-ink transition-colors cursor-pointer">
+              Sarah &larr; Emily
+            </button>
+            <button type="button" onclick="applyPreset('Ananya', 'Priya')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FAF9F6] hover:bg-neutral-100 border border-neutral-200 text-ink transition-colors cursor-pointer">
+              Priya &larr; Ananya
+            </button>
+          </div>
+        </div>
+
+        <!-- From & To Inputs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="pin-from" class="block text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">
+              From (Sender)
+            </label>
+            <input
+              type="text"
+              id="pin-from"
+              maxlength="45"
+              value="Your Daughter"
+              placeholder="Your Daughter"
+              oninput="updatePinStudio()"
+              class="w-full px-4 py-3.5 rounded-2xl bg-[#FAF9F6] border border-neutral-200 text-base text-ink placeholder-neutral-400 focus:outline-none focus:border-ink transition-colors"
+            />
+          </div>
+
+          <div>
+            <label for="pin-to" class="block text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">
+              To (Recipient)
+            </label>
+            <input
+              type="text"
+              id="pin-to"
+              maxlength="45"
+              value="Mom"
+              placeholder="Mom"
+              oninput="updatePinStudio()"
+              class="w-full px-4 py-3.5 rounded-2xl bg-[#FAF9F6] border border-neutral-200 text-base text-ink placeholder-neutral-400 focus:outline-none focus:border-ink transition-colors"
+            />
+          </div>
+        </div>
+
+        <!-- 3 Minimalist Templates -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-500">
+              Choose Pin Layout
+            </label>
+            <span id="active-template-label" class="text-xs font-bold text-pine">
+              #1 Warm Terracotta + Two Inputs
+            </span>
+          </div>
+          <div id="template-selector-grid" class="grid grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Primary Download PNG Button -->
+        <div class="pt-1">
+          <button
+            type="button"
+            id="download-pin-btn"
+            onclick="downloadPinPng()"
+            class="w-full py-4 px-6 bg-pine hover:bg-[#162C23] active:scale-[0.99] text-white font-bold rounded-2xl shadow-lg shadow-pine/15 transition-all flex items-center justify-center gap-2.5 text-base sm:text-lg cursor-pointer"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span id="download-pin-label">Download Pinterest Pin PNG (1000 &times; 1500)</span>
+          </button>
+        </div>
+
+        <!-- Direct Encoded /gift/ URL -->
+        <div class="pt-4 border-t border-neutral-100">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+              Pinterest Destination URL (Direct /gift/?g=...)
+            </span>
+            <button type="button" onclick="copyTextValue('pin-dest-url', 'Pinterest destination URL copied!')" class="text-xs font-bold text-pine hover:underline cursor-pointer">
+              Copy URL
+            </button>
+          </div>
+          <input
+            type="text"
+            id="pin-dest-url"
+            readonly
+            onclick="this.select()"
+            class="w-full px-3.5 py-3 rounded-xl bg-[#FAF9F6] border border-neutral-200 text-xs sm:text-sm font-mono text-ink focus:outline-none"
+          />
+        </div>
+      </section>
+
+      <!-- RIGHT LIVE 1000x1500 PINTEREST CANVAS PREVIEW (5 cols) -->
+      <section aria-label="Live Pinterest Pin Preview" class="lg:col-span-5 flex flex-col items-center">
+        <div class="mb-3 flex items-center justify-between w-full max-w-[400px]">
+          <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+            Live Pin Preview (2:3 No-Crop)
+          </span>
+          <span class="text-xs font-medium text-neutral-400">
+            Exports at 1000 &times; 1500 px
+          </span>
+        </div>
+
+        <!-- Scaled Preview Container -->
+        <div class="pin-stage-outer border border-neutral-200 bg-paper">
+          <!-- Dynamic 1000x1500 HTML/CSS Pin Container -->
+          <div id="pin-canvas" class="relative overflow-hidden select-none"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 whitespace-nowrap"
+  >
+    <span class="w-2 h-2 rounded-full bg-gold"></span>
+    <span id="toast-message">Pin downloaded!</span>
+  </div>
+
+  <script>
+    const AFFIRZONE_GIFT_URL = 'https://zindvera.github.io/affirzone/gift/';
+    let currentTemplateIndex = 0;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function encodeGiftPayload(fromVal, toVal) {
+      const jsonStr = JSON.stringify({ f: fromVal, t: toVal });
+      const bytes = new TextEncoder().encode(jsonStr);
+      let binary = '';
+      bytes.forEach(b => { binary += String.fromCharCode(b); });
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    /**
+     * Two clean From & To input fields rendered with explicit line-height for crisp PNG export.
+     */
+    function twoInputsRowHtml(from, to) {
+      return `
+        <div class="grid grid-cols-2 gap-4 text-left">
+          <div>
+            <div class="text-[20px] font-bold uppercase tracking-[0.14em] text-neutral-500 mb-1.5 leading-tight">
+              From (Your Name)
+            </div>
+            <div class="px-5 py-3 rounded-2xl bg-[#FAF9F6] border-2 border-[#141414] text-[30px] font-bold text-[#141414] leading-[1.25] whitespace-nowrap overflow-hidden">
+              ${from}
+            </div>
+          </div>
+          <div>
+            <div class="text-[20px] font-bold uppercase tracking-[0.14em] text-neutral-500 mb-1.5 leading-tight">
+              To (Recipient's Name)
+            </div>
+            <div class="px-5 py-3 rounded-2xl bg-[#FAF9F6] border-2 border-[#141414] text-[30px] font-bold text-[#141414] leading-[1.25] whitespace-nowrap overflow-hidden">
+              ${to}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Uncluttered Gift Card + Two Inputs + Large Book Cover proportioned cleanly for 1000x1500 (2:3 no-crop).
+     */
+    function receiverGiftUiCard(from, to, spacious = false) {
+      const outerPad = spacious ? 'p-8 space-y-7' : 'p-6 space-y-5';
+      const ribbonPad = spacious ? 'px-6 py-7' : 'px-5 py-5';
+      const tagPad = spacious ? 'px-8 py-6' : 'px-7 py-5';
+      const productPad = spacious ? 'px-8 py-8 gap-8' : 'px-7 py-6 gap-7';
+      const coverWidth = spacious ? 'w-[280px]' : 'w-[260px]';
+
+      return `
+        <div class="bg-white border-2 border-neutral-200 rounded-[36px] ${outerPad} shadow-[0_20px_50px_rgba(20,20,20,0.06)]">
+          <!-- Two Editable-Style Name Inputs -->
+          ${twoInputsRowHtml(from, to)}
+
+          <!-- Inner Gift Card Container -->
+          <div class="border border-neutral-200 rounded-[28px] overflow-hidden bg-white">
+            <!-- Ribbon-Wrapped Gift Header -->
+            <div class="relative bg-[#F4F1EA] border-b border-neutral-200/80 ${ribbonPad} text-center overflow-hidden">
+              <div class="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 bg-[#8B2635]/10 border-x border-[#8B2635]/20"></div>
+              <div class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-10 bg-[#8B2635]/10 border-y border-[#8B2635]/20"></div>
+
+              <div class="relative z-10 flex flex-col items-center bg-white border border-neutral-300 rounded-[24px] ${tagPad} shadow-sm mx-auto max-w-[820px] w-full">
+                <div class="flex items-center justify-center gap-2.5 text-[22px] font-bold uppercase tracking-[0.2em] text-[#8B2635] mb-2 leading-tight">
+                  <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+                    <path d="M12 8v13"></path>
+                    <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+                    <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+                  </svg>
+                  <span>A Christmas Gift</span>
+                </div>
+                <p class="pin-serif italic text-[80px] text-[#141414] leading-[1.08] my-1 whitespace-nowrap">
+                  For <span class="pin-serif font-bold not-italic border-b-[4px] border-[#C5A059] pb-0.5">${to}</span>
+                </p>
+                <p class="text-[28px] font-medium text-neutral-600 mt-3 leading-[1.25]">
+                  Sent with warmth &amp; positivity from <span class="font-bold text-[#141414]">${from}</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Large Book Cover + Product Title & Badge -->
+            <div class="${productPad} flex items-center bg-white text-left">
+              <!-- Large Minimalist Journal Cover -->
+              <div class="${coverWidth} shrink-0 aspect-[8.5/11] bg-white border-[3.5px] border-[#141414] rounded-3xl p-5 flex flex-col justify-between text-center shadow-md relative">
+                <span class="text-[15px] tracking-[0.26em] uppercase text-neutral-500 font-bold leading-tight">AFFIRZONE</span>
+                <div class="my-auto">
+                  <p class="font-extrabold text-[32px] leading-[1.16] text-[#141414]">30 Affirmations<br>&amp; Journal<br>Prompts</p>
+                  <div class="w-12 h-[2px] bg-neutral-300 mx-auto my-3"></div>
+                  <p class="text-[21px] font-medium text-neutral-600 leading-tight">to stay positive</p>
+                </div>
+                <div>
+                  <div class="w-14 h-[3px] bg-[#141414] mx-auto mb-1.5"></div>
+                  <span class="text-[12px] tracking-[0.18em] uppercase text-neutral-600 font-bold block leading-tight">MINIMALIST DESIGN</span>
+                </div>
+                <span class="absolute -top-3 -right-3 bg-[#1E3A2F] text-white text-[20px] font-bold tracking-wider uppercase px-4 py-1.5 rounded-full shadow-md leading-none">
+                  Gift
+                </span>
+              </div>
+
+              <!-- Product Title & Free Pill -->
+              <div class="flex-1 space-y-4">
+                <div class="inline-flex items-center justify-center whitespace-nowrap bg-[#1E3A2F] text-white text-[25px] font-extrabold px-8 py-3 rounded-full leading-none tracking-normal">
+                  <span class="line-through opacity-75 mr-3">$2.99</span><span>Gift For You</span>
+                </div>
+
+                <h3 class="text-[44px] font-extrabold text-[#141414] leading-[1.12] tracking-tight">
+                  30 Affirmations &amp; Journal Prompts
+                </h3>
+
+                <p class="text-[26px] font-semibold text-neutral-600 leading-snug">
+                  128 Pages &bull; iPad &amp; Printable PDF
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Sender Studio Card with Two Inputs + Spacious Gift Tag + Large Book Cover (1000x1500).
+     */
+    function senderStudioUiCard(from, to) {
+      return `
+        <div class="bg-white border-2 border-neutral-200 rounded-[36px] p-8 space-y-7 shadow-[0_20px_50px_rgba(20,20,20,0.06)]">
+          <!-- Step 1: Two Clean Inputs -->
+          ${twoInputsRowHtml(from, to)}
+
+          <!-- Step 2: Live Receiver Preview Box -->
+          <div class="border border-neutral-200 rounded-[28px] overflow-hidden bg-white">
+            <!-- Ribbon Gift Tag -->
+            <div class="relative bg-[#F4F1EA] border-b border-neutral-200/80 px-6 py-7 text-center overflow-hidden">
+              <div class="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 bg-[#8B2635]/10 border-x border-[#8B2635]/20"></div>
+              <div class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-10 bg-[#8B2635]/10 border-y border-[#8B2635]/20"></div>
+
+              <div class="relative z-10 flex flex-col items-center bg-white border border-neutral-300 rounded-[24px] px-8 py-6 shadow-sm mx-auto max-w-[820px] w-full">
+                <span class="text-[22px] font-bold uppercase tracking-[0.2em] text-[#8B2635] mb-1.5 leading-tight">
+                  A Christmas Gift
+                </span>
+                <p class="pin-serif italic text-[80px] text-[#141414] leading-[1.08] my-1 whitespace-nowrap">
+                  For <span class="pin-serif font-bold not-italic border-b-[4px] border-[#C5A059] pb-0.5">${to}</span>
+                </p>
+                <p class="text-[28px] text-neutral-600 mt-3 leading-[1.25]">
+                  From <span class="font-bold text-[#141414]">${from}</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Large Book Cover + Journal Title -->
+            <div class="px-8 py-8 flex items-center gap-8 bg-white text-left">
+              <div class="w-[275px] shrink-0 aspect-[8.5/11] bg-white border-[3.5px] border-[#141414] rounded-3xl p-5 flex flex-col justify-between text-center shadow-md relative">
+                <span class="text-[15px] tracking-[0.26em] uppercase text-neutral-500 font-bold leading-tight">AFFIRZONE</span>
+                <div class="my-auto">
+                  <p class="font-extrabold text-[32px] leading-[1.16] text-[#141414]">30 Affirmations<br>&amp; Journal<br>Prompts</p>
+                  <div class="w-12 h-[2px] bg-neutral-300 mx-auto my-3"></div>
+                  <p class="text-[21px] font-medium text-neutral-600 leading-tight">to stay positive</p>
+                </div>
+                <div>
+                  <div class="w-14 h-[3px] bg-[#141414] mx-auto mb-1.5"></div>
+                  <span class="text-[12px] tracking-[0.18em] uppercase text-neutral-600 font-bold block leading-tight">MINIMALIST DESIGN</span>
+                </div>
+                <span class="absolute -top-3 -right-3 bg-[#1E3A2F] text-white text-[20px] font-bold uppercase px-4 py-1.5 rounded-full shadow leading-none">
+                  Gift
+                </span>
+              </div>
+
+              <div class="flex-1 space-y-4">
+                <div class="inline-flex items-center justify-center whitespace-nowrap bg-[#1E3A2F] text-white text-[25px] font-extrabold px-8 py-3 rounded-full leading-none tracking-normal">
+                  <span class="line-through opacity-75 mr-3">$2.99</span><span>FREE</span>
+                </div>
+                <h3 class="text-[44px] font-extrabold text-[#141414] leading-[1.12] tracking-tight">
+                  30 Affirmations &amp; Journal Prompts
+                </h3>
+                <p class="text-[26px] font-semibold text-neutral-600 leading-snug">
+                  Instant Gift Link &bull; 128-Page PDF
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Minimalist bottom action text + curved arrow pointing to Pinterest's bottom-right Visit link.
+     */
+    function minimalistBottomPointerHtml(textColor = '#141414', arrowColor = '#1E3A2F') {
+      return `
+        <div class="flex items-center justify-end gap-11 pr-6">
+          <p class="text-[37px] font-extrabold leading-[1.2] tracking-tight text-right whitespace-nowrap" style="color: ${textColor};">
+            Visit link, edit names &amp;<br>send this $2.99 gift free
+          </p>
+          <svg class="w-[80px] h-[88px] shrink-0 overflow-visible" viewBox="0 0 90 100" fill="none" aria-hidden="true">
+            <path
+              d="M 14 10 C 54 12, 74 40, 70 86"
+              stroke="${arrowColor}"
+              stroke-width="7.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 52 71 L 70 90 L 85 69"
+              stroke="${arrowColor}"
+              stroke-width="7.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      `;
+    }
+
+    const PIN_TEMPLATES = [
+      // 1. Near-Offwhite Warm Sand Gradient + Soft Golden Glow
+      {
+        id: 'receiver-terracotta',
+        shortName: '1. Warm Cream',
+        fullName: '#1 Offwhite Sand Gradient + Golden Glow',
+        swatchBg: 'linear-gradient(135deg, #FBF8F3 0%, #F3E9DE 100%)',
+        swatchText: '#141414',
+        render: (from, to) => `
+          <div class="relative w-full h-full text-[#141414] flex flex-col justify-between px-9 py-10 overflow-hidden" style="background: linear-gradient(155deg, #FCF9F5 0%, #F6EDE3 52%, #EFE2D4 100%);">
+            <!-- Soft Ambient Bubble Glows -->
+            <div class="pointer-events-none absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full" style="background: radial-gradient(circle, rgba(197, 160, 89, 0.16) 0%, rgba(197, 160, 89, 0) 70%);"></div>
+            <div class="pointer-events-none absolute -bottom-32 -right-24 w-[560px] h-[560px] rounded-full" style="background: radial-gradient(circle, rgba(139, 38, 53, 0.08) 0%, rgba(139, 38, 53, 0) 70%);"></div>
+
+            <div class="relative z-10 text-center flex flex-col items-center">
+              <h2 class="flex flex-col items-center">
+                <span class="text-[66px] font-extrabold tracking-tight leading-none text-[#141414]">
+                  Edit Names &amp; Send
+                </span>
+                <span class="inline-flex items-center justify-center gap-4 mt-4">
+                  <svg class="w-[58px] h-[58px] text-[#8B2635] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+                    <path d="M12 8v13"></path>
+                    <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+                    <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+                  </svg>
+                  <span class="pin-serif italic font-bold text-[92px] text-[#8B2635] tracking-normal leading-none">Christmas Gift</span>
+                </span>
+              </h2>
+              <p class="text-[42px] font-bold text-[#141414] leading-tight mt-5">
+                Free until Dec 25 &bull;
+                <span class="relative inline-block px-1.5 text-neutral-700 font-extrabold">
+                  $2.99
+                  <span aria-hidden="true" class="pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[4px] bg-[#8B2635] -rotate-12 rounded-full"></span>
+                </span>
+              </p>
+            </div>
+
+            <div class="relative z-10">
+              ${receiverGiftUiCard(from, to, true)}
+            </div>
+
+            <div class="relative z-10">
+              ${minimalistBottomPointerHtml('#141414', '#1E3A2F')}
+            </div>
+          </div>
+        `
+      },
+
+      // 2. Near-Offwhite Rose Mist Gradient + Soft Blush Bubble Glow (Editorial Serif + Cursive Script Design)
+      {
+        id: 'sender-blush',
+        shortName: '2. Rose Mist',
+        fullName: '#2 Offwhite Rose Gradient + Blush Glow',
+        swatchBg: 'linear-gradient(135deg, #FCF8F8 0%, #F6E9E8 100%)',
+        swatchText: '#8B2635',
+        render: (from, to) => `
+          <div class="relative w-full h-full text-[#141414] flex flex-col justify-between px-9 py-10 overflow-hidden" style="background: linear-gradient(155deg, #FDF9F9 0%, #F8ECEB 52%, #F3E2DF 100%);">
+            <!-- Soft Ambient Bubble Glows -->
+            <div class="pointer-events-none absolute -top-24 -right-24 w-[540px] h-[540px] rounded-full" style="background: radial-gradient(circle, rgba(214, 134, 146, 0.17) 0%, rgba(214, 134, 146, 0) 70%);"></div>
+            <div class="pointer-events-none absolute -bottom-28 -left-24 w-[520px] h-[520px] rounded-full" style="background: radial-gradient(circle, rgba(226, 175, 138, 0.15) 0%, rgba(226, 175, 138, 0) 70%);"></div>
+
+            <div class="relative z-10 text-center flex flex-col items-center">
+              <h2 class="flex flex-col items-center">
+                <span class="pin-serif font-bold text-[72px] tracking-normal leading-none text-[#141414]">
+                  Edit Names &amp; Send
+                </span>
+                <span class="inline-flex items-center justify-center gap-4 mt-4">
+                  <svg class="w-[58px] h-[58px] text-[#8B2635] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+                    <path d="M12 8v13"></path>
+                    <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+                    <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+                  </svg>
+                  <span class="pin-cursive font-bold text-[98px] text-[#8B2635] leading-[0.92]">Christmas Gift</span>
+                </span>
+              </h2>
+              <p class="text-[42px] font-bold text-[#141414] leading-tight mt-5">
+                Free until Dec 25 &bull;
+                <span class="relative inline-block px-1.5 text-neutral-700 font-extrabold">
+                  $2.99
+                  <span aria-hidden="true" class="pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[4px] bg-[#8B2635] -rotate-12 rounded-full"></span>
+                </span>
+              </p>
+            </div>
+
+            <div class="relative z-10">
+              ${senderStudioUiCard(from, to)}
+            </div>
+
+            <div class="relative z-10">
+              ${minimalistBottomPointerHtml('#141414', '#8B2635')}
+            </div>
+          </div>
+        `
+      },
+
+      // 3. Near-Offwhite Sage & Peach Mist Gradient + Soft Botanical Glow (Clean Editorial Serif + Pine Accent)
+      {
+        id: 'receiver-apricot',
+        shortName: '3. Sage Ivory',
+        fullName: '#3 Offwhite Sage-Peach Gradient + Soft Glow',
+        swatchBg: 'linear-gradient(135deg, #F8FAF7 0%, #EDF2EC 100%)',
+        swatchText: '#1E3A2F',
+        render: (from, to) => `
+          <div class="relative w-full h-full text-[#141414] flex flex-col justify-between px-9 py-10 overflow-hidden" style="background: linear-gradient(160deg, #FAFBF8 0%, #F2F5EF 50%, #F6ECE4 100%);">
+            <!-- Soft Ambient Bubble Glows -->
+            <div class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[620px] h-[440px] rounded-full" style="background: radial-gradient(circle, rgba(30, 58, 47, 0.09) 0%, rgba(30, 58, 47, 0) 70%);"></div>
+            <div class="pointer-events-none absolute -bottom-24 -right-20 w-[520px] h-[520px] rounded-full" style="background: radial-gradient(circle, rgba(217, 165, 124, 0.16) 0%, rgba(217, 165, 124, 0) 70%);"></div>
+
+            <div class="relative z-10 text-center flex flex-col items-center">
+              <h2 class="flex flex-col items-center">
+                <span class="text-[64px] font-bold tracking-tight leading-none text-[#141414]">
+                  Edit Names &amp; Send
+                </span>
+                <span class="inline-flex items-center justify-center gap-4 mt-4">
+                  <svg class="w-[56px] h-[56px] text-[#1E3A2F] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+                    <path d="M12 8v13"></path>
+                    <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+                    <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+                  </svg>
+                  <span class="pin-serif font-bold text-[88px] text-[#1E3A2F] tracking-normal leading-none border-b-[4px] border-[#C5A059] pb-1.5">Christmas Gift</span>
+                </span>
+              </h2>
+              <p class="text-[42px] font-bold text-[#141414] leading-tight mt-5">
+                Free until Dec 25 &bull;
+                <span class="relative inline-block px-1.5 text-neutral-700 font-extrabold">
+                  $2.99
+                  <span aria-hidden="true" class="pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[4px] bg-[#8B2635] -rotate-12 rounded-full"></span>
+                </span>
+              </p>
+            </div>
+
+            <div class="relative z-10">
+              ${receiverGiftUiCard(from, to, true)}
+            </div>
+
+            <div class="relative z-10">
+              ${minimalistBottomPointerHtml('#141414', '#1E3A2F')}
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    function renderTemplateButtons() {
+      const grid = document.getElementById('template-selector-grid');
+      grid.innerHTML = PIN_TEMPLATES.map((tpl, idx) => {
+        const isActive = idx === currentTemplateIndex;
+        return `
+          <button
+            type="button"
+            onclick="selectTemplate(${idx})"
+            class="p-3 rounded-2xl border-2 text-left transition-all flex items-center gap-2.5 cursor-pointer ${
+              isActive
+                ? 'border-ink bg-ink text-white shadow-sm'
+                : 'border-neutral-200 bg-[#FAF9F6] hover:border-neutral-300 text-ink'
+            }"
+          >
+            <span
+              class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 border border-black/15"
+              style="background:${tpl.swatchBg};color:${tpl.swatchText};"
+            >
+              ${idx + 1}
+            </span>
+            <span class="text-xs font-bold leading-tight">${tpl.shortName}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectTemplate(index) {
+      currentTemplateIndex = index;
+      renderTemplateButtons();
+      updatePinStudio();
+    }
+
+    function applyPreset(fromName, toName) {
+      document.getElementById('pin-from').value = fromName;
+      document.getElementById('pin-to').value = toName;
+      updatePinStudio();
+      showToast(`Preset applied: For ${toName}`);
+    }
+
+    function updatePinStudio() {
+      const rawFrom = document.getElementById('pin-from').value.trim() || 'Your Daughter';
+      const rawTo = document.getElementById('pin-to').value.trim() || 'Mom';
+      const safeFrom = escapeHtml(rawFrom);
+      const safeTo = escapeHtml(rawTo);
+
+      const tpl = PIN_TEMPLATES[currentTemplateIndex];
+      document.getElementById('active-template-label').textContent = tpl.fullName;
+
+      const canvas = document.getElementById('pin-canvas');
+      canvas.innerHTML = tpl.render(safeFrom, safeTo);
+
+      const token = encodeGiftPayload(rawFrom, rawTo);
+      const destUrl = `${AFFIRZONE_GIFT_URL}?g=${token}`;
+      document.getElementById('pin-dest-url').value = destUrl;
+    }
+
+    let embeddedFontCssCache = null;
+
+    async function getEmbeddedGoogleFontCss() {
+      if (embeddedFontCssCache !== null) return embeddedFontCssCache;
+      try {
+        const fontUrl = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700;800&display=swap';
+        const res = await fetch(fontUrl);
+        let cssText = await res.text();
+        const urlMatches = [...cssText.matchAll(/url\((https:\/\/[^)]+)\)/g)];
+        for (const match of urlMatches) {
+          const woffUrl = match[1];
+          const fontRes = await fetch(woffUrl);
+          const blob = await fontRes.blob();
+          const base64 = await new Promise(resolve => {
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(reader.result);
+            reader.readAsDataURL(blob);
+          });
+          cssText = cssText.replace(woffUrl, base64);
+        }
+        embeddedFontCssCache = cssText;
+        return cssText;
+      } catch (e) {
+        embeddedFontCssCache = '';
+        return '';
+      }
+    }
+
+    async function downloadPinPng() {
+      const btn = document.getElementById('download-pin-btn');
+      const label = document.getElementById('download-pin-label');
+      const sourceCanvas = document.getElementById('pin-canvas');
+      const rawTo = document.getElementById('pin-to').value.trim() || 'Mom';
+      const tplId = PIN_TEMPLATES[currentTemplateIndex].id;
+
+      if (!window.htmlToImage || !window.htmlToImage.toPng) {
+        showToast('Image renderer still loading—please try again in a second.');
+        return;
+      }
+
+      btn.disabled = true;
+      label.textContent = 'Snapping 1000 × 1500 PNG...';
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        const fontEmbedCSS = await getEmbeddedGoogleFontCss();
+
+        // Capture exact 1000x1500 layout at 2x pixelRatio (2000x3000 HD) with embedded WOFF2 fonts
+        const dataUrl = await window.htmlToImage.toPng(sourceCanvas, {
+          width: 1000,
+          height: 1500,
+          pixelRatio: 2,
+          cacheBust: true,
+          fontEmbedCSS: fontEmbedCSS || undefined,
+          style: {
+            transform: 'none',
+            transformOrigin: 'top left',
+            width: '1000px',
+            height: '1500px'
+          }
+        });
+
+        const slugTo = rawTo.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'gift';
+        const fileName = `affirzone-pin-${slugTo}-${tplId}.png`;
+
+        const link = document.createElement('a');
+        link.download = fileName;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        showToast(`Downloaded ${fileName} (1000×1500)!`);
+      } catch (err) {
+        showToast('Could not render PNG—please try again.');
+      } finally {
+        btn.disabled = false;
+        label.textContent = 'Download Pinterest Pin PNG (1000 × 1500)';
+      }
+    }
+
+    function copyTextValue(elementId, toastText) {
+      const el = document.getElementById(elementId);
+      el.select();
+      document.execCommand('copy');
+      showToast(toastText);
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.textContent = message;
+
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTemplateButtons();
+      updatePinStudio();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gift a Guided Positivity Journal to a Loved One — Free for Christmas | Affirzone</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#141414',
+            pine: '#1E3A2F',
+            berry: '#8B2635',
+            gold: '#C5A059',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-paper text-ink font-sans antialiased selection:bg-pine selection:text-white min-h-screen flex flex-col justify-between">
+
+  <!-- Sticky Navigation Bar -->
+  <div
+    id="stickyNav"
+    class="fixed top-0 left-0 right-0 bg-paper/95 backdrop-blur-md border-b border-neutral-200/80 z-40 -translate-y-full transition-transform duration-300 ease-in-out shadow-sm"
+  >
+    <div class="w-full max-w-2xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <a href="https://zindvera.github.io/affirzone/" target="_blank" rel="noopener noreferrer" class="inline-block text-xs sm:text-sm font-semibold tracking-[0.3em] uppercase text-neutral-700 hover:text-ink transition-colors">
+        AFFIRZONE
+      </a>
+
+      <!-- Sticky Reviews Pill Button + Synced Tooltip -->
+      <div class="relative inline-flex">
+        <button
+          type="button"
+          onclick="openReviewsModal()"
+          aria-label="Customer Feedback"
+          class="bg-white border border-neutral-200 hover:border-neutral-300 text-ink px-3.5 py-1.5 rounded-full text-sm font-bold inline-flex items-center gap-1.5 shadow-sm hover:shadow transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-amber-500 fill-amber-500" viewBox="0 0 24 24">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span>Reviews</span>
+          <span class="bg-ink text-white text-xs px-2 py-0.5 rounded-full font-bold">5.0 ★</span>
+        </button>
+
+        <!-- Sticky Smart Review Tooltip -->
+        <div
+          id="reviewStickyTooltip"
+          onclick="openReviewsModal()"
+          class="hidden opacity-0 transition-all duration-300 absolute top-[calc(100%+12px)] right-0 w-72 bg-rose-50/95 backdrop-blur-md text-ink p-4 rounded-2xl border border-rose-200 shadow-xl z-50 cursor-pointer"
+        >
+          <div class="absolute -top-2 right-11 w-4 h-4 bg-rose-50 border-l border-t border-rose-200 rotate-45"></div>
+
+          <button
+            type="button"
+            onclick="dismissReviewTooltip(event)"
+            aria-label="Dismiss"
+            class="absolute top-1.5 right-2.5 text-rose-400 hover:text-berry text-lg leading-none p-1 cursor-pointer"
+          >&times;</button>
+
+          <div class="review-slide-box min-h-[54px] flex flex-col justify-center pr-3 transition-all duration-300"></div>
+
+          <div class="review-dots-container flex items-center justify-center gap-1.5 mt-3 pt-1">
+            <span class="review-dot w-4 h-1.5 rounded-full bg-berry transition-all duration-300"></span>
+            <span class="review-dot w-1.5 h-1.5 rounded-full bg-rose-200 transition-all duration-300"></span>
+            <span class="review-dot w-1.5 h-1.5 rounded-full bg-rose-200 transition-all duration-300"></span>
+            <span class="review-dot w-1.5 h-1.5 rounded-full bg-rose-200 transition-all duration-300"></span>
+            <span class="review-dot w-1.5 h-1.5 rounded-full bg-rose-200 transition-all duration-300"></span>
+            <span class="review-dot w-1.5 h-1.5 rounded-full bg-rose-200 transition-all duration-300"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimalist Top Christmas Ribbon -->
+  <div class="w-full bg-pine text-paper text-xs tracking-widest uppercase py-2.5 px-4 text-center font-medium flex items-center justify-center gap-2">
+    <span>&#10052; Christmas Gift Studio &bull; Free Until Dec 25 &#10052;</span>
+  </div>
+
+  <!-- Main Container -->
+  <main class="w-full max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-grow">
+
+    <!-- Brand Header -->
+    <header id="mainHeader" class="flex items-center justify-between mb-8 relative">
+      <a href="https://zindvera.github.io/affirzone/" target="_blank" rel="noopener noreferrer" class="inline-block text-sm font-semibold tracking-[0.3em] uppercase text-neutral-600 hover:text-ink transition-colors">
+        AFFIRZONE
+      </a>
+
+      <!-- Reviews Pill Button + First-Time Auto-Cycling Tooltip -->
+      <div class="relative inline-flex">
+        <button
+          type="button"
+          onclick="openReviewsModal()"
+          aria-label="Customer Feedback"
+          class="bg-white/95 backdrop-blur border border-neutral-200 hover:border-neutral-300 text-ink px-3.5 py-1.5 rounded-full text-sm font-bold inline-flex items-center gap-1.5 shadow-sm hover:shadow transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-amber-500 fill-amber-500" viewBox="0 0 24 24">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span>Reviews</span>
+          <span class="bg-ink text-white text-xs px-2 py-0.5 rounded-full font-bold">5.0 ★</span>
+        </button>
+
+        <!-- Static Smart Review Tooltip -->
+        <div
+          id="reviewStaticTooltip"
+          onclick="openReviewsModal()"
+          class="hidden opacity-0 transition-all duration-300 absolute top-[calc(100%+12px)] right-0 w-72 bg-rose-50/95 backdrop-blur-md text-ink p-4 rounded-2xl border border-rose-200 shadow-xl z-40 cursor-pointer"
+        >
+          <div class="absolute -top-2 right-11 w-4 h-4 bg-rose-50 border-l border-t border-rose-200 rotate-45"></div>
+
+          <button
+            type="button"
+            onclick="dismissReviewTooltip(event)"
+            aria-label="Dismiss"
+            class="absolute top-1.5 right-2.5 text-rose-400 hover:text-berry text-lg leading-none p-1 cursor-pointer"
+          >&times;</button>
+
+          <div class="review-slide-box min-h-[54px] flex flex-col justify-center pr-3 transition-all duration-300"></div>
+
+          <div class="review-dots-container flex items-center justify-center gap-1.5 mt-3 pt-1">
+            <span class="review-dot w-4 h-1.5 rounded-full bg-berry transition-all duration-300"></span>
+            <span class="review-dot w-1.5 h-1.5 rounded-full bg-rose-200 transition-all duration-300"></span>
+            <span class="review-dot w-1.5 h-1.5 rounded-full bg-rose-200 transition-all duration-300"></span>
+            <span class="review-dot w-1.5 h-1.5 rounded-full bg-rose-200 transition-all duration-300"></span>
+            <span class="review-dot w-1.5 h-1.5 rounded-full bg-rose-200 transition-all duration-300"></span>
+            <span class="review-dot w-1.5 h-1.5 rounded-full bg-rose-200 transition-all duration-300"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CENTERPIECE: ULTRA-MINIMALIST CHRISTMAS GIFT STUDIO CARD              -->
+    <!-- ===================================================================== -->
+    <section aria-label="Create Personalized Christmas Journal Gift" class="bg-white border border-neutral-200 rounded-3xl shadow-[0_18px_45px_rgba(20,20,20,0.05)] overflow-hidden">
+
+      <!-- Clean Minimalist Hero Header -->
+      <div class="px-6 sm:px-10 pt-10 pb-8 text-center border-b border-neutral-100">
+        <span class="inline-flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-[0.25em] text-berry mb-3">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+            <path d="M12 8v13"></path>
+            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+            <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+          </svg>
+          <span>Christmas Gift Edition</span>
+        </span>
+
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink leading-tight">
+          Gift a Guided Positivity Journal to a Loved One
+        </h1>
+
+        <p class="text-base text-neutral-500 mt-2">
+          30 Affirmations &amp; Journal Prompts &bull; Anytime, Anywhere PDF
+        </p>
+
+        <!-- Bold, Minimalist Price Cut & Date Signal -->
+        <div class="mt-6 inline-flex flex-col items-center">
+          <div class="flex items-center gap-3">
+            <span class="relative inline-block text-2xl sm:text-3xl font-bold text-neutral-600 px-1 select-none">
+              $2.99
+              <span aria-hidden="true" class="pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] bg-neutral-600 -rotate-12 rounded-full"></span>
+            </span>
+            <span class="bg-pine text-white text-lg sm:text-xl font-extrabold tracking-wide px-4 py-1 rounded-full">
+              FREE
+            </span>
+          </div>
+          <p class="text-sm sm:text-base font-semibold text-berry mt-2.5">
+            Free to send for Christmas only &bull; <span id="christmas-date-range">Dec 5 – Dec 25</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Minimalist Form, Live Tag & Share -->
+      <div class="p-6 sm:p-10 space-y-8">
+
+        <!-- Step 1: Two Clean Inputs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="input-from" class="block text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">
+              From (Your Name)
+            </label>
+            <input
+              type="text"
+              id="input-from"
+              maxlength="45"
+              placeholder="Alex"
+              oninput="updateGiftPreview()"
+              class="w-full px-4 py-3.5 rounded-2xl bg-[#FAF9F6] border border-neutral-200 text-base text-ink placeholder-neutral-400 focus:outline-none focus:border-ink transition-colors"
+            />
+          </div>
+
+          <div>
+            <label for="input-to" class="block text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">
+              To (Recipient's Name)
+            </label>
+            <input
+              type="text"
+              id="input-to"
+              maxlength="45"
+              placeholder="Maya"
+              oninput="updateGiftPreview()"
+              class="w-full px-4 py-3.5 rounded-2xl bg-[#FAF9F6] border border-neutral-200 text-base text-ink placeholder-neutral-400 focus:outline-none focus:border-ink transition-colors"
+            />
+          </div>
+        </div>
+
+        <!-- Step 2: Live Receiver Gift Preview -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+              Live Receiver Preview
+            </span>
+            <div class="relative inline-flex">
+              <a
+                id="preview-gift-link"
+                href="r.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="return handleOpenReceiverView(event)"
+                class="text-xs sm:text-sm font-semibold text-blue-600 hover:text-blue-700 underline underline-offset-4 inline-flex items-center gap-1"
+              >
+                <span>Open Receiver View</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+
+              <div
+                id="receiver-link-alert"
+                role="alert"
+                class="hidden opacity-0 transition-all duration-200 absolute bottom-[calc(100%+10px)] right-0 w-64 bg-ink text-white text-xs font-medium px-3.5 py-2.5 rounded-xl shadow-xl z-30 text-center pointer-events-none"
+              >
+                <span id="receiver-link-alert-text">Enter both names first to open preview.</span>
+                <div class="absolute -bottom-1.5 right-6 w-3 h-3 bg-ink rotate-45"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exact Receiver Gift Header + Book Cover Preview (Matches r.html) -->
+          <div class="border border-neutral-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+            <!-- Ribbon-Wrapped Gift Header -->
+            <div class="relative bg-[#F4F1EA] border-b border-neutral-200/80 px-5 py-6 text-center overflow-hidden">
+              <div class="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-8 bg-berry/10 border-x border-berry/20"></div>
+              <div class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-8 bg-berry/10 border-y border-berry/20"></div>
+
+              <div class="relative z-10 inline-flex flex-col items-center bg-white border border-neutral-300 rounded-2xl px-6 py-4 shadow-sm max-w-sm w-full">
+                <div class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-berry mb-1.5">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+                    <path d="M12 8v13"></path>
+                    <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+                    <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+                  </svg>
+                  <span>A Christmas Gift</span>
+                </div>
+                <p class="font-serif italic text-2xl sm:text-3xl text-ink leading-snug">
+                  For <span id="preview-to" class="font-semibold not-italic underline decoration-gold/70 decoration-2 underline-offset-4">Maya</span>
+                </p>
+                <p class="text-xs sm:text-sm text-neutral-600 mt-1">
+                  Sent with warmth &amp; positivity from <span id="preview-from" class="font-semibold text-ink">Alex</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Compact Receiver Book Cover & Edition Strip -->
+            <div class="p-5 flex flex-col sm:flex-row items-center gap-5 bg-white">
+              <div class="w-32 shrink-0 aspect-[8.5/11] bg-white border-2 border-ink rounded-xl p-3.5 flex flex-col justify-between text-center shadow relative">
+                <span class="text-[8px] tracking-[0.24em] uppercase text-neutral-500 font-medium">AFFIRZONE</span>
+                <div class="my-auto">
+                  <p class="font-bold text-xs leading-snug text-ink">30 Affirmations<br>&amp; Journal<br>Prompts</p>
+                  <div class="w-6 h-[1px] bg-neutral-300 mx-auto my-2"></div>
+                  <p class="text-[9px] text-neutral-600">to stay positive</p>
+                </div>
+                <div>
+                  <div class="w-8 h-0.5 bg-ink mx-auto mb-1"></div>
+                  <span class="text-[7px] tracking-[0.16em] uppercase text-neutral-600 font-medium block">MINIMALIST DESIGN</span>
+                </div>
+                <span class="absolute -top-2 -right-2 bg-pine text-white text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full shadow">
+                  Gift
+                </span>
+              </div>
+
+              <div class="text-center sm:text-left">
+                <span class="inline-block text-xs font-medium uppercase tracking-wider text-pine bg-pine/10 px-2.5 py-1 rounded-full mb-2">
+                  Digital Annotation &amp; Printable PDF
+                </span>
+                <h3 class="text-base sm:text-lg font-bold text-ink">
+                  30 Affirmations &amp; Journal Prompts
+                </h3>
+                <p class="text-sm text-neutral-600 mt-1.5 leading-relaxed">
+                  128 pages of bold minimalist affirmations &amp; prompts—your recipient picks Normal or Cursive font and US Letter or A4 size free.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Copy & Send Actions -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              type="text"
+              id="generated-url"
+              readonly
+              placeholder="Enter both names to create gift link..."
+              aria-label="Generated Christmas gift link"
+              onclick="if (areNamesValid()) { this.select(); } else { requireNamesOrFocus(false); }"
+              class="w-full px-4 py-3.5 rounded-2xl bg-[#FAF9F6] border border-neutral-200 text-sm text-neutral-500 font-mono focus:outline-none"
+            />
+            <button
+              type="button"
+              id="copy-link-btn"
+              onclick="copyGiftLink()"
+              class="shrink-0 px-6 py-3.5 bg-neutral-200 text-neutral-500 text-sm font-semibold rounded-2xl transition-all flex items-center justify-center gap-2 cursor-not-allowed"
+            >
+              <span>Copy Link</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <a
+              id="whatsapp-share-btn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="return handleWhatsAppShare(event)"
+              class="py-4 px-6 bg-pine/45 text-white/90 font-semibold rounded-2xl transition-all flex items-center justify-center gap-2 text-base cursor-not-allowed"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+                <path d="M12 8v13"></path>
+                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+                <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+              </svg>
+              <span>Send via WhatsApp</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+
+            <button
+              type="button"
+              id="native-share-btn"
+              onclick="nativeShareGift()"
+              class="py-4 px-6 bg-berry/45 text-white/90 font-semibold rounded-2xl transition-all flex items-center justify-center gap-2 text-base cursor-not-allowed"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+                <path d="M12 8v13"></path>
+                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+                <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+              </svg>
+              <span>Share Gift Card</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="w-full max-w-2xl mx-auto px-4 py-6 text-center text-sm text-neutral-500">
+    <p>&copy; Affirzone &bull; Minimalist Digital Journals</p>
+  </footer>
+
+  <!-- Customer Reviews & Ratings Modal -->
+  <div
+    id="reviewsModal"
+    onclick="handleReviewsModalBackdrop(event)"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reviewsModalTitle"
+    class="fixed inset-0 bg-neutral-950/70 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-200 items-center justify-center p-3 sm:p-6"
+  >
+    <div id="reviewsModalDialog" class="bg-white w-full max-w-2xl h-[82vh] sm:h-[85vh] rounded-3xl flex flex-col shadow-2xl overflow-hidden border border-neutral-200 scale-95 transition-transform duration-200">
+      <div class="px-6 py-4 border-b border-neutral-100 flex items-center justify-between bg-[#FAF9F6] shrink-0">
+        <div class="flex items-center gap-2.5">
+          <h2 id="reviewsModalTitle" class="text-lg font-bold text-ink">Customer Feedback</h2>
+          <span class="bg-ink text-white text-xs font-semibold rounded-full px-3 py-1">Ratings &amp; Messages</span>
+        </div>
+        <button
+          type="button"
+          onclick="closeReviewsModal()"
+          aria-label="Close modal"
+          class="w-10 h-10 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-600 hover:text-ink transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-5 sm:px-8 py-6 overflow-y-auto flex-grow">
+        <div class="p-4 rounded-2xl text-center mb-3 bg-[#F4F1EA] border border-neutral-200/80">
+          <p class="font-bold text-ink text-base">Real Feedback Across Gumroad &amp; Messenger</p>
+          <span class="text-neutral-600 text-sm">Honest 5-star ratings and direct message feedback from verified users</span>
+        </div>
+
+        <div class="divide-y divide-neutral-200">
+          <div class="py-5">
+            <strong class="text-base font-bold text-ink block mb-1">Skylar Collins</strong>
+            <p class="text-base text-neutral-700 leading-relaxed">"I am someone who really needs direction to start writing and once I'm started I can keep going. I was worried at first because it was an affirmation journal which usually means just words and statements with some quotes from people I don't recognize, this journal is amazing because it gives prompts that follow the affirmation and then allows for plenty of pages to write on in between!"</p>
+            <div class="text-sm text-neutral-500 font-medium text-right mt-2">— on Messenger</div>
+          </div>
+          <div class="py-5">
+            <strong class="text-base font-bold text-ink block mb-1">Eileen</strong>
+            <p class="text-base text-neutral-700 leading-relaxed">"I thought the planner was very well thought out and very minimalist in keeping with the simplicity of life."</p>
+            <div class="text-sm text-neutral-500 font-medium text-right mt-2">— on Messenger</div>
+          </div>
+          <div class="py-5">
+            <strong class="text-base font-bold text-ink block mb-1">Amalina</strong>
+            <p class="text-base text-neutral-700 leading-relaxed">"I like it very much. Very minimalist as I love and I will use it for my journal."</p>
+            <div class="text-sm text-neutral-500 font-medium text-right mt-2">— on Messenger</div>
+          </div>
+          <div class="py-5">
+            <div class="flex items-center justify-between mb-1">
+              <strong class="text-base font-bold text-ink">Schuster</strong>
+              <span class="text-amber-500 tracking-widest text-sm">★★★★★</span>
+            </div>
+            <p class="text-base text-neutral-700 leading-relaxed">Schuster left a 5-star rating on Gumroad</p>
+            <div class="text-sm text-neutral-500 font-medium text-right mt-2">— on Gumroad</div>
+          </div>
+          <div class="py-5">
+            <strong class="text-base font-bold text-ink block mb-1">Megan</strong>
+            <p class="text-base text-neutral-700 leading-relaxed">"The journal is nice. The setup and navigation is simple, and I like the affirmations"</p>
+            <div class="text-sm text-neutral-500 font-medium text-right mt-2">— on Messenger</div>
+          </div>
+          <div class="py-5">
+            <div class="flex items-center justify-between mb-1">
+              <strong class="text-base font-bold text-ink">Johani</strong>
+              <span class="text-amber-500 tracking-widest text-sm">★★★★★</span>
+            </div>
+            <p class="text-base text-neutral-700 leading-relaxed">Johani left a 5-star rating on Gumroad</p>
+            <div class="text-sm text-neutral-500 font-medium text-right mt-2">— on Gumroad</div>
+          </div>
+          <div class="py-5">
+            <div class="flex items-center justify-between mb-1">
+              <strong class="text-base font-bold text-ink">Gale</strong>
+              <span class="text-amber-500 tracking-widest text-sm">★★★★★</span>
+            </div>
+            <p class="text-base text-neutral-700 leading-relaxed">Gale left a 5-star rating on Gumroad</p>
+            <div class="text-sm text-neutral-500 font-medium text-right mt-2">— on Gumroad</div>
+          </div>
+          <div class="py-5">
+            <strong class="text-base font-bold text-ink block mb-1">Laura</strong>
+            <p class="text-base text-neutral-700 leading-relaxed">"I love it"</p>
+            <div class="text-sm text-neutral-500 font-medium text-right mt-2">— on Messenger</div>
+          </div>
+          <div class="py-5">
+            <div class="flex items-center justify-between mb-1">
+              <strong class="text-base font-bold text-ink">Hamdlina</strong>
+              <span class="text-amber-500 tracking-widest text-sm">★★★★★</span>
+            </div>
+            <p class="text-base text-neutral-700 leading-relaxed">Hamdlina left a 5-star rating on Gumroad</p>
+            <div class="text-sm text-neutral-500 font-medium text-right mt-2">— on Gumroad</div>
+          </div>
+          <div class="py-5">
+            <strong class="text-base font-bold text-ink block mb-1">Sheree</strong>
+            <p class="text-base text-neutral-700 leading-relaxed">"It's great thanks"</p>
+            <div class="text-sm text-neutral-500 font-medium text-right mt-2">— on Messenger</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 whitespace-nowrap"
+  >
+    <span class="w-2 h-2 rounded-full bg-gold"></span>
+    <span id="toast-message">Gift link copied to clipboard!</span>
+  </div>
+
+  <script>
+    const DEFAULT_FROM = 'Alex';
+    const DEFAULT_TO = 'Maya';
+    let isReviewsModalOpen = false;
+
+    const reviewSnippets = [
+      {
+        author: 'Skylar Collins',
+        showStars: false,
+        text: '"This journal is amazing because it gives prompts that follow the affirmation and allows plenty of pages to write!"'
+      },
+      {
+        author: 'Eileen',
+        showStars: false,
+        text: '"I thought the planner was very well thought out and very minimalist in keeping with the simplicity of life."'
+      },
+      {
+        author: 'Amalina',
+        showStars: false,
+        text: '"I like it very much. Very minimalist as I love and I will use it for my journal."'
+      },
+      {
+        author: 'Schuster',
+        showStars: true,
+        stars: '★★★★★',
+        text: 'Left a 5-star rating on Gumroad'
+      },
+      {
+        author: 'Megan',
+        showStars: false,
+        text: '"The journal is nice. The setup and navigation is simple, and I like the affirmations"'
+      },
+      {
+        isCta: true,
+        text: 'Tap here to see all customer reviews & ratings ↗'
+      }
+    ];
+
+    let reviewAnimationTimer = null;
+    let reviewStepIndex = 0;
+    let isReviewTooltipActive = false;
+    let isStickyNavVisible = false;
+
+    function initChristmasDateRange() {
+      const rangeEl = document.getElementById('christmas-date-range');
+      if (!rangeEl) return;
+
+      const now = new Date();
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const monthName = months[now.getMonth()];
+      const dayNum = now.getDate();
+
+      if (now.getMonth() === 11 && dayNum >= 25) {
+        rangeEl.textContent = 'Dec 25';
+      } else {
+        rangeEl.textContent = `${monthName} ${dayNum} – Dec 25`;
+      }
+    }
+
+    function syncActiveReviewTooltip() {
+      if (!isReviewTooltipActive) return;
+
+      const staticTip = document.getElementById('reviewStaticTooltip');
+      const stickyTip = document.getElementById('reviewStickyTooltip');
+
+      if (isStickyNavVisible) {
+        if (staticTip) {
+          staticTip.classList.add('opacity-0');
+          staticTip.classList.add('hidden');
+        }
+        if (stickyTip) {
+          stickyTip.classList.remove('hidden');
+          requestAnimationFrame(() => stickyTip.classList.remove('opacity-0'));
+        }
+      } else {
+        if (stickyTip) {
+          stickyTip.classList.add('opacity-0');
+          stickyTip.classList.add('hidden');
+        }
+        if (staticTip) {
+          staticTip.classList.remove('hidden');
+          requestAnimationFrame(() => staticTip.classList.remove('opacity-0'));
+        }
+      }
+    }
+
+    function startReviewTooltipSequence() {
+      if (localStorage.getItem('reviewTooltipDismissed') === 'true') return;
+
+      setTimeout(() => {
+        if (localStorage.getItem('reviewTooltipDismissed') === 'true') return;
+
+        isReviewTooltipActive = true;
+        syncActiveReviewTooltip();
+        runReviewSlideStep();
+      }, 4500);
+    }
+
+    function updateReviewDots(activeIndex) {
+      document.querySelectorAll('.review-dots-container').forEach(container => {
+        const dots = container.querySelectorAll('.review-dot');
+        dots.forEach((dot, idx) => {
+          if (idx === activeIndex) {
+            dot.className = 'review-dot w-4 h-1.5 rounded-full bg-berry transition-all duration-300';
+          } else {
+            dot.className = 'review-dot w-1.5 h-1.5 rounded-full bg-rose-200 transition-all duration-300';
+          }
+        });
+      });
+    }
+
+    function runReviewSlideStep() {
+      if (!isReviewTooltipActive) return;
+
+      const staticTip = document.getElementById('reviewStaticTooltip');
+      const stickyTip = document.getElementById('reviewStickyTooltip');
+      const slideBoxes = document.querySelectorAll('.review-slide-box');
+
+      if (reviewStepIndex >= reviewSnippets.length) {
+        if (staticTip) staticTip.classList.add('opacity-0');
+        if (stickyTip) stickyTip.classList.add('opacity-0');
+        setTimeout(() => {
+          if (staticTip) staticTip.classList.add('hidden');
+          if (stickyTip) stickyTip.classList.add('hidden');
+          isReviewTooltipActive = false;
+          localStorage.setItem('reviewTooltipDismissed', 'true');
+        }, 400);
+        return;
+      }
+
+      const currentIdx = reviewStepIndex;
+      const current = reviewSnippets[currentIdx];
+
+      slideBoxes.forEach(box => {
+        box.style.opacity = '0';
+        box.style.transform = 'translateY(4px)';
+      });
+
+      setTimeout(() => {
+        if (!isReviewTooltipActive) return;
+        slideBoxes.forEach(box => {
+          if (current.isCta) {
+            box.innerHTML = `<div class="text-berry font-bold text-xs sm:text-sm leading-snug text-left">${current.text}</div>`;
+          } else if (current.showStars) {
+            box.innerHTML = `
+              <div class="text-left">
+                <div class="font-bold text-berry text-xs tracking-wide mb-0.5">${current.author}</div>
+                <div class="text-amber-500 tracking-widest text-xs mb-0.5">${current.stars}</div>
+                <div class="font-medium text-ink text-xs sm:text-sm leading-snug">${current.text}</div>
+              </div>
+            `;
+          } else {
+            box.innerHTML = `
+              <div class="text-left">
+                <div class="font-bold text-berry text-xs tracking-wide mb-1">${current.author}</div>
+                <div class="font-medium text-ink text-xs sm:text-sm leading-snug">${current.text}</div>
+              </div>
+            `;
+          }
+
+          box.style.opacity = '1';
+          box.style.transform = 'translateY(0)';
+        });
+
+        updateReviewDots(currentIdx);
+
+        reviewStepIndex++;
+        const duration = current.isCta ? 3200 : 2500;
+        reviewAnimationTimer = setTimeout(runReviewSlideStep, duration);
+      }, 250);
+    }
+
+    function dismissReviewTooltip(e) {
+      if (e) e.stopPropagation();
+      isReviewTooltipActive = false;
+      clearTimeout(reviewAnimationTimer);
+
+      const staticTip = document.getElementById('reviewStaticTooltip');
+      const stickyTip = document.getElementById('reviewStickyTooltip');
+
+      if (staticTip) {
+        staticTip.classList.add('opacity-0');
+        setTimeout(() => staticTip.classList.add('hidden'), 300);
+      }
+      if (stickyTip) {
+        stickyTip.classList.add('opacity-0');
+        setTimeout(() => stickyTip.classList.add('hidden'), 300);
+      }
+      localStorage.setItem('reviewTooltipDismissed', 'true');
+    }
+
+    function initStickyHeaderObserver() {
+      const stickyNav = document.getElementById('stickyNav');
+      const mainHeader = document.getElementById('mainHeader');
+      if (!stickyNav || !mainHeader) return;
+
+      window.addEventListener('scroll', () => {
+        const headerRect = mainHeader.getBoundingClientRect();
+        const shouldBeVisible = headerRect.bottom < 0;
+
+        if (shouldBeVisible !== isStickyNavVisible) {
+          isStickyNavVisible = shouldBeVisible;
+          if (isStickyNavVisible) {
+            stickyNav.classList.remove('-translate-y-full');
+            stickyNav.classList.add('translate-y-0');
+          } else {
+            stickyNav.classList.remove('translate-y-0');
+            stickyNav.classList.add('-translate-y-full');
+          }
+          syncActiveReviewTooltip();
+        }
+      }, { passive: true });
+    }
+
+    /**
+     * Encodes { from, to } into a compact URL-safe Base64 token (?g=...).
+     */
+    function encodeGiftPayload(fromVal, toVal) {
+      const jsonStr = JSON.stringify({ f: fromVal, t: toVal });
+      const bytes = new TextEncoder().encode(jsonStr);
+      let binary = '';
+      bytes.forEach(b => { binary += String.fromCharCode(b); });
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    /**
+     * Decodes ?g=... (or ?from=...&to=... fallback) so identical parameters work seamlessly on index.html.
+     */
+    function parseGiftParamsFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+
+      const token = params.get('g');
+      if (token && token.trim().length > 0) {
+        try {
+          let base64 = token.trim().replace(/-/g, '+').replace(/_/g, '/');
+          while (base64.length % 4) base64 += '=';
+          const binary = atob(base64);
+          const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+          const jsonStr = new TextDecoder().decode(bytes);
+          const parsed = JSON.parse(jsonStr);
+          if (parsed && typeof parsed === 'object') {
+            return {
+              from: typeof parsed.f === 'string' ? parsed.f.trim().slice(0, 45) : '',
+              to: typeof parsed.t === 'string' ? parsed.t.trim().slice(0, 45) : ''
+            };
+          }
+        } catch (err) {
+          return null;
+        }
+      }
+
+      const rawFrom = (params.get('from') || '').trim();
+      const rawTo = (params.get('to') || '').trim();
+      if (rawFrom || rawTo) {
+        return {
+          from: rawFrom.slice(0, 45),
+          to: rawTo.slice(0, 45)
+        };
+      }
+
+      return null;
+    }
+
+    function applyInitialUrlGiftParams() {
+      const prefill = parseGiftParamsFromUrl();
+      if (!prefill) return;
+
+      const fromInput = document.getElementById('input-from');
+      const toInput = document.getElementById('input-to');
+      if (fromInput && prefill.from) fromInput.value = prefill.from;
+      if (toInput && prefill.to) toInput.value = prefill.to;
+    }
+
+    /**
+     * Builds the personalized r.html link for the recipient.
+     */
+    function getReceiverPageUrl(fromVal, toVal) {
+      const url = new URL('r.html', window.location.href);
+      url.searchParams.set('g', encodeGiftPayload(fromVal, toVal));
+      return url.toString();
+    }
+
+    function areNamesValid() {
+      const fromVal = document.getElementById('input-from').value.trim();
+      const toVal = document.getElementById('input-to').value.trim();
+      return Boolean(fromVal && toVal);
+    }
+
+    let receiverAlertTimer;
+    function showReceiverLinkAlert(message) {
+      const alertBox = document.getElementById('receiver-link-alert');
+      const alertText = document.getElementById('receiver-link-alert-text');
+      if (!alertBox || !alertText) return;
+
+      alertText.textContent = message;
+      alertBox.classList.remove('hidden');
+      requestAnimationFrame(() => alertBox.classList.remove('opacity-0'));
+
+      clearTimeout(receiverAlertTimer);
+      receiverAlertTimer = setTimeout(() => {
+        alertBox.classList.add('opacity-0');
+        setTimeout(() => alertBox.classList.add('hidden'), 200);
+      }, 3200);
+    }
+
+    function requireNamesOrFocus(showOverLink = false) {
+      const fromInput = document.getElementById('input-from');
+      const toInput = document.getElementById('input-to');
+      const fromVal = fromInput.value.trim();
+      const toVal = toInput.value.trim();
+
+      if (!fromVal && !toVal) {
+        const msg = 'Enter your name and recipient’s name first.';
+        if (showOverLink) showReceiverLinkAlert(msg);
+        showToast(msg);
+        fromInput.focus();
+        return false;
+      }
+      if (!fromVal) {
+        const msg = 'Please enter your name (From) first.';
+        if (showOverLink) showReceiverLinkAlert(msg);
+        showToast(msg);
+        fromInput.focus();
+        return false;
+      }
+      if (!toVal) {
+        const msg = 'Please enter the recipient’s name (To) first.';
+        if (showOverLink) showReceiverLinkAlert(msg);
+        showToast(msg);
+        toInput.focus();
+        return false;
+      }
+      return true;
+    }
+
+    function handleOpenReceiverView(e) {
+      if (!requireNamesOrFocus(true)) {
+        e.preventDefault();
+        return false;
+      }
+      return true;
+    }
+
+    function handleWhatsAppShare(e) {
+      if (!requireNamesOrFocus(false)) {
+        e.preventDefault();
+        return false;
+      }
+      return true;
+    }
+
+    function updateGiftPreview() {
+      const fromVal = document.getElementById('input-from').value.trim();
+      const toVal = document.getElementById('input-to').value.trim();
+
+      document.getElementById('preview-from').textContent = fromVal || DEFAULT_FROM;
+      document.getElementById('preview-to').textContent = toVal || DEFAULT_TO;
+
+      const urlInput = document.getElementById('generated-url');
+      const previewLink = document.getElementById('preview-gift-link');
+      const copyBtn = document.getElementById('copy-link-btn');
+      const whatsappBtn = document.getElementById('whatsapp-share-btn');
+      const nativeShareBtn = document.getElementById('native-share-btn');
+
+      if (fromVal && toVal) {
+        const shareUrl = getReceiverPageUrl(fromVal, toVal);
+        urlInput.value = shareUrl;
+        urlInput.classList.remove('text-neutral-500');
+        urlInput.classList.add('text-ink');
+
+        previewLink.href = shareUrl;
+
+        copyBtn.className = 'shrink-0 px-6 py-3.5 bg-ink hover:bg-neutral-800 active:scale-[0.99] text-white text-sm font-semibold rounded-2xl transition-all flex items-center justify-center gap-2 cursor-pointer';
+
+        const whatsappMessage = `Merry Christmas ${toVal}! 🎄🎁 I sent you a personalized 30 Affirmations & Journal Prompts gift ($2.99 value) — an anytime, anywhere guided positivity journal. Unwrap & download it free here: ${shareUrl}`;
+        whatsappBtn.href = `https://wa.me/?text=${encodeURIComponent(whatsappMessage)}`;
+        whatsappBtn.className = 'py-4 px-6 bg-pine hover:bg-[#162C23] active:scale-[0.99] text-white font-semibold rounded-2xl transition-all flex items-center justify-center gap-2 text-base cursor-pointer';
+
+        nativeShareBtn.className = 'py-4 px-6 bg-berry hover:bg-[#731E2B] active:scale-[0.99] text-white font-semibold rounded-2xl transition-all flex items-center justify-center gap-2 text-base cursor-pointer';
+      } else {
+        urlInput.value = '';
+        urlInput.classList.remove('text-ink');
+        urlInput.classList.add('text-neutral-500');
+
+        previewLink.href = 'r.html';
+
+        copyBtn.className = 'shrink-0 px-6 py-3.5 bg-neutral-200 text-neutral-500 text-sm font-semibold rounded-2xl transition-all flex items-center justify-center gap-2 cursor-not-allowed';
+
+        whatsappBtn.href = '#';
+        whatsappBtn.className = 'py-4 px-6 bg-pine/45 text-white/90 font-semibold rounded-2xl transition-all flex items-center justify-center gap-2 text-base cursor-not-allowed';
+
+        nativeShareBtn.className = 'py-4 px-6 bg-berry/45 text-white/90 font-semibold rounded-2xl transition-all flex items-center justify-center gap-2 text-base cursor-not-allowed';
+      }
+    }
+
+    async function copyGiftLink() {
+      if (!requireNamesOrFocus(false)) return;
+
+      const shareUrl = document.getElementById('generated-url').value;
+      const toVal = document.getElementById('input-to').value.trim();
+
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast(`Gift link for ${toVal} copied!`);
+      } catch (err) {
+        const input = document.getElementById('generated-url');
+        input.select();
+        document.execCommand('copy');
+        showToast(`Gift link for ${toVal} copied!`);
+      }
+    }
+
+    async function nativeShareGift() {
+      if (!requireNamesOrFocus(false)) return;
+
+      const shareUrl = document.getElementById('generated-url').value;
+      const fromVal = document.getElementById('input-from').value.trim();
+      const toVal = document.getElementById('input-to').value.trim();
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `A Christmas Gift For ${toVal}`,
+            text: `Merry Christmas ${toVal}! ${fromVal} sent you a personalized 30 Affirmations & Journal Prompts gift ($2.99 value).`,
+            url: shareUrl
+          });
+        } catch (err) {
+          if (err.name !== 'AbortError') {
+            copyGiftLink();
+          }
+        }
+      } else {
+        copyGiftLink();
+      }
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.textContent = message;
+
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 3000);
+    }
+
+    function openReviewsModal() {
+      dismissReviewTooltip();
+      const modal = document.getElementById('reviewsModal');
+      const dialog = document.getElementById('reviewsModalDialog');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => {
+        modal.classList.remove('opacity-0');
+        dialog.classList.remove('scale-95');
+        dialog.classList.add('scale-100');
+      });
+      document.body.style.overflow = 'hidden';
+
+      if (!isReviewsModalOpen) {
+        history.pushState({ reviewsModalOpen: true }, '');
+        isReviewsModalOpen = true;
+      }
+    }
+
+    function closeReviewsModal(fromHistory = false) {
+      const modal = document.getElementById('reviewsModal');
+      const dialog = document.getElementById('reviewsModalDialog');
+      modal.classList.add('opacity-0');
+      dialog.classList.remove('scale-100');
+      dialog.classList.add('scale-95');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 200);
+      document.body.style.overflow = '';
+
+      if (isReviewsModalOpen && !fromHistory) {
+        history.back();
+      }
+      isReviewsModalOpen = false;
+    }
+
+    function handleReviewsModalBackdrop(e) {
+      if (e.target === document.getElementById('reviewsModal')) {
+        closeReviewsModal();
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      if (isReviewsModalOpen) closeReviewsModal(true);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isReviewsModalOpen) {
+        closeReviewsModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initChristmasDateRange();
+      applyInitialUrlGiftParams();
+      updateGiftPreview();
+      initStickyHeaderObserver();
+      startReviewTooltipSequence();
+    });
+  </script>
+</body>
+</html>
