@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-     <title>Affirzone - Digital Annotation Journals</title>
-     
-     <script type="text/javascript">
+    <title>Affirzone - Digital Annotation Journals &amp; Trackers</title>
+
+    <script type="text/javascript">
       (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
             t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
@@ -14,7 +14,6 @@
         })(window, document, "clarity", "script", "xg32oivvqi");
     </script>
 
-   
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
@@ -27,6 +26,7 @@
         }
 
         body {
+            background-color: #ffffff;
             font-family: 'Inter', sans-serif;
             background: linear-gradient(to bottom right, rgba(239, 246, 255, 0.5), rgba(209, 250, 229, 0.25), rgba(255, 228, 230, 0.35));
             min-height: 100vh;
@@ -165,6 +165,11 @@
             overflow: hidden;
         }
 
+        .page-card.tracker-card {
+            aspect-ratio: 16 / 10;
+            border-radius: 8px;
+        }
+
         .page-card:hover {
             transform: translateY(-8px);
             box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
@@ -187,6 +192,10 @@
                 width: 82vw;
             }
 
+            .page-card.tracker-card {
+                width: 88vw;
+            }
+
             .scroll-fade-left,
             .scroll-fade-right {
                 width: 20px;
@@ -202,6 +211,10 @@
             .page-card {
                 width: calc((100% - 3rem) / 2.3);
             }
+
+            .page-card.tracker-card {
+                width: calc((100% - 1.5rem) / 1.35);
+            }
         }
 
         @media (min-width: 1024px) {
@@ -212,6 +225,10 @@
 
             .page-card {
                 width: calc((100% - 4.5rem) / 3.1);
+            }
+
+            .page-card.tracker-card {
+                width: calc((100% - 1.5rem) / 1.8);
             }
         }
 
@@ -245,6 +262,108 @@
 
         .scroll-arrow.right {
             right: -1.5rem;
+        }
+
+        .carousel-thumbs {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.45rem 0.65rem;
+            margin: 0 auto 1.5rem auto;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+            max-width: calc(100% - 2rem);
+            overflow-x: auto;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .carousel-thumbs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-dots {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.75rem;
+            margin: 0 auto 1.5rem auto;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            border-radius: 50rem;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            padding: 0;
+            border: none;
+            border-radius: 50rem;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .carousel-dot:hover {
+            background: #94a3b8;
+        }
+
+        .carousel-dot.active {
+            width: 22px;
+            height: 9px;
+            background: #3b82f6;
+            box-shadow: 0 2px 6px rgba(59, 130, 246, 0.35);
+        }
+
+        .thumb-item {
+            flex-shrink: 0;
+            padding: 2px;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            opacity: 0.72;
+            transition: all 0.2s ease;
+            overflow: hidden;
+        }
+
+        .thumb-item:hover {
+            opacity: 1;
+            border-color: #93c5fd;
+        }
+
+        .thumb-item.active {
+            border: 2px solid #60a5fa;
+            opacity: 1;
+            box-shadow: 0 2px 8px rgba(96, 165, 250, 0.35);
+        }
+
+        .thumb-item.tracker-thumb {
+            width: 64px;
+            aspect-ratio: 16 / 10;
+        }
+
+        .thumb-item.journal-thumb {
+            width: 40px;
+            aspect-ratio: 1 / 1.414;
+        }
+
+        .thumb-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+            pointer-events: none;
         }
 
         .size-pills {
@@ -700,6 +819,28 @@
             margin-top: 1rem;
         }
 
+        .pro-tracker-section {
+            position: relative;
+            background:
+                radial-gradient(ellipse at 85% 0%, rgba(28, 193, 145, 0.14) 0%, transparent 55%),
+                radial-gradient(ellipse at 10% 100%, rgba(19, 144, 240, 0.08) 0%, transparent 55%),
+                #ffffff;
+            border: 1px solid rgba(209, 250, 229, 0.9);
+            border-radius: 28px;
+            box-shadow: 0 24px 48px -20px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+            overflow: hidden;
+        }
+
+        .pro-tracker-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--brand-green), var(--brand-blue));
+        }
+
         #imageModal {
             position: fixed;
             inset: 0;
@@ -880,7 +1021,7 @@
       <div class="container py-2">
         <div class="d-flex justify-content-between align-items-center">
           <img src="media/Affirzone-logo.png" alt="Affirzone Logo" style="height: 28px; object-fit: contain;" />
-          
+
           <div class="review-btn-container">
             <button class="review-nav-btn" onclick="openReviewsModal()" aria-label="Customer Feedback">
               <svg class="star-icon" width="14" height="14" viewBox="0 0 24 24">
@@ -909,7 +1050,7 @@
     <nav class="container pt-4 pb-2">
       <div class="d-flex justify-content-between align-items-center">
         <img src="media/Affirzone-logo.png" alt="Affirzone Logo" style="height: 36px; object-fit: contain;" />
-        
+
         <div class="review-btn-container">
           <button class="review-nav-btn" onclick="openReviewsModal()" aria-label="Customer Feedback">
             <svg class="star-icon" width="15" height="15" viewBox="0 0 24 24">
@@ -935,29 +1076,22 @@
 
     <!-- Header -->
     <header id="mainHeader" class="container text-center py-5 mb-3">
-      <h1 class="hero-title fw-bolder mb-5" style="letter-spacing: -0.02em; line-height: 1.2;">
-        Minimalist Journals for
+      <h1 class="hero-title fw-bolder mb-0" style="letter-spacing: -0.02em; line-height: 1.2;">
+        Journals &amp; Trackers
         <br class="d-none d-sm-block" />
-        <span class="brand-gradient-text mt-2">Digital Annotation</span>
+        <span class="brand-gradient-text mt-2">Documents</span>
       </h1>
-      <p class="lead text-secondary mx-auto mb-4 lh-lg" style="max-width: 48rem; font-weight: 500; font-size: 1.15rem;">
-        Beautifully crafted PDF prompts designed to build positivity. Ready to import instantly into
-        <span class="app-highlight px-1">GoodNotes</span>,
-        <span class="app-highlight px-1">Notability</span>,
-        or any
-        <span class="app-highlight px-1">other tablet app</span>.
-      </p>
     </header>
 
-    <main id="products-container" class="container pb-5">
-    </main>
+    <!-- Dynamic Lazy-Loaded Feed (Trackers first, then Journals) -->
+    <main id="products-container" class="container pb-5"></main>
 
     <!-- Footer with Prompts Link -->
     <footer class="text-center text-muted py-5 mt-5 border-top border-light-subtle">
       <div class="container">
         <div class="footer-prompts-banner mb-5 text-start d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
           <div>
-            <h6 class="fw-bold text-dark mb-1">Affirmations & Journal Prompts</h6>
+            <h6 class="fw-bold text-dark mb-1">Affirmations &amp; Journal Prompts</h6>
             <p class="text-secondary small mb-0">Explore our curated collection of free guided prompts and topics designed to bring clarity to your daily routine.</p>
           </div>
           <a href="prompts.html" target="_blank" class="btn btn-sm btn-dark rounded-pill fw-semibold px-3 py-2 text-nowrap align-self-start align-self-sm-center d-flex align-items-center gap-1">
@@ -986,7 +1120,7 @@
         <div class="reviews-modal-header">
           <div class="d-flex align-items-center gap-2">
             <h5 class="mb-0 fw-bold">Customer Feedback</h5>
-            <span class="badge bg-dark text-white rounded-pill px-2.5 py-1">Ratings & Messages</span>
+            <span class="badge bg-dark text-white rounded-pill px-2.5 py-1">Ratings &amp; Messages</span>
           </div>
           <button class="modal-close-btn-lg" onclick="closeReviewsModal()" aria-label="Close modal">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -998,11 +1132,10 @@
 
         <div class="reviews-modal-body">
           <div class="p-3 rounded-4 text-center mb-3" style="background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%); border: 1px solid #dcfce7;">
-            <p class="fw-bold mb-0 text-dark">Real Feedback Across Gumroad & Messenger</p>
+            <p class="fw-bold mb-0 text-dark">Real Feedback Across Gumroad &amp; Messenger</p>
             <span class="text-muted small">Honest 5-star ratings and direct message feedback from verified users</span>
           </div>
 
-          <!-- 1: Eileen (Messenger) -->
           <div class="review-list-row">
             <div class="mb-1">
               <strong class="review-author-name text-dark d-block">Eileen</strong>
@@ -1013,7 +1146,6 @@
             <div class="review-source-text">— on Messenger</div>
           </div>
 
-          <!-- 2: Amalina (Messenger) -->
           <div class="review-list-row">
             <div class="mb-1">
               <strong class="review-author-name text-dark d-block">Amalina</strong>
@@ -1024,7 +1156,6 @@
             <div class="review-source-text">— on Messenger</div>
           </div>
 
-          <!-- 3: Schuster (Gumroad) -->
           <div class="review-list-row">
             <div class="d-flex align-items-center justify-content-between mb-1">
               <strong class="review-author-name text-dark">Schuster</strong>
@@ -1034,7 +1165,6 @@
             <div class="review-source-text">— on Gumroad</div>
           </div>
 
-          <!-- 4: Megan (Messenger) -->
           <div class="review-list-row">
             <div class="mb-1">
               <strong class="review-author-name text-dark d-block">Megan</strong>
@@ -1045,7 +1175,6 @@
             <div class="review-source-text">— on Messenger</div>
           </div>
 
-          <!-- 5: Johani (Gumroad) -->
           <div class="review-list-row">
             <div class="d-flex align-items-center justify-content-between mb-1">
               <strong class="review-author-name text-dark">Johani</strong>
@@ -1055,7 +1184,6 @@
             <div class="review-source-text">— on Gumroad</div>
           </div>
 
-          <!-- 6: Gale (Gumroad) -->
           <div class="review-list-row">
             <div class="d-flex align-items-center justify-content-between mb-1">
               <strong class="review-author-name text-dark">Gale</strong>
@@ -1065,7 +1193,6 @@
             <div class="review-source-text">— on Gumroad</div>
           </div>
 
-          <!-- 7: Laura (Messenger) -->
           <div class="review-list-row">
             <div class="mb-1">
               <strong class="review-author-name text-dark d-block">Laura</strong>
@@ -1076,7 +1203,6 @@
             <div class="review-source-text">— on Messenger</div>
           </div>
 
-          <!-- 8: Hamdlina (Gumroad) -->
           <div class="review-list-row">
             <div class="d-flex align-items-center justify-content-between mb-1">
               <strong class="review-author-name text-dark">Hamdlina</strong>
@@ -1086,7 +1212,6 @@
             <div class="review-source-text">— on Gumroad</div>
           </div>
 
-          <!-- 9: Sheree (Messenger) -->
           <div class="review-list-row">
             <div class="mb-1">
               <strong class="review-author-name text-dark d-block">Sheree</strong>
@@ -1147,721 +1272,1064 @@
     <script>
       document.getElementById('year').textContent = new Date().getFullYear();
 
-        const productsData = [
-            {
-                id: '30-cursive',
-                count: '30',
-                countColor: 'text-rose-500',
-                type: 'Cursive',
-                titleSuffix: 'Affirmations & Journal Prompts PDF',
-                price: 2.99,
-                linkLetter: 'https://affirzone.gumroad.com/l/30-affirmations-journal-cursive-minimalist-black-letter-pdf',
-                linkA4: 'https://affirzone.gumroad.com/l/30-affirmations-journal-cursive-minimalist-black-A4-pdf',
-                pages: ['media/journal/30 cursive/01-Journal-Cover.png', 'media/journal/30 cursive/02-Prompt-Showcase.png', 'media/journal/30 cursive/03-Writing-Space-Zoom.png', 'media/journal/30 cursive/04-Categories-Fan.png', 'media/journal/30 cursive/07-Complete-Bundle-Showcase.png', 'media/journal/30 cursive/08-App-Compatibility.png', 'media/journal/30 cursive/05-When-to-Use.png', 'media/journal/30 cursive/06-How-to-Use.png']
-            },
-            {
-                id: '30-normal',
-                count: '30',
-                countColor: 'text-rose-500',
-                type: 'Normal',
-                titleSuffix: 'Affirmations & Journal Prompts PDF',
-                price: 2.99,
-                linkLetter: 'https://affirzone.gumroad.com/l/30-affirmations-journal-minimalist-black-letter-pdf',
-                linkA4: 'https://affirzone.gumroad.com/l/30-affirmations-journal-minimalist-black-A4-pdf',
-                pages: ['media/journal/30 normal/01-Journal-Cover.png', 'media/journal/30 normal/02-Prompt-Showcase.png', 'media/journal/30 normal/03-Writing-Space-Zoom.png', 'media/journal/30 normal/04-Categories-Fan.png', 'media/journal/30 normal/07-Complete-Bundle-Showcase.png', 'media/journal/30 normal/08-App-Compatibility.png', 'media/journal/30 normal/05-When-to-Use.png', 'media/journal/30 normal/06-How-to-Use.png']
-            },
-            {
-                id: '60-cursive',
-                count: '60',
-                countColor: 'text-emerald-500',
-                type: 'Cursive',
-                titleSuffix: 'Affirmations & Journal Prompts PDF',
-                price: 3.99,
-                linkLetter: 'https://affirzone.gumroad.com/l/60-affirmations-journal-cursive-minimalist-black-letter-pdf',
-                linkA4: 'https://affirzone.gumroad.com/l/60-affirmations-journal-cursive-minimalist-black-A4-pdf',
-                pages: ['media/journal/60 cursive/01-Journal-Cover.png', 'media/journal/60 cursive/02-Prompt-Showcase.png', 'media/journal/60 cursive/03-Writing-Space-Zoom.png', 'media/journal/60 cursive/04-Categories-Fan.png', 'media/journal/60 cursive/07-Complete-Bundle-Showcase.png', 'media/journal/60 cursive/08-App-Compatibility.png', 'media/journal/60 cursive/05-When-to-Use.png', 'media/journal/60 cursive/06-How-to-Use.png']
-            },
-            {
-                id: '60-normal',
-                count: '60',
-                countColor: 'text-emerald-500',
-                type: 'Normal',
-                titleSuffix: 'Affirmations & Journal Prompts PDF',
-                price: 3.99,
-                linkLetter: 'https://affirzone.gumroad.com/l/60-affirmations-journal-minimalist-black-letter-pdf',
-                linkA4: 'https://affirzone.gumroad.com/l/60-affirmations-journal-minimalist-black-A4-pdf',
-                pages: ['media/journal/60 normal/01-Journal-Cover.png', 'media/journal/60 normal/02-Prompt-Showcase.png', 'media/journal/60 normal/03-Writing-Space-Zoom.png', 'media/journal/60 normal/04-Categories-Fan.png', 'media/journal/60 normal/07-Complete-Bundle-Showcase.png', 'media/journal/60 normal/08-App-Compatibility.png', 'media/journal/60 normal/05-When-to-Use.png', 'media/journal/60 normal/06-How-to-Use.png']
-            },
-            {
-                id: '90-cursive',
-                count: '90',
-                countColor: 'text-indigo-500',
-                type: 'Cursive',
-                titleSuffix: 'Affirmations & Journal Prompts PDF',
-                price: 4.99,
-                linkLetter: 'https://affirzone.gumroad.com/l/90-affirmations-journal-cursive-minimalist-black-letter-pdf',
-                linkA4: 'https://affirzone.gumroad.com/l/90-affirmations-journal-cursive-minimalist-black-A4-pdf',
-                pages: ['media/journal/90 cursive/01-Journal-Cover.png', 'media/journal/90 cursive/02-Prompt-Showcase.png', 'media/journal/90 cursive/03-Writing-Space-Zoom.png', 'media/journal/90 cursive/04-Categories-Fan.png', 'media/journal/90 cursive/07-Complete-Bundle-Showcase.png', 'media/journal/90 cursive/08-App-Compatibility.png', 'media/journal/90 cursive/05-When-to-Use.png', 'media/journal/90 cursive/06-How-to-Use.png']
-            },
-            {
-                id: '90-normal',
-                count: '90',
-                countColor: 'text-indigo-500',
-                type: 'Normal',
-                titleSuffix: 'Affirmations & Journal Prompts PDF',
-                price: 4.99,
-                linkLetter: 'https://affirzone.gumroad.com/l/90-affirmations-journal-minimalist-black-letter-pdf',
-                linkA4: 'https://affirzone.gumroad.com/l/90-affirmations-journal-minimalist-black-A4-pdf',
-                pages: ['media/journal/90 normal/01-Journal-Cover.png', 'media/journal/90 normal/02-Prompt-Showcase.png', 'media/journal/90 normal/03-Writing-Space-Zoom.png', 'media/journal/90 normal/04-Categories-Fan.png', 'media/journal/90 normal/07-Complete-Bundle-Showcase.png', 'media/journal/90 normal/08-App-Compatibility.png', 'media/journal/90 normal/05-When-to-Use.png', 'media/journal/90 normal/06-How-to-Use.png']
-            }
-        ];
+      // Exact image paths mapped from media/planner/ directory
+      const trackersData = [
+        {
+          id: 'budget-free',
+          kind: 'tracker',
+          label: 'Free',
+          labelColor: 'text-indigo-500',
+          title: 'Monthly Budget Planner',
+          price: 'Free',
+          btnText: 'Get Free Sheet',
+          isPro: false,
+          link: 'https://affirzone.gumroad.com/',
+          pages: [
+            'media/planner/free-budget-planner/1.png',
+            'media/planner/free-budget-planner/2.png',
+            'media/planner/free-budget-planner/3.png',
+            'media/planner/free-budget-planner/4.png'
+          ]
+        },
+        {
+          id: 'budget-pro',
+          kind: 'tracker',
+          label: 'Pro',
+          labelColor: 'text-emerald-500',
+          title: 'Monthly Budget Planner',
+          price: '$1.99',
+          originalPrice: '$2.99',
+          offerTag: '🎉 New Year Offer · Until Jan 5',
+          btnText: 'Get Pro Sheet',
+          isPro: true,
+          link: 'https://affirzone.gumroad.com/',
+          pages: [
+            'media/planner/pro-budget-planner/1.png',
+            'media/planner/pro-budget-planner/2.png',
+            'media/planner/pro-budget-planner/3.png',
+            'media/planner/pro-budget-planner/4.png',
+            'media/planner/pro-budget-planner/5.png',
+            'media/planner/pro-budget-planner/6.png'
+          ]
+        }
+      ];
 
-        function getSortedProducts() {
-            let sorted = [...productsData];
-            const urlParams = new URLSearchParams(window.location.search);
-            const journalQuery = urlParams.get('journal');
-            if (journalQuery) {
-                const lowerQuery = journalQuery.toLowerCase().trim().replace(/\s+/g, ' ');
-                const mapping = {
-                    '30 cursive affirmation journal letter': '30-cursive', '30 normal affirmation journal letter': '30-normal',
-                    '60 cursive affirmation journal letter': '60-cursive', '60 normal affirmation journal letter': '60-normal',
-                    '90 cursive affirmation journal letter': '90-cursive', '90 normal affirmation journal letter': '90-normal'
-                };
-                const targetId = mapping[lowerQuery];
-                if (targetId) {
-                    const targetProduct = sorted.find(p => p.id === targetId);
-                    if (targetProduct) { sorted = [targetProduct, ...sorted.filter(p => p.id !== targetId)]; }
-                }
-            }
-            return sorted;
+      const productsData = [
+        {
+          id: '30-cursive',
+          kind: 'journal',
+          count: '30',
+          countColor: 'text-rose-500',
+          type: 'Cursive',
+          titleSuffix: 'Affirmations & Journal Prompts PDF',
+          price: 2.99,
+          linkLetter: 'https://affirzone.gumroad.com/l/30-affirmations-journal-cursive-minimalist-black-letter-pdf',
+          linkA4: 'https://affirzone.gumroad.com/l/30-affirmations-journal-cursive-minimalist-black-A4-pdf',
+          pages: ['media/journal/30 cursive/01-Journal-Cover.png', 'media/journal/30 cursive/02-Prompt-Showcase.png', 'media/journal/30 cursive/03-Writing-Space-Zoom.png', 'media/journal/30 cursive/04-Categories-Fan.png', 'media/journal/30 cursive/07-Complete-Bundle-Showcase.png', 'media/journal/30 cursive/08-App-Compatibility.png', 'media/journal/30 cursive/05-When-to-Use.png', 'media/journal/30 cursive/06-How-to-Use.png']
+        },
+        {
+          id: '30-normal',
+          kind: 'journal',
+          count: '30',
+          countColor: 'text-rose-500',
+          type: 'Normal',
+          titleSuffix: 'Affirmations & Journal Prompts PDF',
+          price: 2.99,
+          linkLetter: 'https://affirzone.gumroad.com/l/30-affirmations-journal-minimalist-black-letter-pdf',
+          linkA4: 'https://affirzone.gumroad.com/l/30-affirmations-journal-minimalist-black-A4-pdf',
+          pages: ['media/journal/30 normal/01-Journal-Cover.png', 'media/journal/30 normal/02-Prompt-Showcase.png', 'media/journal/30 normal/03-Writing-Space-Zoom.png', 'media/journal/30 normal/04-Categories-Fan.png', 'media/journal/30 normal/07-Complete-Bundle-Showcase.png', 'media/journal/30 normal/08-App-Compatibility.png', 'media/journal/30 normal/05-When-to-Use.png', 'media/journal/30 normal/06-How-to-Use.png']
+        },
+        {
+          id: '60-cursive',
+          kind: 'journal',
+          count: '60',
+          countColor: 'text-emerald-500',
+          type: 'Cursive',
+          titleSuffix: 'Affirmations & Journal Prompts PDF',
+          price: 3.99,
+          linkLetter: 'https://affirzone.gumroad.com/l/60-affirmations-journal-cursive-minimalist-black-letter-pdf',
+          linkA4: 'https://affirzone.gumroad.com/l/60-affirmations-journal-cursive-minimalist-black-A4-pdf',
+          pages: ['media/journal/60 cursive/01-Journal-Cover.png', 'media/journal/60 cursive/02-Prompt-Showcase.png', 'media/journal/60 cursive/03-Writing-Space-Zoom.png', 'media/journal/60 cursive/04-Categories-Fan.png', 'media/journal/60 cursive/07-Complete-Bundle-Showcase.png', 'media/journal/60 cursive/08-App-Compatibility.png', 'media/journal/60 cursive/05-When-to-Use.png', 'media/journal/60 cursive/06-How-to-Use.png']
+        },
+        {
+          id: '60-normal',
+          kind: 'journal',
+          count: '60',
+          countColor: 'text-emerald-500',
+          type: 'Normal',
+          titleSuffix: 'Affirmations & Journal Prompts PDF',
+          price: 3.99,
+          linkLetter: 'https://affirzone.gumroad.com/l/60-affirmations-journal-minimalist-black-letter-pdf',
+          linkA4: 'https://affirzone.gumroad.com/l/60-affirmations-journal-minimalist-black-A4-pdf',
+          pages: ['media/journal/60 normal/01-Journal-Cover.png', 'media/journal/60 normal/02-Prompt-Showcase.png', 'media/journal/60 normal/03-Writing-Space-Zoom.png', 'media/journal/60 normal/04-Categories-Fan.png', 'media/journal/60 normal/07-Complete-Bundle-Showcase.png', 'media/journal/60 normal/08-App-Compatibility.png', 'media/journal/60 normal/05-When-to-Use.png', 'media/journal/60 normal/06-How-to-Use.png']
+        },
+        {
+          id: '90-cursive',
+          kind: 'journal',
+          count: '90',
+          countColor: 'text-indigo-500',
+          type: 'Cursive',
+          titleSuffix: 'Affirmations & Journal Prompts PDF',
+          price: 4.99,
+          linkLetter: 'https://affirzone.gumroad.com/l/90-affirmations-journal-cursive-minimalist-black-letter-pdf',
+          linkA4: 'https://affirzone.gumroad.com/l/90-affirmations-journal-cursive-minimalist-black-A4-pdf',
+          pages: ['media/journal/90 cursive/01-Journal-Cover.png', 'media/journal/90 cursive/02-Prompt-Showcase.png', 'media/journal/90 cursive/03-Writing-Space-Zoom.png', 'media/journal/90 cursive/04-Categories-Fan.png', 'media/journal/90 cursive/07-Complete-Bundle-Showcase.png', 'media/journal/90 cursive/08-App-Compatibility.png', 'media/journal/90 cursive/05-When-to-Use.png', 'media/journal/90 cursive/06-How-to-Use.png']
+        },
+        {
+          id: '90-normal',
+          kind: 'journal',
+          count: '90',
+          countColor: 'text-indigo-500',
+          type: 'Normal',
+          titleSuffix: 'Affirmations & Journal Prompts PDF',
+          price: 4.99,
+          linkLetter: 'https://affirzone.gumroad.com/l/90-affirmations-journal-minimalist-black-letter-pdf',
+          linkA4: 'https://affirzone.gumroad.com/l/90-affirmations-journal-minimalist-black-A4-pdf',
+          pages: ['media/journal/90 normal/01-Journal-Cover.png', 'media/journal/90 normal/02-Prompt-Showcase.png', 'media/journal/90 normal/03-Writing-Space-Zoom.png', 'media/journal/90 normal/04-Categories-Fan.png', 'media/journal/90 normal/07-Complete-Bundle-Showcase.png', 'media/journal/90 normal/08-App-Compatibility.png', 'media/journal/90 normal/05-When-to-Use.png', 'media/journal/90 normal/06-How-to-Use.png']
+        }
+      ];
+
+      function getSortedJournals() {
+        let sorted = [...productsData];
+        const urlParams = new URLSearchParams(window.location.search);
+        const journalQuery = urlParams.get('journal');
+        if (journalQuery) {
+          const lowerQuery = journalQuery.toLowerCase().trim().replace(/\s+/g, ' ');
+          const mapping = {
+            '30 cursive affirmation journal letter': '30-cursive', '30 normal affirmation journal letter': '30-normal',
+            '60 cursive affirmation journal letter': '60-cursive', '60 normal affirmation journal letter': '60-normal',
+            '90 cursive affirmation journal letter': '90-cursive', '90 normal affirmation journal letter': '90-normal'
+          };
+          const targetId = mapping[lowerQuery];
+          if (targetId) {
+            const targetProduct = sorted.find(p => p.id === targetId);
+            if (targetProduct) { sorted = [targetProduct, ...sorted.filter(p => p.id !== targetId)]; }
+          }
+        }
+        return sorted;
+      }
+
+      // Unified ordered feed: Trackers first, then Journals (supports URL param to promote any product to top)
+      function getSortedFeed() {
+        let sorted = [...trackersData, ...productsData];
+        const urlParams = new URLSearchParams(window.location.search);
+        const query = urlParams.get('journal') || urlParams.get('product') || urlParams.get('tracker');
+        if (query) {
+          const lowerQuery = query.toLowerCase().trim().replace(/\s+/g, ' ');
+          const mapping = {
+            'free monthly budget planner': 'budget-free',
+            'free budget planner': 'budget-free',
+            'budget free': 'budget-free',
+            'pro monthly budget planner': 'budget-pro',
+            'pro budget planner': 'budget-pro',
+            'budget pro': 'budget-pro',
+            '30 cursive affirmation journal letter': '30-cursive',
+            '30 normal affirmation journal letter': '30-normal',
+            '60 cursive affirmation journal letter': '60-cursive',
+            '60 normal affirmation journal letter': '60-normal',
+            '90 cursive affirmation journal letter': '90-cursive',
+            '90 normal affirmation journal letter': '90-normal'
+          };
+          const targetId = mapping[lowerQuery] || lowerQuery;
+          const targetItem = sorted.find(item => item.id.toLowerCase() === targetId);
+          if (targetItem) {
+            sorted = [targetItem, ...sorted.filter(item => item.id !== targetItem.id)];
+          }
+        }
+        return sorted;
+      }
+
+      const allFeedItems = getSortedFeed();
+      const BATCH_SIZE = 4;
+      let loadedCount = 0;
+      let batchObserver = null;
+      let tooltipsInitialized = false;
+
+      window.scrollCarousel = function (btn, direction) {
+        const wrapper = btn.closest('.scroll-container-wrapper');
+        const section = wrapper ? wrapper.closest('.py-5') : null;
+        if (section && section._stopAutoSlide) section._stopAutoSlide();
+        const row = wrapper.querySelector('.image-scroll-row');
+        const cardWidth = row.querySelector('.page-card').offsetWidth;
+        const scrollAmount = (cardWidth + 24) * 2;
+        row.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
+      };
+
+      function updateCarouselArrows(wrapper) {
+        const row = wrapper.querySelector('.image-scroll-row');
+        const leftBtn = wrapper.querySelector('.scroll-arrow.left');
+        const rightBtn = wrapper.querySelector('.scroll-arrow.right');
+        if (!row || !leftBtn || !rightBtn) return;
+
+        if (row.scrollLeft <= 5) leftBtn.classList.add('opacity-0', 'pe-none');
+        else leftBtn.classList.remove('opacity-0', 'pe-none');
+
+        if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 5) rightBtn.classList.add('opacity-0', 'pe-none');
+        else rightBtn.classList.remove('opacity-0', 'pe-none');
+
+        updateActiveThumb(wrapper);
+      }
+
+      window.scrollToSlide = function (thumbBtn, slideIndex) {
+        const section = thumbBtn.closest('.py-5');
+        if (!section) return;
+        if (section._stopAutoSlide) section._stopAutoSlide();
+        const row = section.querySelector('.image-scroll-row');
+        const cards = row ? row.querySelectorAll('.page-card') : [];
+        const target = cards[slideIndex];
+        if (!row || !target) return;
+
+        const targetLeft = target.offsetLeft - (row.clientWidth - target.offsetWidth) / 2;
+        row.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+
+        section.querySelectorAll('.thumb-item').forEach((t, i) => {
+          t.classList.toggle('active', i === slideIndex);
+        });
+        section.querySelectorAll('.carousel-dot').forEach((d, i) => {
+          d.classList.toggle('active', i === slideIndex);
+        });
+      };
+
+      function updateActiveThumb(wrapper) {
+        const section = wrapper.closest('.py-5');
+        if (!section) return;
+        const row = wrapper.querySelector('.image-scroll-row');
+        const thumbs = section.querySelectorAll('.thumb-item');
+        const dots = section.querySelectorAll('.carousel-dot');
+        const cards = row ? row.querySelectorAll('.page-card') : [];
+        if (!row || (!thumbs.length && !dots.length) || !cards.length) return;
+
+        const rowCenter = row.scrollLeft + row.clientWidth / 2;
+        let closestIndex = 0;
+        let closestDist = Infinity;
+
+        cards.forEach((card, idx) => {
+          const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+          const dist = Math.abs(cardCenter - rowCenter);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closestIndex = idx;
+          }
+        });
+
+        thumbs.forEach((t, idx) => {
+          t.classList.toggle('active', idx === closestIndex);
+        });
+        dots.forEach((d, idx) => {
+          d.classList.toggle('active', idx === closestIndex);
+        });
+      }
+
+      function buildTrackerHtml(tracker, isLast) {
+        let imagesHtml = '';
+        let dotsHtml = '';
+
+        tracker.pages.forEach((imgUrl, iIndex) => {
+          imagesHtml += `<div class="page-card tracker-card" onclick="openModal('${tracker.id}', ${iIndex})">
+                           <img src="${imgUrl}" alt="${tracker.title} Preview ${iIndex + 1}" loading="lazy">
+                         </div>`;
+          dotsHtml += `<button type="button" class="carousel-dot ${iIndex === 0 ? 'active' : ''}" onclick="scrollToSlide(this, ${iIndex})" aria-label="Slide ${iIndex + 1}"></button>`;
+        });
+
+        const btnStyle = tracker.isPro
+          ? 'background: linear-gradient(90deg, var(--brand-green), var(--brand-blue)); border: none; color: #ffffff;'
+          : '';
+
+        const priceHtml = tracker.originalPrice
+          ? `<div class="d-flex align-items-baseline gap-2">
+               <span class="fs-2 fw-bold text-muted" style="position: relative; display: inline-block; line-height: 1;">${tracker.originalPrice}<span style="position: absolute; left: -3px; right: -3px; top: 50%; height: 1.5px; background-color: currentColor; transform: rotate(-12deg); transform-origin: center; pointer-events: none;"></span></span>
+               <span class="display-5 fw-black text-dark lh-1">${tracker.price}</span>
+             </div>`
+          : `<span class="display-5 fw-black text-dark lh-1">${tracker.price}</span>`;
+
+        const offerLabel = tracker.offerTag
+          ? `<span class="fw-bold mb-1 d-inline-flex align-items-center gap-1" style="font-size: 14px; letter-spacing: 0.3px; color: var(--brand-green);"><span style="font-size: 18px; line-height: 1;">🎉</span>${tracker.offerTag.replace('🎉 ', '')}</span>`
+          : `<span class="text-uppercase fw-bold text-muted mb-1" style="font-size: 11px; letter-spacing: 1px;">Instant Download</span>`;
+
+        const proIconHtml = tracker.isPro
+          ? `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--brand-green); flex-shrink: 0; align-self: center;"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path></svg>`
+          : '';
+
+        const sectionClasses = tracker.isPro
+          ? 'py-5 my-3 pro-tracker-section'
+          : `py-5 border-bottom ${isLast ? 'border-0' : 'border-light-subtle'}`;
+
+        return `
+          <div id="tracker-card-${tracker.id}" class="${sectionClasses}">
+            <div class="px-0 px-md-4 mx-auto" style="max-width: 1060px;">
+              <h2 class="display-6 mb-4 d-flex flex-wrap align-items-baseline gap-2 px-3 px-md-0">
+                <span class="d-inline-flex align-items-center gap-1 fw-black ${tracker.labelColor}" style="font-weight: 900;">${proIconHtml}${tracker.label}</span>
+                <span class="fs-4 fw-medium text-secondary">${tracker.title}</span>
+              </h2>
+              <div class="scroll-container-wrapper">
+                <button class="scroll-arrow left d-none d-lg-flex opacity-0 pe-none" onclick="scrollCarousel(this, -1)">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button class="scroll-arrow right d-none d-lg-flex" onclick="scrollCarousel(this, 1)">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+                <div class="scroll-fade-left"></div>
+                <div class="scroll-fade-right"></div>
+                <div class="image-scroll-row">${imagesHtml}<div style="flex-shrink: 0; width: 1px;"></div></div>
+              </div>
+              <div class="text-center"><div class="carousel-dots">${dotsHtml}</div></div>
+              <div class="bg-glass rounded-4 p-3 p-md-5 mx-3 mx-md-0 d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 gap-md-5">
+                <div class="text-center text-md-end d-flex flex-column align-items-center align-items-md-end">
+                  ${offerLabel}
+                  ${priceHtml}
+                </div>
+                <div class="d-none d-md-block border-end border-2" style="height: 50px; border-color: rgba(0,0,0,0.05) !important;"></div>
+                <div class="d-flex gap-2 gap-md-3 w-100 justify-content-center" style="max-width: 360px;">
+                  <a href="${tracker.link}" target="_blank" class="btn btn-dark fw-bold py-2 py-md-3 px-4 flex-grow-1 d-flex align-items-center justify-content-center gap-2 text-nowrap" style="${btnStyle}">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> ${tracker.btnText}
+                  </a>
+                </div>
+              </div>
+              <div class="text-center cta-subtext">Available on Gumroad</div>
+            </div>
+          </div>`;
+      }
+
+      function buildJournalHtml(product, isFirstJournal, isLast) {
+        const isCursive = product.type === 'Cursive';
+        const typeClasses = isCursive ? "font-cursive fw-bold text-decoration-underline" : "fw-bolder text-dark";
+        const typeStyle = isCursive ? "text-underline-offset: 6px; text-decoration-thickness: 2px;" : "";
+
+        let imagesHtml = '';
+        let dotsHtml = '';
+        product.pages.forEach((imgUrl, iIndex) => {
+          imagesHtml += `<div class="page-card" onclick="openModal('${product.id}', ${iIndex})">
+                           <img src="${imgUrl}" alt="Page ${iIndex + 1}" loading="lazy">
+                         </div>`;
+          dotsHtml += `<button type="button" class="carousel-dot ${iIndex === 0 ? 'active' : ''}" onclick="scrollToSlide(this, ${iIndex})" aria-label="Slide ${iIndex + 1}"></button>`;
+        });
+
+        return `
+          <div id="product-card-${product.id}" data-size="letter" class="py-5 border-bottom ${isLast ? 'border-0' : 'border-light-subtle'}">
+            <div class="px-0 px-md-4 mx-auto" style="max-width: 1060px;">
+              <h2 class="display-6 mb-4 d-flex flex-wrap align-items-baseline gap-2 px-3 px-md-0">
+                <span class="fw-black ${product.countColor}" style="font-weight: 900;">${product.count}</span>
+                <span class="${typeClasses}" style="${typeStyle}">${product.type}</span>
+                <span class="fs-4 fw-medium text-secondary">${product.titleSuffix}</span>
+              </h2>
+              <div class="scroll-container-wrapper">
+                <button class="scroll-arrow left d-none d-lg-flex opacity-0 pe-none" onclick="scrollCarousel(this, -1)">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button class="scroll-arrow right d-none d-lg-flex" onclick="scrollCarousel(this, 1)">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+                <div class="scroll-fade-left"></div>
+                <div class="scroll-fade-right"></div>
+                <div class="image-scroll-row">${imagesHtml}<div style="flex-shrink: 0; width: 1px;"></div></div>
+              </div>
+              <div class="text-center"><div class="carousel-dots">${dotsHtml}</div></div>
+
+              <div class="d-flex justify-content-center justify-content-md-start px-3 px-md-0 position-relative">
+                <div class="size-pills">
+                  <button class="size-pill active" onclick="toggleSize(this, '${product.id}', 'letter')">US Letter</button>
+                  <button class="size-pill" onclick="toggleSize(this, '${product.id}', 'a4')">A4 Size</button>
+                  ${isFirstJournal ? `<div id="format-tooltip" class="format-tooltip opacity-0 d-none"><button class="tooltip-close" aria-label="Dismiss">&times;</button><div class="pt-1 pb-1">Select your paper format!</div></div>` : ''}
+                </div>
+              </div>
+
+              <div class="bg-glass rounded-4 p-3 p-md-5 mx-3 mx-md-0 d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 gap-md-5">
+                <div class="text-center text-md-end d-flex flex-column align-items-center align-items-md-end">
+                  <span class="text-uppercase fw-bold text-muted mb-1" style="font-size: 11px; letter-spacing: 1px;">Instant Download</span>
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="display-5 fw-black text-dark lh-1">$${product.price}</span>
+                  </div>
+                </div>
+
+                <div class="d-none d-md-block border-end border-2" style="height: 50px; border-color: rgba(0,0,0,0.05) !important;"></div>
+                <div class="d-flex gap-2 gap-md-3 w-100 justify-content-center" style="max-width: 400px;">
+                  <div class="preview-btn-wrapper">
+                    <button class="btn w-100 btn-light border fw-bold py-2 py-md-3 px-2 px-md-4 d-flex align-items-center justify-content-center gap-2 text-nowrap" onclick="openPreview('${product.id}', this)">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Preview
+                    </button>
+                    ${isFirstJournal ? `<div id="preview-tooltip" class="custom-tooltip opacity-0 d-none"><button class="tooltip-close" aria-label="Dismiss">&times;</button><div class="pt-1 pb-1">Take a peek inside the PDF before downloading!</div></div>` : ''}
+                  </div>
+                  <a id="gumroad-link-${product.id}" href="${product.linkLetter}" target="_blank" class="btn btn-dark fw-bold py-2 py-md-3 px-2 px-md-4 flex-grow-1 d-flex align-items-center justify-content-center gap-2 text-nowrap">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Get PDF
+                  </a>
+                </div>
+              </div>
+
+              <div class="text-center cta-subtext">Available on Gumroad</div>
+            </div>
+          </div>`;
+      }
+
+      // Dynamic Lazy Loader:
+      // Loads first 4 products on page load.
+      // When the 2nd product in the newly loaded batch becomes visible in viewport, loads next 4 products, and so on.
+      function loadNextBatch() {
+        if (loadedCount >= allFeedItems.length) return;
+
+        const container = document.getElementById('products-container');
+        const batchStart = loadedCount;
+        const batchEnd = Math.min(batchStart + BATCH_SIZE, allFeedItems.length);
+        const batch = allFeedItems.slice(batchStart, batchEnd);
+        const insertedElements = [];
+
+        batch.forEach((item, idx) => {
+          const globalIdx = batchStart + idx;
+          const isLast = globalIdx === allFeedItems.length - 1;
+          const temp = document.createElement('div');
+
+          if (item.kind === 'tracker') {
+            temp.innerHTML = buildTrackerHtml(item, isLast).trim();
+          } else {
+            const isFirstJournal = item.id === allFeedItems.find(x => x.kind === 'journal').id;
+            temp.innerHTML = buildJournalHtml(item, isFirstJournal, isLast).trim();
+          }
+
+          const el = temp.firstElementChild;
+          container.appendChild(el);
+          insertedElements.push(el);
+
+          const row = el.querySelector('.image-scroll-row');
+          if (row) {
+            row.addEventListener('scroll', () => updateCarouselArrows(row.closest('.scroll-container-wrapper')));
+            updateCarouselArrows(row.closest('.scroll-container-wrapper'));
+            initSectionAutoSlide(el);
+          }
+        });
+
+        loadedCount = batchEnd;
+
+        if (!tooltipsInitialized && document.getElementById('preview-tooltip')) {
+          tooltipsInitialized = true;
+          initTooltips();
         }
 
-        window.scrollCarousel = function (btn, direction) {
-            const wrapper = btn.closest('.scroll-container-wrapper');
-            const row = wrapper.querySelector('.image-scroll-row');
-            const cardWidth = row.querySelector('.page-card').offsetWidth;
-            const scrollAmount = (cardWidth + 24) * 2;
-            row.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
-        };
-
-        function updateCarouselArrows(wrapper) {
-            const row = wrapper.querySelector('.image-scroll-row');
-            const leftBtn = wrapper.querySelector('.scroll-arrow.left');
-            const rightBtn = wrapper.querySelector('.scroll-arrow.right');
-
-            if (row.scrollLeft <= 5) leftBtn.classList.add('opacity-0', 'pe-none');
-            else leftBtn.classList.remove('opacity-0', 'pe-none');
-
-            if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 5) rightBtn.classList.add('opacity-0', 'pe-none');
-            else rightBtn.classList.remove('opacity-0', 'pe-none');
-        }
-
-        window.openPreview = function (productId, btnElement) {
-            const container = btnElement.closest('.py-5');
-            const activeSizePill = container.querySelector('.size-pill.active').textContent;
-            const sizeKey = activeSizePill.includes('A4') ? 'A4' : 'letter';
-            window.open(`preview/${productId.replace('-', '+')}+${sizeKey}.pdf`, '_blank');
-        };
-
-        function renderProducts() {
-            const container = document.getElementById('products-container');
-            const products = getSortedProducts();
-            let htmlContent = '';
-
-            products.forEach((product, pIndex) => {
-                const isCursive = product.type === 'Cursive';
-                const typeClasses = isCursive ? "font-cursive fw-bold text-decoration-underline" : "fw-bolder text-dark";
-                const typeStyle = isCursive ? "text-underline-offset: 6px; text-decoration-thickness: 2px;" : "";
-
-                let imagesHtml = '';
-                product.pages.forEach((imgUrl, iIndex) => {
-                    imagesHtml += `<div class="page-card" onclick="openModal('${product.id}', ${iIndex})">
-                                       <img src="${imgUrl}" alt="Page ${iIndex + 1}" loading="lazy">
-                                   </div>`;
-                });
-
-                htmlContent += `
-                    <div id="product-card-${product.id}" data-size="letter" class="py-5 border-bottom ${pIndex === products.length - 1 ? 'border-0' : 'border-light-subtle'}">
-                        <div class="px-0 px-md-4 mx-auto" style="max-width: 1060px;">
-                            <h2 class="display-6 mb-4 d-flex flex-wrap align-items-baseline gap-2 px-3 px-md-0">
-                                <span class="fw-black ${product.countColor}" style="font-weight: 900;">${product.count}</span>
-                                <span class="${typeClasses}" style="${typeStyle}">${product.type}</span>
-                                <span class="fs-4 fw-medium text-secondary">${product.titleSuffix}</span>
-                            </h2>
-                            <div class="scroll-container-wrapper">
-                                <button class="scroll-arrow left d-none d-lg-flex opacity-0 pe-none" onclick="scrollCarousel(this, -1)">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                                </button>
-                                <button class="scroll-arrow right d-none d-lg-flex" onclick="scrollCarousel(this, 1)">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                                </button>
-                                <div class="scroll-fade-left"></div>
-                                <div class="scroll-fade-right"></div>
-                                <div class="image-scroll-row">${imagesHtml}<div style="flex-shrink: 0; width: 1px;"></div></div>
-                            </div>
-                            
-                            <div class="d-flex justify-content-center justify-content-md-start px-3 px-md-0 position-relative">
-                                <div class="size-pills">
-                                    <button class="size-pill active" onclick="toggleSize(this, '${product.id}', 'letter')">US Letter</button>
-                                    <button class="size-pill" onclick="toggleSize(this, '${product.id}', 'a4')">A4 Size</button>
-                                    ${pIndex === 0 ? `<div id="format-tooltip" class="format-tooltip opacity-0 d-none"><button class="tooltip-close" aria-label="Dismiss">&times;</button><div class="pt-1 pb-1">Select your paper format!</div></div>` : ''}
-                                </div>
-                            </div>
-                            
-                            <div class="bg-glass rounded-4 p-3 p-md-5 mx-3 mx-md-0 d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 gap-md-5">
-                                <div class="text-center text-md-end d-flex flex-column align-items-center align-items-md-end">
-                                    <span class="text-uppercase fw-bold text-muted mb-1" style="font-size: 11px; letter-spacing: 1px;">Instant Download</span>
-                                    <div class="d-flex align-items-center gap-3">
-                                        <span class="display-5 fw-black text-dark lh-1">$${product.price}</span>
-                                    </div>
-                                </div>
-
-                                <div class="d-none d-md-block border-end border-2" style="height: 50px; border-color: rgba(0,0,0,0.05) !important;"></div>
-                                <div class="d-flex gap-2 gap-md-3 w-100 justify-content-center" style="max-width: 400px;">
-                                    <div class="preview-btn-wrapper">
-                                        <button class="btn w-100 btn-light border fw-bold py-2 py-md-3 px-2 px-md-4 d-flex align-items-center justify-content-center gap-2 text-nowrap" onclick="openPreview('${product.id}', this)">
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Preview
-                                        </button>
-                                        ${pIndex === 0 ? `<div id="preview-tooltip" class="custom-tooltip opacity-0 d-none"><button class="tooltip-close" aria-label="Dismiss">&times;</button><div class="pt-1 pb-1">Take a peek inside the PDF before downloading!</div></div>` : ''}
-                                    </div>
-                                    <a id="gumroad-link-${product.id}" href="${product.linkLetter}" target="_blank" class="btn btn-dark fw-bold py-2 py-md-3 px-2 px-md-4 flex-grow-1 d-flex align-items-center justify-content-center gap-2 text-nowrap">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></polyline><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Get PDF
-                                    </a>
-                                </div>
-                            </div>
-                            
-                            <div class="text-center cta-subtext">
-                                Available on Gumroad
-                            </div>
-                            
-                        </div>
-                    </div>`;
+        // Observe the 2nd product in the current batch to lazy-load the next 4
+        if (batchEnd < allFeedItems.length && insertedElements.length >= 2) {
+          const triggerEl = insertedElements[1];
+          if (batchObserver) batchObserver.disconnect();
+          batchObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                batchObserver.disconnect();
+                loadNextBatch();
+              }
             });
-            container.innerHTML = htmlContent;
+          }, { threshold: 0.2 });
+          batchObserver.observe(triggerEl);
+        }
+      }
 
-            document.querySelectorAll('.image-scroll-row').forEach(row => {
-                row.addEventListener('scroll', () => updateCarouselArrows(row.closest('.scroll-container-wrapper')));
-                updateCarouselArrows(row.closest('.scroll-container-wrapper'));
-            });
+      // Auto-slide each product carousel:
+      // Starts 3s after the carousel enters viewport AND its images finish loading,
+      // smoothly glides to the next slide, and holds each slide for 3s.
+      // Permanently stops on any user interaction.
+      function initSectionAutoSlide(section) {
+        const wrapper = section.querySelector('.scroll-container-wrapper');
+        const row = section.querySelector('.image-scroll-row');
+        const cards = row ? row.querySelectorAll('.page-card') : [];
+        if (!wrapper || !row || cards.length <= 1) return;
 
-            initTooltips();
-            initFirstTimeScrollPeek();
+        const imgs = Array.from(row.querySelectorAll('img'));
+        let stoppedPermanently = false;
+        let isInViewport = false;
+        let startTimer = null;
+        let holdTimer = null;
+        let animFrameId = null;
+        let currentIndex = 0;
+
+        // Returns true once all images in this carousel have actually loaded (and decoded)
+        function areImagesLoaded() {
+          return imgs.every(img => img.complete && img.naturalWidth > 0);
         }
 
-        function initFirstTimeScrollPeek() {
-            if (localStorage.getItem('firstTimePeekSeen') === 'true') return;
-
-            let peekTimer = null;
-            let hasTriggered = false;
-
-            function checkViewportsAndRun() {
-                if (hasTriggered || localStorage.getItem('firstTimePeekSeen') === 'true') return;
-
-                const wrappers = document.querySelectorAll('.scroll-container-wrapper');
-                for (const wrapper of wrappers) {
-                    const row = wrapper.querySelector('.image-scroll-row');
-                    if (!row || row.scrollLeft > 10) continue;
-
-                    const rect = wrapper.getBoundingClientRect();
-                    const vHeight = window.innerHeight || document.documentElement.clientHeight;
-
-                    const visibleTop = Math.max(0, rect.top);
-                    const visibleBottom = Math.min(vHeight, rect.bottom);
-                    const visibleHeight = Math.max(0, visibleBottom - visibleTop);
-                    const visibilityRatio = visibleHeight / rect.height;
-
-                    if (visibilityRatio >= 0.8) {
-                        if (peekTimer) clearTimeout(peekTimer);
-
-                        peekTimer = setTimeout(() => {
-                            if (hasTriggered || localStorage.getItem('firstTimePeekSeen') === 'true') return;
-
-                            const checkRect = wrapper.getBoundingClientRect();
-                            const checkTop = Math.max(0, checkRect.top);
-                            const checkBottom = Math.min(vHeight, checkRect.bottom);
-                            const checkHeight = Math.max(0, checkBottom - checkTop);
-                            
-                            if ((checkHeight / checkRect.height) >= 0.75 && row.scrollLeft <= 10) {
-                                hasTriggered = true;
-                                localStorage.setItem('firstTimePeekSeen', 'true');
-                                window.removeEventListener('scroll', handleScrollIdle);
-
-                                row.style.scrollSnapType = 'none';
-                                row.style.transition = 'scroll-left 0.4s ease';
-
-                                const peekAmount = Math.min(row.clientWidth * 0.38, 150);
-                                row.scrollTo({ left: peekAmount, behavior: 'smooth' });
-
-                                setTimeout(() => {
-                                    row.scrollTo({ left: 0, behavior: 'smooth' });
-                                    setTimeout(() => {
-                                        row.style.scrollSnapType = 'x mandatory';
-                                        row.style.transition = '';
-                                    }, 450);
-                                }, 600);
-                            }
-                        }, 1000);
-                        return;
-                    }
-                }
-            }
-
-            let scrollDebounce = null;
-            function handleScrollIdle() {
-                if (hasTriggered || localStorage.getItem('firstTimePeekSeen') === 'true') {
-                    window.removeEventListener('scroll', handleScrollIdle);
-                    return;
-                }
-                if (peekTimer) {
-                    clearTimeout(peekTimer);
-                    peekTimer = null;
-                }
-                if (scrollDebounce) clearTimeout(scrollDebounce);
-                scrollDebounce = setTimeout(checkViewportsAndRun, 150);
-            }
-
-            window.addEventListener('scroll', handleScrollIdle, { passive: true });
-            setTimeout(checkViewportsAndRun, 400);
+        function stopAutoSlide() {
+          if (stoppedPermanently) return;
+          stoppedPermanently = true;
+          clearTimeout(startTimer);
+          clearTimeout(holdTimer);
+          if (animFrameId) cancelAnimationFrame(animFrameId);
+          startTimer = null;
+          holdTimer = null;
+          animFrameId = null;
+          row.style.scrollSnapType = 'x mandatory';
         }
 
-        function toggleSize(btn, productId, sizeFormat) {
-            const pillsContainer = btn.parentElement;
-            pillsContainer.querySelectorAll('.size-pill').forEach(el => { el.classList.remove('active'); });
-            btn.classList.add('active');
+        // Expose so arrow clicks & dot clicks stop auto-slide permanently
+        section._stopAutoSlide = stopAutoSlide;
 
-            const productCard = document.getElementById(`product-card-${productId}`);
-            if (productCard) { productCard.setAttribute('data-size', sizeFormat); }
+        // Permanently stop on user touch/drag (do NOT listen to 'wheel' so page scrolling doesn't kill auto-slide)
+        row.addEventListener('touchstart', stopAutoSlide, { passive: true });
+        row.addEventListener('pointerdown', stopAutoSlide, { passive: true });
 
-            const product = productsData.find(p => p.id === productId);
-            const gumroadLink = document.getElementById(`gumroad-link-${productId}`);
+        function smoothScrollTo(targetLeft, duration, onComplete) {
+          const startLeft = row.scrollLeft;
+          const distance = targetLeft - startLeft;
+          const startTime = performance.now();
 
-            if (gumroadLink && product) {
-                if (sizeFormat === 'a4') {
-                    gumroadLink.href = product.linkA4;
-                } else {
-                    gumroadLink.href = product.linkLetter;
-                }
-            }
-        }
+          // Temporarily disable scroll-snap so the eased glide is completely smooth
+          row.style.scrollSnapType = 'none';
 
-        function initTooltips() {
-            if (localStorage.getItem('previewTooltipDismissed') !== 'true') {
-                const previewTooltip = document.getElementById('preview-tooltip');
-                if (previewTooltip) {
-                    previewTooltip.classList.remove('d-none');
-                    const observer1 = new IntersectionObserver((entries) => {
-                        entries.forEach(entry => {
-                            if (entry.isIntersecting) {
-                                setTimeout(() => previewTooltip.classList.remove('opacity-0'), 1300);
-                                observer1.disconnect();
-                            }
-                        });
-                    }, { threshold: 0.5 });
-                    observer1.observe(previewTooltip.parentElement);
+          function step(now) {
+            if (stoppedPermanently) return;
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Smooth cubic ease-in-out
+            const eased = progress < 0.5
+              ? 4 * progress * progress * progress
+              : 1 - Math.pow(-2 * progress + 2, 3) / 2;
 
-                    previewTooltip.querySelector('.tooltip-close').addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        previewTooltip.classList.add('opacity-0');
-                        setTimeout(() => previewTooltip.classList.add('d-none'), 500);
-                        localStorage.setItem('previewTooltipDismissed', 'true');
-                    });
-                }
-            }
+            row.scrollLeft = startLeft + distance * eased;
 
-            if (localStorage.getItem('formatTooltipDismissed') !== 'true') {
-                const formatTooltip = document.getElementById('format-tooltip');
-                if (formatTooltip) {
-                    formatTooltip.classList.remove('d-none');
-                    const observer2 = new IntersectionObserver((entries) => {
-                        entries.forEach(entry => {
-                            if (entry.isIntersecting) {
-                                setTimeout(() => formatTooltip.classList.remove('opacity-0'), 1000);
-                                observer2.disconnect();
-                            }
-                        });
-                    }, { threshold: 0.5 });
-                    observer2.observe(formatTooltip.parentElement);
-
-                    formatTooltip.querySelector('.tooltip-close').addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        formatTooltip.classList.add('opacity-0');
-                        setTimeout(() => formatTooltip.classList.add('d-none'), 500);
-                        localStorage.setItem('formatTooltipDismissed', 'true');
-                    });
-                }
-            }
-        }
-
-        const reviewSnippets = [
-            {
-                showStars: false,
-                text: '"I thought the planner was very well thought out and very minimalist in keeping with the simplicity of life."'
-            },
-            {
-                showStars: false,
-                text: '"I like it very much. Very minimalist as I love and I will use it for my journal."'
-            },
-            {
-                showStars: true,
-                stars: '★★★★★',
-                text: 'Schuster left a 5-star rating on Gumroad'
-            },
-            {
-                showStars: false,
-                text: '"The journal is nice. The setup and navigation is simple, and I like the affirmations"'
-            },
-            {
-                isCta: true,
-                text: 'Tap here to see all customer reviews & ratings ↗'
-            }
-        ];
-
-        let reviewAnimationTimer = null;
-        let reviewStepIndex = 0;
-        let isReviewTooltipActive = false;
-
-        function startReviewTooltipSequence() {
-            if (localStorage.getItem('reviewTooltipDismissed') === 'true') return;
-
-            setTimeout(() => {
-                if (localStorage.getItem('reviewTooltipDismissed') === 'true') return;
-                isReviewTooltipActive = true;
-                syncActiveReviewTooltip();
-                runReviewSlideStep();
-            }, 7000);
-        }
-
-        function syncActiveReviewTooltip() {
-            if (!isReviewTooltipActive) return;
-            const stickyNav = document.getElementById('stickyNav');
-            const isStickyVisible = stickyNav && stickyNav.classList.contains('visible');
-
-            const staticTip = document.getElementById('reviewStaticTooltip');
-            const stickyTip = document.getElementById('reviewStickyTooltip');
-
-            if (isStickyVisible) {
-                if (staticTip) {
-                    staticTip.classList.add('opacity-0');
-                    staticTip.classList.add('d-none');
-                }
-                if (stickyTip) {
-                    stickyTip.classList.remove('d-none');
-                    setTimeout(() => stickyTip.classList.remove('opacity-0'), 20);
-                }
+            if (progress < 1) {
+              animFrameId = requestAnimationFrame(step);
             } else {
-                if (stickyTip) {
-                    stickyTip.classList.add('opacity-0');
-                    stickyTip.classList.add('d-none');
-                }
-                if (staticTip) {
-                    staticTip.classList.remove('d-none');
-                    setTimeout(() => staticTip.classList.remove('opacity-0'), 20);
-                }
+              row.style.scrollSnapType = 'x mandatory';
+              animFrameId = null;
+              if (onComplete) onComplete();
             }
+          }
+
+          animFrameId = requestAnimationFrame(step);
         }
 
-        function updateReviewDots(activeIndex) {
-            document.querySelectorAll('.review-dots-container').forEach(container => {
-                const dots = container.querySelectorAll('.review-dot');
-                dots.forEach((dot, idx) => {
-                    if (idx === activeIndex) {
-                        dot.classList.add('active');
-                    } else {
-                        dot.classList.remove('active');
-                    }
-                });
-            });
+        function scheduleNextSlide() {
+          if (stoppedPermanently || !isInViewport) return;
+          holdTimer = setTimeout(() => {
+            if (stoppedPermanently || !isInViewport) return;
+            currentIndex = (currentIndex + 1) % cards.length;
+            const target = cards[currentIndex];
+            const targetLeft = Math.max(0, target.offsetLeft - (row.clientWidth - target.offsetWidth) / 2);
+            smoothScrollTo(targetLeft, 650, scheduleNextSlide);
+          }, 3000);
         }
 
-        function runReviewSlideStep() {
-            if (!isReviewTooltipActive) return;
+        function tryStartCountdown() {
+          if (stoppedPermanently || !isInViewport || startTimer || holdTimer || animFrameId) return;
+          if (!areImagesLoaded()) return;
 
-            const staticTip = document.getElementById('reviewStaticTooltip');
-            const stickyTip = document.getElementById('reviewStickyTooltip');
-
-            if (reviewStepIndex >= reviewSnippets.length) {
-                if (staticTip) staticTip.classList.add('opacity-0');
-                if (stickyTip) stickyTip.classList.add('opacity-0');
-                setTimeout(() => {
-                    if (staticTip) staticTip.classList.add('d-none');
-                    if (stickyTip) stickyTip.classList.add('d-none');
-                    isReviewTooltipActive = false;
-                    localStorage.setItem('reviewTooltipDismissed', 'true');
-                }, 500);
-                return;
-            }
-
-            const currentIdx = reviewStepIndex;
-            const current = reviewSnippets[currentIdx];
-
-            const slideBoxes = document.querySelectorAll('.review-slide-box');
-            slideBoxes.forEach(box => {
-                box.style.opacity = '0';
-                box.style.transform = 'translateY(4px)';
-            });
-
-            setTimeout(() => {
-                slideBoxes.forEach(box => {
-                    if (current.isCta) {
-                        box.innerHTML = `
-                            <div class="review-cta-final">
-                                <span>${current.text}</span>
-                            </div>
-                        `;
-                    } else if (current.showStars) {
-                        box.innerHTML = `
-                            <div class="stars-row">${current.stars}</div>
-                            <div class="review-quote-text">${current.text}</div>
-                        `;
-                    } else {
-                        box.innerHTML = `
-                            <div class="review-quote-text">${current.text}</div>
-                        `;
-                    }
-                    box.style.opacity = '1';
-                    box.style.transform = 'translateY(0)';
-                });
-
-                updateReviewDots(currentIdx);
-
-                reviewStepIndex++;
-                const duration = current.isCta ? 3200 : 2500;
-                reviewAnimationTimer = setTimeout(runReviewSlideStep, duration);
-            }, 250);
+          currentIndex = 0;
+          clearTimeout(startTimer);
+          startTimer = setTimeout(() => {
+            startTimer = null;
+            if (stoppedPermanently || !isInViewport) return;
+            currentIndex = (currentIndex + 1) % cards.length;
+            const target = cards[currentIndex];
+            const targetLeft = Math.max(0, target.offsetLeft - (row.clientWidth - target.offsetWidth) / 2);
+            smoothScrollTo(targetLeft, 650, scheduleNextSlide);
+          }, 3000);
         }
 
-        window.dismissReviewTooltip = function(e) {
-            if (e) e.stopPropagation();
-            isReviewTooltipActive = false;
-            clearTimeout(reviewAnimationTimer);
-            
-            const staticTip = document.getElementById('reviewStaticTooltip');
-            const stickyTip = document.getElementById('reviewStickyTooltip');
-
-            if (staticTip) {
-                staticTip.classList.add('opacity-0');
-                setTimeout(() => staticTip.classList.add('d-none'), 400);
-            }
-            if (stickyTip) {
-                stickyTip.classList.add('opacity-0');
-                setTimeout(() => stickyTip.classList.add('d-none'), 400);
-            }
-            localStorage.setItem('reviewTooltipDismissed', 'true');
-        };
-
-        const reviewsModal = document.getElementById('reviewsModal');
-        let isReviewsModalOpen = false;
-
-        window.openReviewsModal = function() {
-            dismissReviewTooltip();
-            reviewsModal.classList.add('show');
-            document.body.style.overflow = 'hidden';
-            if (!isReviewsModalOpen) {
-                history.pushState({ reviewsModalOpen: true }, "");
-                isReviewsModalOpen = true;
-            }
-        };
-
-        window.closeReviewsModal = function(fromHistory = false) {
-            reviewsModal.classList.remove('show');
-            document.body.style.overflow = '';
-            if (isReviewsModalOpen && !fromHistory) {
-                history.back();
-            }
-            isReviewsModalOpen = false;
-        };
-
-        window.handleReviewsModalBackdrop = function(e) {
-            if (e.target === reviewsModal) {
-                closeReviewsModal();
-            }
-        };
-
-        const modal = document.getElementById('imageModal');
-        const modalImage = document.getElementById('modalImage');
-        const zoomLevelText = document.getElementById('zoomLevelText');
-        const modalPanArea = document.getElementById('modalPanArea');
-        const modalLeftArrow = document.getElementById('modalLeftArrow');
-        const modalRightArrow = document.getElementById('modalRightArrow');
-
-        let currentModalImages = [];
-        let currentModalIndex = 0;
-        let isModalOpen = false;
-
-        let scale = 1, posX = 0, posY = 0, isDragging = false, hasMoved = false;
-        let startX = 0, startY = 0, dragStartX = 0, dragStartY = 0;
-        let initialDistance = null, initialScale = 1, lastTapTime = 0;
-        const ZOOM_MAX = 1.6;
-
-        function loadModalImage() {
-            modalImage.src = currentModalImages[currentModalIndex];
-            scale = 1; posX = 0; posY = 0;
-            updateTransform(false);
-
-            modalLeftArrow.disabled = currentModalIndex === 0;
-            modalRightArrow.disabled = currentModalIndex === currentModalImages.length - 1;
-        }
-
-        window.slideNext = function () {
-            if (currentModalIndex < currentModalImages.length - 1) { currentModalIndex++; loadModalImage(); }
-        };
-        window.slidePrev = function () {
-            if (currentModalIndex > 0) { currentModalIndex--; loadModalImage(); }
-        };
-
-        window.openModal = function (productId, index) {
-            const product = productsData.find(p => p.id === productId);
-            currentModalImages = product.pages;
-            currentModalIndex = index;
-            loadModalImage();
-
-            modal.classList.add('show');
-            document.body.style.overflow = 'hidden';
-
-            if (!isModalOpen) {
-                history.pushState({ modalOpen: true }, "");
-                isModalOpen = true;
-            }
-        };
-
-        window.closeModal = function (fromHistory = false) {
-            modal.classList.remove('show');
-            document.body.style.overflow = '';
-            setTimeout(() => { modalImage.src = ''; }, 200);
-
-            if (isModalOpen && !fromHistory) history.back();
-            isModalOpen = false;
-        };
-
-        window.addEventListener('popstate', (e) => {
-            if (isModalOpen) closeModal(true);
-            if (isReviewsModalOpen || reviewsModal.classList.contains('show')) closeReviewsModal(true);
+        // Wait for any pending images to load before starting the 3s countdown
+        imgs.forEach(img => {
+          if (!(img.complete && img.naturalWidth > 0)) {
+            img.addEventListener('load', tryStartCountdown, { once: true });
+          }
         });
 
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                if (reviewsModal.classList.contains('show')) closeReviewsModal();
-                if (modal.classList.contains('show')) closeModal();
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (stoppedPermanently) {
+              observer.disconnect();
+              return;
             }
-        });
-
-        function updateTransform(smooth = false) {
-            modalImage.style.transition = smooth ? 'transform 0.2s ease-out' : 'none';
-            modalImage.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
-            zoomLevelText.innerText = Math.round(scale * 100) + '%';
-        }
-
-        function constrainBounds() {
-            if (scale === 1) { posX = 0; posY = 0; return; }
-
-            const imgW = modalImage.clientWidth * scale;
-            const imgH = modalImage.clientHeight * scale;
-            const vW = window.innerWidth;
-            const vH = window.innerHeight;
-
-            const maxX = imgW > vW ? (imgW - vW) / 2 : 0;
-            const maxY = imgH > vH ? (imgH - vH) / 2 : 0;
-
-            posX = Math.min(Math.max(posX, -maxX), maxX);
-            posY = Math.min(Math.max(posY, -maxY), maxY);
-        }
-
-        function handleDoubleTap(e) {
-            if (scale > 1 || posX !== 0 || posY !== 0) {
-                scale = 1; posX = 0; posY = 0;
+            isInViewport = entry.isIntersecting;
+            if (entry.isIntersecting) {
+              tryStartCountdown();
             } else {
-                scale = ZOOM_MAX;
-                const rect = modalImage.getBoundingClientRect();
-                const imgCenterX = rect.left + rect.width / 2;
-                const imgCenterY = rect.top + rect.height / 2;
-
-                posX = -(e.clientX - imgCenterX) * (ZOOM_MAX - 1);
-                posY = -(e.clientY - imgCenterY) * (ZOOM_MAX - 1);
+              clearTimeout(startTimer);
+              clearTimeout(holdTimer);
+              if (animFrameId) cancelAnimationFrame(animFrameId);
+              startTimer = null;
+              holdTimer = null;
+              animFrameId = null;
+              currentIndex = 0;
+              row.style.scrollSnapType = 'x mandatory';
             }
-            constrainBounds();
-            updateTransform(true);
+          });
+        }, { threshold: 0.5 });
+
+        observer.observe(wrapper);
+      }
+
+      window.openPreview = function (productId, btnElement) {
+        const container = btnElement.closest('.py-5');
+        const activeSizePill = container.querySelector('.size-pill.active').textContent;
+        const sizeKey = activeSizePill.includes('A4') ? 'A4' : 'letter';
+        window.open(`preview/${productId.replace('-', '+')}+${sizeKey}.pdf`, '_blank');
+      };
+
+      function initFirstTimeScrollPeek() {
+        if (sessionStorage.getItem('firstTimePeekSeen') === 'true') return;
+
+        let peekTimer = null;
+        let hasTriggered = false;
+
+        function checkViewportsAndRun() {
+          if (hasTriggered || sessionStorage.getItem('firstTimePeekSeen') === 'true') return;
+
+          const wrappers = document.querySelectorAll('.scroll-container-wrapper');
+          for (const wrapper of wrappers) {
+            const row = wrapper.querySelector('.image-scroll-row');
+            if (!row || row.scrollLeft > 10) continue;
+
+            const rect = wrapper.getBoundingClientRect();
+            const vHeight = window.innerHeight || document.documentElement.clientHeight;
+
+            const visibleTop = Math.max(0, rect.top);
+            const visibleBottom = Math.min(vHeight, rect.bottom);
+            const visibleHeight = Math.max(0, visibleBottom - visibleTop);
+            const visibilityRatio = visibleHeight / rect.height;
+
+            if (visibilityRatio >= 0.8) {
+              if (peekTimer) clearTimeout(peekTimer);
+
+              peekTimer = setTimeout(() => {
+                if (hasTriggered || sessionStorage.getItem('firstTimePeekSeen') === 'true') return;
+
+                const checkRect = wrapper.getBoundingClientRect();
+                const checkTop = Math.max(0, checkRect.top);
+                const checkBottom = Math.min(vHeight, checkRect.bottom);
+                const checkHeight = Math.max(0, checkBottom - checkTop);
+
+                if ((checkHeight / checkRect.height) >= 0.75 && row.scrollLeft <= 10) {
+                  hasTriggered = true;
+                  sessionStorage.setItem('firstTimePeekSeen', 'true');
+                  window.removeEventListener('scroll', handleScrollIdle);
+
+                  row.style.scrollSnapType = 'none';
+                  row.style.transition = 'scroll-left 0.4s ease';
+
+                  const peekAmount = Math.min(row.clientWidth * 0.38, 150);
+                  row.scrollTo({ left: peekAmount, behavior: 'smooth' });
+
+                  setTimeout(() => {
+                    row.scrollTo({ left: 0, behavior: 'smooth' });
+                    setTimeout(() => {
+                      row.style.scrollSnapType = 'x mandatory';
+                      row.style.transition = '';
+                    }, 450);
+                  }, 600);
+                }
+              }, 1000);
+              return;
+            }
+          }
         }
 
-        window.handleZoomIn = function () { scale = Math.min(scale + 0.2, 3); constrainBounds(); updateTransform(true); };
-        window.handleZoomOut = function () { scale = Math.max(scale - 0.2, 0.5); constrainBounds(); updateTransform(true); };
+        let scrollDebounce = null;
+        function handleScrollIdle() {
+          if (hasTriggered || sessionStorage.getItem('firstTimePeekSeen') === 'true') {
+            window.removeEventListener('scroll', handleScrollIdle);
+            return;
+          }
+          if (peekTimer) {
+            clearTimeout(peekTimer);
+            peekTimer = null;
+          }
+          if (scrollDebounce) clearTimeout(scrollDebounce);
+          scrollDebounce = setTimeout(checkViewportsAndRun, 150);
+        }
 
-        modalPanArea.addEventListener('pointerdown', (e) => {
-            if (e.button !== 0 && e.pointerType === 'mouse') return;
-            if (e.target.closest('.modal-nav-arrow') || e.target.closest('.zoom-dock')) return;
-            e.preventDefault();
-            isDragging = true; hasMoved = false;
-            dragStartX = e.clientX; dragStartY = e.clientY;
-            startX = e.clientX - posX; startY = e.clientY - posY;
-        });
+        window.addEventListener('scroll', handleScrollIdle, { passive: true });
+        setTimeout(checkViewportsAndRun, 400);
+      }
 
-        window.addEventListener('pointermove', (e) => {
-            if (!isDragging || !isModalOpen) return;
-            if (Math.abs(e.clientX - dragStartX) > 8 || Math.abs(e.clientY - dragStartY) > 8) hasMoved = true;
+      function toggleSize(btn, productId, sizeFormat) {
+        const pillsContainer = btn.parentElement;
+        pillsContainer.querySelectorAll('.size-pill').forEach(el => { el.classList.remove('active'); });
+        btn.classList.add('active');
 
-            if (scale > 1) {
-                posX = e.clientX - startX;
-                posY = e.clientY - startY;
-                constrainBounds();
-                updateTransform(false);
-            }
-        });
+        const productCard = document.getElementById(`product-card-${productId}`);
+        if (productCard) { productCard.setAttribute('data-size', sizeFormat); }
 
-        window.addEventListener('pointerup', (e) => {
-            if (!isDragging || !isModalOpen) return;
+        const product = productsData.find(p => p.id === productId);
+        const gumroadLink = document.getElementById(`gumroad-link-${productId}`);
 
-            if (scale === 1 && hasMoved) {
-                const diffX = e.clientX - dragStartX;
-                if (diffX > 50) slidePrev();
-                else if (diffX < -50) slideNext();
-            }
+        if (gumroadLink && product) {
+          gumroadLink.href = sizeFormat === 'a4' ? product.linkA4 : product.linkLetter;
+        }
+      }
 
-            if (!hasMoved) {
-                const currentTime = new Date().getTime();
-                const tapLength = currentTime - lastTapTime;
-                if (tapLength > 0 && tapLength < 350) {
-                    handleDoubleTap(e);
-                    lastTapTime = 0;
-                } else {
-                    lastTapTime = currentTime;
+      function initTooltips() {
+        if (localStorage.getItem('previewTooltipDismissed') !== 'true') {
+          const previewTooltip = document.getElementById('preview-tooltip');
+          if (previewTooltip) {
+            previewTooltip.classList.remove('d-none');
+            const observer1 = new IntersectionObserver((entries) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  setTimeout(() => previewTooltip.classList.remove('opacity-0'), 1300);
+                  observer1.disconnect();
                 }
-            }
-            isDragging = false;
-        });
+              });
+            }, { threshold: 0.5 });
+            observer1.observe(previewTooltip.parentElement);
 
-        modalPanArea.addEventListener('touchstart', (e) => {
-            if (e.touches.length === 2) {
-                initialDistance = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-                initialScale = scale;
-            }
-        }, { passive: false });
+            previewTooltip.querySelector('.tooltip-close').addEventListener('click', (e) => {
+              e.stopPropagation();
+              previewTooltip.classList.add('opacity-0');
+              setTimeout(() => previewTooltip.classList.add('d-none'), 500);
+              localStorage.setItem('previewTooltipDismissed', 'true');
+            });
+          }
+        }
 
-        modalPanArea.addEventListener('touchmove', (e) => {
-            if (e.touches.length === 2 && initialDistance) {
-                e.preventDefault();
-                const currentDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-                scale = Math.min(Math.max(initialScale * (currentDist / initialDistance), 0.5), 3);
-                constrainBounds();
-                updateTransform(false);
-            }
-        }, { passive: false });
-        modalPanArea.addEventListener('touchend', () => { initialDistance = null; });
+        if (localStorage.getItem('formatTooltipDismissed') !== 'true') {
+          const formatTooltip = document.getElementById('format-tooltip');
+          if (formatTooltip) {
+            formatTooltip.classList.remove('d-none');
+            const observer2 = new IntersectionObserver((entries) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  setTimeout(() => formatTooltip.classList.remove('opacity-0'), 1000);
+                  observer2.disconnect();
+                }
+              });
+            }, { threshold: 0.5 });
+            observer2.observe(formatTooltip.parentElement);
 
+            formatTooltip.querySelector('.tooltip-close').addEventListener('click', (e) => {
+              e.stopPropagation();
+              formatTooltip.classList.add('opacity-0');
+              setTimeout(() => formatTooltip.classList.add('d-none'), 500);
+              localStorage.setItem('formatTooltipDismissed', 'true');
+            });
+          }
+        }
+      }
+
+      const reviewSnippets = [
+        { showStars: false, text: '"I thought the planner was very well thought out and very minimalist in keeping with the simplicity of life."' },
+        { showStars: false, text: '"I like it very much. Very minimalist as I love and I will use it for my journal."' },
+        { showStars: true, stars: '★★★★★', text: 'Schuster left a 5-star rating on Gumroad' },
+        { showStars: false, text: '"The journal is nice. The setup and navigation is simple, and I like the affirmations"' },
+        { isCta: true, text: 'Tap here to see all customer reviews & ratings ↗' }
+      ];
+
+      let reviewAnimationTimer = null;
+      let reviewStepIndex = 0;
+      let isReviewTooltipActive = false;
+
+      function startReviewTooltipSequence() {
+        if (localStorage.getItem('reviewTooltipDismissed') === 'true') return;
+
+        setTimeout(() => {
+          if (localStorage.getItem('reviewTooltipDismissed') === 'true') return;
+          isReviewTooltipActive = true;
+          syncActiveReviewTooltip();
+          runReviewSlideStep();
+        }, 7000);
+      }
+
+      function syncActiveReviewTooltip() {
+        if (!isReviewTooltipActive) return;
         const stickyNav = document.getElementById('stickyNav');
-        const mainHeader = document.getElementById('mainHeader');
-        window.addEventListener('scroll', () => {
-            const headerRect = mainHeader.getBoundingClientRect();
-            const shouldBeVisible = headerRect.bottom < -50;
-            const wasVisible = stickyNav.classList.contains('visible');
-            
-            stickyNav.classList.toggle('visible', shouldBeVisible);
+        const isStickyVisible = stickyNav && stickyNav.classList.contains('visible');
 
-            if (shouldBeVisible !== wasVisible) {
-                syncActiveReviewTooltip();
-            }
+        const staticTip = document.getElementById('reviewStaticTooltip');
+        const stickyTip = document.getElementById('reviewStickyTooltip');
+
+        if (isStickyVisible) {
+          if (staticTip) { staticTip.classList.add('opacity-0', 'd-none'); }
+          if (stickyTip) {
+            stickyTip.classList.remove('d-none');
+            setTimeout(() => stickyTip.classList.remove('opacity-0'), 20);
+          }
+        } else {
+          if (stickyTip) { stickyTip.classList.add('opacity-0', 'd-none'); }
+          if (staticTip) {
+            staticTip.classList.remove('d-none');
+            setTimeout(() => staticTip.classList.remove('opacity-0'), 20);
+          }
+        }
+      }
+
+      function updateReviewDots(activeIndex) {
+        document.querySelectorAll('.review-dots-container').forEach(container => {
+          const dots = container.querySelectorAll('.review-dot');
+          dots.forEach((dot, idx) => {
+            dot.classList.toggle('active', idx === activeIndex);
+          });
+        });
+      }
+
+      function runReviewSlideStep() {
+        if (!isReviewTooltipActive) return;
+
+        const staticTip = document.getElementById('reviewStaticTooltip');
+        const stickyTip = document.getElementById('reviewStickyTooltip');
+
+        if (reviewStepIndex >= reviewSnippets.length) {
+          if (staticTip) staticTip.classList.add('opacity-0');
+          if (stickyTip) stickyTip.classList.add('opacity-0');
+          setTimeout(() => {
+            if (staticTip) staticTip.classList.add('d-none');
+            if (stickyTip) stickyTip.classList.add('d-none');
+            isReviewTooltipActive = false;
+            localStorage.setItem('reviewTooltipDismissed', 'true');
+          }, 500);
+          return;
+        }
+
+        const currentIdx = reviewStepIndex;
+        const current = reviewSnippets[currentIdx];
+
+        const slideBoxes = document.querySelectorAll('.review-slide-box');
+        slideBoxes.forEach(box => {
+          box.style.opacity = '0';
+          box.style.transform = 'translateY(4px)';
         });
 
-        renderProducts();
-        startReviewTooltipSequence();
+        setTimeout(() => {
+          slideBoxes.forEach(box => {
+            if (current.isCta) {
+              box.innerHTML = `<div class="review-cta-final"><span>${current.text}</span></div>`;
+            } else if (current.showStars) {
+              box.innerHTML = `<div class="stars-row">${current.stars}</div><div class="review-quote-text">${current.text}</div>`;
+            } else {
+              box.innerHTML = `<div class="review-quote-text">${current.text}</div>`;
+            }
+            box.style.opacity = '1';
+            box.style.transform = 'translateY(0)';
+          });
+
+          updateReviewDots(currentIdx);
+
+          reviewStepIndex++;
+          const duration = current.isCta ? 3200 : 2500;
+          reviewAnimationTimer = setTimeout(runReviewSlideStep, duration);
+        }, 250);
+      }
+
+      window.dismissReviewTooltip = function(e) {
+        if (e) e.stopPropagation();
+        isReviewTooltipActive = false;
+        clearTimeout(reviewAnimationTimer);
+
+        ['reviewStaticTooltip', 'reviewStickyTooltip'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.classList.add('opacity-0');
+            setTimeout(() => el.classList.add('d-none'), 400);
+          }
+        });
+        localStorage.setItem('reviewTooltipDismissed', 'true');
+      };
+
+      const reviewsModal = document.getElementById('reviewsModal');
+      let isReviewsModalOpen = false;
+
+      window.openReviewsModal = function() {
+        dismissReviewTooltip();
+        reviewsModal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+        if (!isReviewsModalOpen) {
+          history.pushState({ reviewsModalOpen: true }, "");
+          isReviewsModalOpen = true;
+        }
+      };
+
+      window.closeReviewsModal = function(fromHistory = false) {
+        reviewsModal.classList.remove('show');
+        document.body.style.overflow = '';
+        if (isReviewsModalOpen && !fromHistory) {
+          history.back();
+        }
+        isReviewsModalOpen = false;
+      };
+
+      window.handleReviewsModalBackdrop = function(e) {
+        if (e.target === reviewsModal) closeReviewsModal();
+      };
+
+      const modal = document.getElementById('imageModal');
+      const modalImage = document.getElementById('modalImage');
+      const zoomLevelText = document.getElementById('zoomLevelText');
+      const modalPanArea = document.getElementById('modalPanArea');
+      const modalLeftArrow = document.getElementById('modalLeftArrow');
+      const modalRightArrow = document.getElementById('modalRightArrow');
+
+      let currentModalImages = [];
+      let currentModalIndex = 0;
+      let isModalOpen = false;
+
+      let scale = 1, posX = 0, posY = 0, isDragging = false, hasMoved = false;
+      let startX = 0, startY = 0, dragStartX = 0, dragStartY = 0;
+      let initialDistance = null, initialScale = 1, lastTapTime = 0;
+      const ZOOM_MAX = 1.6;
+
+      function loadModalImage() {
+        modalImage.src = currentModalImages[currentModalIndex];
+        scale = 1; posX = 0; posY = 0;
+        updateTransform(false);
+
+        modalLeftArrow.disabled = currentModalIndex === 0;
+        modalRightArrow.disabled = currentModalIndex === currentModalImages.length - 1;
+      }
+
+      window.slideNext = function () {
+        if (currentModalIndex < currentModalImages.length - 1) { currentModalIndex++; loadModalImage(); }
+      };
+      window.slidePrev = function () {
+        if (currentModalIndex > 0) { currentModalIndex--; loadModalImage(); }
+      };
+
+      window.openModal = function (productId, index) {
+        const product = allFeedItems.find(item => item.id === productId);
+        if (!product) return;
+        currentModalImages = product.pages;
+        currentModalIndex = index;
+        loadModalImage();
+
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+
+        if (!isModalOpen) {
+          history.pushState({ modalOpen: true }, "");
+          isModalOpen = true;
+        }
+      };
+
+      window.closeModal = function (fromHistory = false) {
+        modal.classList.remove('show');
+        document.body.style.overflow = '';
+        setTimeout(() => { modalImage.src = ''; }, 200);
+
+        if (isModalOpen && !fromHistory) history.back();
+        isModalOpen = false;
+      };
+
+      window.addEventListener('popstate', () => {
+        if (isModalOpen) closeModal(true);
+        if (isReviewsModalOpen || reviewsModal.classList.contains('show')) closeReviewsModal(true);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (reviewsModal.classList.contains('show')) closeReviewsModal();
+          if (modal.classList.contains('show')) closeModal();
+        }
+      });
+
+      function updateTransform(smooth = false) {
+        modalImage.style.transition = smooth ? 'transform 0.2s ease-out' : 'none';
+        modalImage.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
+        zoomLevelText.innerText = Math.round(scale * 100) + '%';
+      }
+
+      function constrainBounds() {
+        if (scale === 1) { posX = 0; posY = 0; return; }
+
+        const imgW = modalImage.clientWidth * scale;
+        const imgH = modalImage.clientHeight * scale;
+        const vW = window.innerWidth;
+        const vH = window.innerHeight;
+
+        const maxX = imgW > vW ? (imgW - vW) / 2 : 0;
+        const maxY = imgH > vH ? (imgH - vH) / 2 : 0;
+
+        posX = Math.min(Math.max(posX, -maxX), maxX);
+        posY = Math.min(Math.max(posY, -maxY), maxY);
+      }
+
+      function handleDoubleTap(e) {
+        if (scale > 1 || posX !== 0 || posY !== 0) {
+          scale = 1; posX = 0; posY = 0;
+        } else {
+          scale = ZOOM_MAX;
+          const rect = modalImage.getBoundingClientRect();
+          const imgCenterX = rect.left + rect.width / 2;
+          const imgCenterY = rect.top + rect.height / 2;
+
+          posX = -(e.clientX - imgCenterX) * (ZOOM_MAX - 1);
+          posY = -(e.clientY - imgCenterY) * (ZOOM_MAX - 1);
+        }
+        constrainBounds();
+        updateTransform(true);
+      }
+
+      window.handleZoomIn = function () { scale = Math.min(scale + 0.2, 3); constrainBounds(); updateTransform(true); };
+      window.handleZoomOut = function () { scale = Math.max(scale - 0.2, 0.5); constrainBounds(); updateTransform(true); };
+
+      modalPanArea.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        if (e.target.closest('.modal-nav-arrow') || e.target.closest('.zoom-dock')) return;
+        e.preventDefault();
+        isDragging = true; hasMoved = false;
+        dragStartX = e.clientX; dragStartY = e.clientY;
+        startX = e.clientX - posX; startY = e.clientY - posY;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging || !isModalOpen) return;
+        if (Math.abs(e.clientX - dragStartX) > 8 || Math.abs(e.clientY - dragStartY) > 8) hasMoved = true;
+
+        if (scale > 1) {
+          posX = e.clientX - startX;
+          posY = e.clientY - startY;
+          constrainBounds();
+          updateTransform(false);
+        }
+      });
+
+      window.addEventListener('pointerup', (e) => {
+        if (!isDragging || !isModalOpen) return;
+
+        if (scale === 1 && hasMoved) {
+          const diffX = e.clientX - dragStartX;
+          if (diffX > 50) slidePrev();
+          else if (diffX < -50) slideNext();
+        }
+
+        if (!hasMoved) {
+          const currentTime = new Date().getTime();
+          const tapLength = currentTime - lastTapTime;
+          if (tapLength > 0 && tapLength < 350) {
+            handleDoubleTap(e);
+            lastTapTime = 0;
+          } else {
+            lastTapTime = currentTime;
+          }
+        }
+        isDragging = false;
+      });
+
+      modalPanArea.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+          initialDistance = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+          initialScale = scale;
+        }
+      }, { passive: false });
+
+      modalPanArea.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && initialDistance) {
+          e.preventDefault();
+          const currentDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+          scale = Math.min(Math.max(initialScale * (currentDist / initialDistance), 0.5), 3);
+          constrainBounds();
+          updateTransform(false);
+        }
+      }, { passive: false });
+      modalPanArea.addEventListener('touchend', () => { initialDistance = null; });
+
+      const stickyNav = document.getElementById('stickyNav');
+      const mainHeader = document.getElementById('mainHeader');
+      window.addEventListener('scroll', () => {
+        const headerRect = mainHeader.getBoundingClientRect();
+        const shouldBeVisible = headerRect.bottom < -50;
+        const wasVisible = stickyNav.classList.contains('visible');
+
+        stickyNav.classList.toggle('visible', shouldBeVisible);
+
+        if (shouldBeVisible !== wasVisible) {
+          syncActiveReviewTooltip();
+        }
+      });
+
+      // Kick off first 4 products (honoring any URL parameter), scroll peek & reviews tooltip
+      loadNextBatch();
+      initFirstTimeScrollPeek();
+      startReviewTooltipSequence();
     </script>
   </body>
 </html>
