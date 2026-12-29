@@ -1,2335 +1,1916 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Affirzone - Digital Annotation Journals &amp; Trackers</title>
-
-    <script type="text/javascript">
-      (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "xg32oivvqi");
-    </script>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
-    <style>
-      :root {
-            --brand-green: #1cc191;
-            --brand-blue: #1390f0;
-            --star-gold: #f59e0b;
-        }
-
-        body {
-            background-color: #ffffff;
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(to bottom right, rgba(239, 246, 255, 0.5), rgba(209, 250, 229, 0.25), rgba(255, 228, 230, 0.35));
-            min-height: 100vh;
-            color: #111827;
-            padding-bottom: 3rem;
-            position: relative;
-        }
-
-        .brand-gradient-text {
-            background: linear-gradient(90deg, var(--brand-green), var(--brand-blue));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            color: transparent;
-            position: relative;
-            display: inline-block;
-            padding-bottom: 2px;
-        }
-
-        .brand-gradient-text::after {
-            content: "";
-            position: absolute;
-            left: -2%;
-            bottom: 0px;
-            width: 104%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--brand-green), var(--brand-blue));
-            border-radius: 2px;
-            opacity: 0.25;
-        }
-
-        #stickyNav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-bottom: 1px solid #f3f4f6;
-            z-index: 1040;
-            transition: transform 0.3s ease-in-out;
-            transform: translateY(-100%);
-        }
-
-        #stickyNav.visible {
-            transform: translateY(0);
-        }
-
-        .font-cursive {
-            font-family: 'Dancing Script', cursive;
-        }
-
-        .text-rose-500 {
-            color: #f43f5e !important;
-        }
-
-        .text-emerald-500 {
-            color: #10b981 !important;
-        }
-
-        .text-indigo-500 {
-            color: #6366f1 !important;
-        }
-
-        .bg-glass {
-            background-color: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(229, 231, 235, 0.8);
-        }
-
-        .fw-black {
-            font-weight: 900 !important;
-        }
-
-        .app-highlight {
-            font-weight: 700;
-            color: #111827;
-            border-bottom: 3px solid rgba(254, 205, 211, 0.8);
-            margin: 0 0.2rem;
-            padding: 0 0.1rem;
-            display: inline-block;
-        }
-
-        .scroll-container-wrapper {
-            position: relative;
-            margin-bottom: 2.5rem;
-        }
-
-        .scroll-fade-left,
-        .scroll-fade-right {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 40px;
-            z-index: 10;
-            pointer-events: none;
-        }
-
-        .scroll-fade-left {
-            left: 0;
-            background: linear-gradient(to right, #f8fafc, transparent);
-            mix-blend-mode: multiply;
-        }
-
-        .scroll-fade-right {
-            right: 0;
-            background: linear-gradient(to left, #f8fafc, transparent);
-            mix-blend-mode: multiply;
-        }
-
-        .image-scroll-row {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        .image-scroll-row::-webkit-scrollbar {
-            display: none;
-        }
-
-        .page-card {
-            scroll-snap-align: center;
-            scroll-snap-stop: always;
-            flex-shrink: 0;
-            aspect-ratio: 1 / 1.414;
-            background-color: white;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            border: 1px solid #f3f4f6;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .page-card.tracker-card {
-            aspect-ratio: 16 / 10;
-            border-radius: 8px;
-        }
-
-        .page-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
-        }
-
-        .page-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            pointer-events: none;
-        }
-
-        @media (max-width: 767px) {
-            .image-scroll-row {
-                gap: 1rem;
-                padding: 1rem 1rem 2rem 1rem;
-            }
-
-            .page-card {
-                width: 82vw;
-            }
-
-            .page-card.tracker-card {
-                width: 88vw;
-            }
-
-            .scroll-fade-left,
-            .scroll-fade-right {
-                width: 20px;
-            }
-        }
-
-        @media (min-width: 768px) and (max-width: 1023px) {
-            .image-scroll-row {
-                gap: 1.5rem;
-                padding: 1rem 1rem 2rem 1rem;
-            }
-
-            .page-card {
-                width: calc((100% - 3rem) / 2.3);
-            }
-
-            .page-card.tracker-card {
-                width: calc((100% - 1.5rem) / 1.35);
-            }
-        }
-
-        @media (min-width: 1024px) {
-            .image-scroll-row {
-                gap: 1.5rem;
-                padding: 1rem 2rem 2rem 2rem;
-            }
-
-            .page-card {
-                width: calc((100% - 4.5rem) / 3.1);
-            }
-
-            .page-card.tracker-card {
-                width: calc((100% - 1.5rem) / 1.8);
-            }
-        }
-
-        .scroll-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 48px;
-            height: 48px;
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 20;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            transition: all 0.2s ease, opacity 0.3s ease;
-            color: #111827;
-        }
-
-        .scroll-arrow:hover {
-            background: #f8fafc;
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
-        }
-
-        .scroll-arrow.left {
-            left: -1.5rem;
-        }
-
-        .scroll-arrow.right {
-            right: -1.5rem;
-        }
-
-        .carousel-thumbs {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.55rem;
-            padding: 0.45rem 0.65rem;
-            margin: 0 auto 1.5rem auto;
-            background: rgba(255, 255, 255, 0.82);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(226, 232, 240, 0.95);
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-            max-width: calc(100% - 2rem);
-            overflow-x: auto;
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        .carousel-thumbs::-webkit-scrollbar {
-            display: none;
-        }
-
-        .carousel-dots {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            padding: 0.45rem 0.75rem;
-            margin: 0 auto 1.5rem auto;
-            background: rgba(255, 255, 255, 0.82);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(226, 232, 240, 0.95);
-            border-radius: 50rem;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-        }
-
-        .carousel-dot {
-            width: 8px;
-            height: 8px;
-            padding: 0;
-            border: none;
-            border-radius: 50rem;
-            background: #cbd5e1;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .carousel-dot:hover {
-            background: #94a3b8;
-        }
-
-        .carousel-dot.active {
-            width: 22px;
-            height: 9px;
-            background: #3b82f6;
-            box-shadow: 0 2px 6px rgba(59, 130, 246, 0.35);
-        }
-
-        .thumb-item {
-            flex-shrink: 0;
-            padding: 2px;
-            background: #ffffff;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 6px;
-            cursor: pointer;
-            opacity: 0.72;
-            transition: all 0.2s ease;
-            overflow: hidden;
-        }
-
-        .thumb-item:hover {
-            opacity: 1;
-            border-color: #93c5fd;
-        }
-
-        .thumb-item.active {
-            border: 2px solid #60a5fa;
-            opacity: 1;
-            box-shadow: 0 2px 8px rgba(96, 165, 250, 0.35);
-        }
-
-        .thumb-item.tracker-thumb {
-            width: 64px;
-            aspect-ratio: 16 / 10;
-        }
-
-        .thumb-item.journal-thumb {
-            width: 40px;
-            aspect-ratio: 1 / 1.414;
-        }
-
-        .thumb-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 4px;
-            display: block;
-            pointer-events: none;
-        }
-
-        .size-pills {
-            position: relative;
-            display: inline-flex;
-            background: rgba(255, 255, 255, 0.5);
-            padding: 4px;
-            border-radius: 50rem;
-            border: 1px solid rgba(229, 231, 235, 0.8);
-            margin-bottom: 1.5rem;
-        }
-
-        .size-pill {
-            padding: 0.5rem 1.5rem;
-            font-size: 0.875rem;
-            font-weight: 700;
-            border: none;
-            background: transparent;
-            border-radius: 50rem;
-            color: #6b7280;
-            transition: all 0.2s ease;
-        }
-
-        .size-pill.active {
-            background: #212529;
-            color: white;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-        }
-
-        .preview-btn-wrapper {
-            position: relative;
-            display: flex;
-            flex-grow: 1;
-        }
-
-        .custom-tooltip {
-            position: absolute;
-            bottom: calc(100% + 14px);
-            left: 50%;
-            transform: translateX(-50%);
-            background: #1f2937;
-            color: white;
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            white-space: normal;
-            width: 220px;
-            text-align: center;
-            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3);
-            z-index: 50;
-            animation: bounceTooltip 2s infinite ease-in-out;
-            transition: opacity 0.5s ease;
-        }
-
-        .custom-tooltip::after {
-            content: '';
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            margin-left: -6px;
-            border-width: 6px;
-            border-style: solid;
-            border-color: #1f2937 transparent transparent transparent;
-        }
-
-        .format-tooltip {
-            position: absolute;
-            bottom: calc(100% + 14px);
-            left: 50%;
-            transform: translateX(-50%);
-            background: #4338ca;
-            color: white;
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            white-space: normal;
-            width: 190px;
-            text-align: center;
-            box-shadow: 0 10px 20px -5px rgba(67, 56, 202, 0.4);
-            z-index: 50;
-            animation: bounceTooltip 2s infinite ease-in-out;
-            transition: opacity 0.5s ease;
-        }
-
-        .format-tooltip::after {
-            content: '';
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            margin-left: -6px;
-            border-width: 6px;
-            border-style: solid;
-            border-color: #4338ca transparent transparent transparent;
-        }
-
-        .tooltip-close {
-            position: absolute;
-            top: 4px;
-            right: 6px;
-            background: none;
-            border: none;
-            color: #9ca3af;
-            font-size: 1.2rem;
-            cursor: pointer;
-            line-height: 1;
-            padding: 2px 6px;
-        }
-
-        .tooltip-close:hover {
-            color: #111827;
-        }
-
-        .opacity-0 {
-            opacity: 0 !important;
-            pointer-events: none;
-        }
-
-        @keyframes bounceTooltip {
-            0%, 100% {
-                transform: translate(-50%, 0);
-            }
-            50% {
-                transform: translate(-50%, -4px);
-            }
-        }
-
-        .review-btn-container {
-            position: relative;
-            display: inline-flex;
-        }
-
-        .review-nav-btn {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(229, 231, 235, 0.9);
-            color: #111827;
-            padding: 0.4rem 0.85rem;
-            border-radius: 50rem;
-            font-size: 0.85rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-            cursor: pointer;
-            transition: all 0.2s ease;
-            text-decoration: none;
-        }
-
-        .review-nav-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
-            background: #ffffff;
-            color: #000;
-        }
-
-        .review-nav-btn .star-icon {
-            color: var(--star-gold);
-            fill: var(--star-gold);
-        }
-
-        .review-nav-btn .review-count-badge {
-            background: #111827;
-            color: white;
-            font-size: 0.72rem;
-            padding: 0.1rem 0.45rem;
-            border-radius: 50rem;
-            font-weight: 700;
-        }
-
-        .review-smart-tooltip {
-            position: absolute;
-            top: calc(100% + 14px);
-            right: 0;
-            width: 280px;
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            color: #1f2937;
-            padding: 1rem 1.1rem 0.85rem 1.1rem;
-            border-radius: 16px;
-            font-size: 0.84rem;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 18px 38px -10px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.9);
-            z-index: 1055;
-            transition: opacity 0.4s ease, transform 0.4s ease;
-            transform-origin: top right;
-            cursor: pointer;
-        }
-
-        .review-smart-tooltip::before {
-            content: '';
-            position: absolute;
-            bottom: 100%;
-            right: 48px;
-            border-width: 8px;
-            border-style: solid;
-            border-color: transparent transparent #e2e8f0 transparent;
-        }
-
-        .review-smart-tooltip::after {
-            content: '';
-            position: absolute;
-            bottom: 100%;
-            right: 49px;
-            border-width: 7px;
-            border-style: solid;
-            border-color: transparent transparent #ffffff transparent;
-        }
-
-        .review-slide-box {
-            min-height: 52px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-        }
-
-        .stars-row {
-            color: var(--star-gold);
-            letter-spacing: 2px;
-            font-size: 0.9rem;
-            line-height: 1;
-            margin-bottom: 0.35rem;
-        }
-
-        .review-quote-text {
-            font-weight: 600;
-            color: #1e293b;
-            line-height: 1.35;
-            font-size: 0.83rem;
-        }
-
-        .review-cta-final {
-            color: var(--brand-blue);
-            font-weight: 700;
-            font-size: 0.85rem;
-            line-height: 1.35;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .review-dots-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            margin-top: 0.85rem;
-            padding-top: 0.3rem;
-        }
-
-        .review-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #cbd5e1;
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .review-dot.active {
-            width: 18px;
-            border-radius: 4px;
-            background: linear-gradient(90deg, var(--brand-green), var(--brand-blue));
-            box-shadow: 0 2px 6px rgba(28, 193, 145, 0.35);
-        }
-
-        .footer-prompts-banner {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(229, 231, 235, 0.8);
-            border-radius: 16px;
-            padding: 1.5rem;
-            max-width: 580px;
-            margin: 0 auto;
-            text-align: center;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .footer-prompts-banner:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-        }
-
-        #reviewsModal {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.7);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            z-index: 1080;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 12px;
-            opacity: 0;
-            transition: opacity 0.25s ease-out;
-        }
-
-        #reviewsModal.show {
-            display: flex;
-            opacity: 1;
-        }
-
-        .reviews-modal-dialog {
-            background: #ffffff;
-            width: 100%;
-            max-width: 680px;
-            height: 80vh;
-            border-radius: 20px;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-            overflow: hidden;
-            border: 1px solid rgba(229, 231, 235, 0.9);
-            transform: scale(0.96);
-            transition: transform 0.25s ease-out;
-            margin: auto;
-        }
-
-        #reviewsModal.show .reviews-modal-dialog {
-            transform: scale(1);
-        }
-
-        .reviews-modal-header {
-            padding: 1.15rem 1.25rem 1.15rem 1.5rem;
-            border-bottom: 1px solid #f1f5f9;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #fafafa;
-            flex-shrink: 0;
-        }
-
-        .modal-close-btn-lg {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: #f1f5f9;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: #4b5563;
-            transition: background 0.2s, color 0.2s;
-        }
-
-        .modal-close-btn-lg:hover {
-            background: #e2e8f0;
-            color: #111827;
-        }
-
-        .reviews-modal-body {
-            padding: 1.75rem 10px 2rem 10px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        @media (min-width: 768px) and (max-width: 1023px) {
-            #reviewsModal {
-                padding: 1.5rem;
-            }
-
-            .reviews-modal-dialog {
-                height: 85vh;
-                border-radius: 24px;
-            }
-
-            .reviews-modal-header {
-                padding: 1.35rem 1.75rem;
-            }
-
-            .reviews-modal-body {
-                padding: 2rem 2.25rem 2.5rem 2.25rem;
-            }
-        }
-
-        @media (min-width: 1024px) {
-            #reviewsModal {
-                padding: 2rem;
-            }
-
-            .reviews-modal-dialog {
-                height: 90vh;
-                border-radius: 24px;
-            }
-
-            .reviews-modal-header {
-                padding: 1.5rem 2rem;
-            }
-
-            .reviews-modal-body {
-                padding: 2.25rem 2.75rem 2.75rem 2.75rem;
-            }
-        }
-
-        .review-list-row {
-            padding-top: 1.75rem;
-            padding-bottom: 1.75rem;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .review-list-row:first-of-type {
-            padding-top: 1.25rem;
-        }
-
-        .review-list-row:last-child {
-            border-bottom: none;
-            padding-bottom: 1.5rem;
-        }
-
-        @media (min-width: 768px) {
-            .review-list-row {
-                padding-top: 2.25rem;
-                padding-bottom: 2.25rem;
-            }
-            .review-list-row:first-of-type {
-                padding-top: 1.5rem;
-            }
-        }
-
-        .review-body-text {
-            font-size: 1.02rem;
-            line-height: 1.6;
-            color: #374151;
-        }
-
-        .review-author-name {
-            font-size: 1.05rem;
-            font-weight: 700;
-        }
-
-        .review-source-text {
-            font-size: 0.88rem;
-            color: #6b7280;
-            font-weight: 500;
-            text-align: right;
-            margin-top: 0.5rem;
-        }
-
-        .cta-subtext {
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: #6b7280;
-            margin-top: 1rem;
-        }
-
-        .pro-tracker-section {
-            position: relative;
-            background:
-                radial-gradient(ellipse at 85% 0%, rgba(28, 193, 145, 0.14) 0%, transparent 55%),
-                radial-gradient(ellipse at 10% 100%, rgba(19, 144, 240, 0.08) 0%, transparent 55%),
-                #ffffff;
-            border: 1px solid rgba(209, 250, 229, 0.9);
-            border-radius: 28px;
-            box-shadow: 0 24px 48px -20px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
-            overflow: hidden;
-        }
-
-        .pro-tracker-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--brand-green), var(--brand-blue));
-        }
-
-        #imageModal {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.95);
-            backdrop-filter: blur(8px);
-            z-index: 1060;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        #imageModal.show {
-            display: flex;
-        }
-
-        .modal-controls {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            z-index: 1070;
-        }
-
-        .modal-close-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: white;
-            border-radius: 50%;
-            width: 48px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .modal-close-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .modal-nav-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: rgba(255, 255, 255, 0.5);
-            z-index: 1070;
-            padding: 1.5rem;
-            cursor: pointer;
-            transition: color 0.2s, opacity 0.2s;
-        }
-
-        .modal-nav-arrow:hover {
-            color: white;
-        }
-
-        .modal-nav-arrow:disabled {
-            opacity: 0;
-            cursor: default;
-        }
-
-        .modal-nav-arrow.left {
-            left: 1rem;
-        }
-
-        .modal-nav-arrow.right {
-            right: 1rem;
-        }
-
-        .modal-nav-arrow svg {
-            width: 36px;
-            height: 36px;
-        }
-
-        .zoom-dock {
-            position: absolute;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: white;
-            padding: 0.5rem 1.25rem;
-            border-radius: 50rem;
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            font-family: monospace;
-            z-index: 1070;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-        }
-
-        .zoom-dock button {
-            background: none;
-            border: none;
-            color: white;
-            cursor: pointer;
-            padding: 4px;
-            transition: color 0.2s;
-        }
-
-        .zoom-dock button:hover {
-            color: #d1d5db;
-        }
-
-        #modalPanArea {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: grab;
-            touch-action: none;
-        }
-
-        #modalPanArea:active {
-            cursor: grabbing;
-        }
-
-        #modalImage {
-            width: 85vw;
-            max-width: 500px;
-            object-fit: contain;
-            background: white;
-            border-radius: 4px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-            pointer-events: none;
-            transform-origin: center center;
-        }
-
-        .app-highlight {
-            font-size: 1.1rem;
-        }
-
-        .hero-title {
-            font-size: 2.25rem;
-        }
-
-        .cta-price {
-            font-size: 1.5rem;
-        }
-
-        @media (min-width: 768px) {
-            .app-highlight {
-                font-size: 1.35rem;
-            }
-
-            .hero-title {
-                font-size: 3.5rem;
-            }
-
-            .cta-price {
-                font-size: 1.75rem;
-            }
-        }
-
-        @media (min-width: 1024px) {
-            .app-highlight {
-                font-size: 1.5rem;
-            }
-
-            .hero-title {
-                font-size: 4rem;
-            }
-
-            .cta-price {
-                font-size: 2rem;
-            }
-        }
-    </style>
-  </head>
-  <body>
-    <!-- Sticky Nav -->
-    <div id="stickyNav">
-      <div class="container py-2">
-        <div class="d-flex justify-content-between align-items-center">
-          <img src="media/Affirzone-logo.png" alt="Affirzone Logo" style="height: 28px; object-fit: contain;" />
-
-          <div class="review-btn-container">
-            <button class="review-nav-btn" onclick="openReviewsModal()" aria-label="Customer Feedback">
-              <svg class="star-icon" width="14" height="14" viewBox="0 0 24 24">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-              <span>Reviews</span>
-              <span class="review-count-badge">5.0 ★</span>
-            </button>
-
-            <div id="reviewStickyTooltip" class="review-smart-tooltip opacity-0 d-none" onclick="openReviewsModal()">
-              <button class="tooltip-close" onclick="dismissReviewTooltip(event)" aria-label="Dismiss">&times;</button>
-              <div class="review-slide-box"></div>
-              <div class="review-dots-container">
-                <span class="review-dot active"></span>
-                <span class="review-dot"></span>
-                <span class="review-dot"></span>
-                <span class="review-dot"></span>
-              </div>
-            </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Affirzone — Minimalist Digital Journals &amp; Trackers</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Microsoft Clarity Analytics -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "YOUR_CLARITY_ID");
+  </script>
+
+  <style>
+    /* Subtle scrollbar hiding for horizontal thumbnail strips & filter pills */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Smooth modal transitions */
+    #imageModal.show, #reviewsModal.show { display: flex; }
+
+    /* Minimalist Modern Pro Card Surface */
+    .pro-card-surface {
+      background: linear-gradient(180deg, #fafefd 0%, #ffffff 42%);
+    }
+
+    /* One-time Pro highlight animation */
+    @keyframes proImageZoom {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .pro-highlight-img {
+      animation: proImageZoom 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform-origin: center center;
+      position: relative;
+      z-index: 5;
+    }
+
+    .pro-title-text {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+      transform-origin: left center;
+      display: inline-block;
+    }
+    .pro-title-text.pro-highlight-title {
+      background: linear-gradient(90deg, #1390f0, #1cc191);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transform: scale(1.07);
+    }
+
+    /* Smooth swipeable product image track */
+    .card-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .card-track::-webkit-scrollbar { display: none; }
+
+    /* Mobile: 1 full-width image per slide */
+    .card-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+    }
+
+    /* Tablet: ~2.35 images visible side-by-side so the next peeks at the edge */
+    @media (min-width: 640px) {
+      .card-slide {
+        flex: 0 0 42%;
+        width: 42%;
+        scroll-snap-align: start;
+      }
+    }
+
+    /* Desktop: ~3.25 images visible side-by-side so the 4th peeks at the edge */
+    @media (min-width: 1024px) {
+      .card-slide {
+        flex: 0 0 30%;
+        width: 30%;
+        scroll-snap-align: start;
+      }
+    }
+
+    /* Trackers only: 2 large clear images + left edge of 3rd peeking */
+    @media (min-width: 640px) {
+      .card-track[data-kind="tracker"] .card-slide {
+        flex: 0 0 44%;
+        width: 44%;
+        scroll-snap-align: start;
+      }
+    }
+    @media (min-width: 1024px) {
+      .card-track[data-kind="tracker"] .card-slide {
+        flex: 0 0 44%;
+        width: 44%;
+        scroll-snap-align: start;
+      }
+    }
+
+    /* Deferred image loader box (light grey round spinner + "loading image") */
+    .img-placeholder-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 0.5rem;
+      background-color: #f3f4f6;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      color: #6b7280;
+      user-select: none;
+    }
+    @keyframes spinRoundLoader {
+      to { transform: rotate(360deg); }
+    }
+    .round-grey-spinner {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 3px solid #d1d5db;
+      border-top-color: #6b7280;
+      animation: spinRoundLoader 0.85s linear infinite;
+    }
+
+    /* Minimalist pill-dot slider indicator */
+    .slider-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: #d4d4d8;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease;
+    }
+    .slider-dot:hover {
+      background-color: #a1a1aa;
+    }
+    .slider-dot.is-active {
+      width: 22px;
+      background-color: #18181b;
+    }
+    .pro-card-surface .slider-dot.is-active {
+      background: linear-gradient(90deg, #1cc191, #1390f0);
+    }
+
+    /* Tilted diagonal strikethrough for original price */
+    .price-strike-tilt {
+      position: relative;
+      display: inline-block;
+    }
+    .price-strike-tilt::after {
+      content: '';
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      top: 52%;
+      height: 2px;
+      background: #9ca3af;
+      border-radius: 9999px;
+      transform: rotate(-11deg);
+      pointer-events: none;
+    }
+
+    /* Floating Reviews Smart Tooltip */
+    .review-smart-tooltip {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: min(296px, calc(100vw - 24px));
+      background: linear-gradient(165deg, #fffdf5 0%, #fff7e6 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: #1c1917;
+      padding: 1.05rem 1.15rem 0.9rem 1.15rem;
+      border-radius: 18px;
+      font-size: 0.84rem;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: 0 22px 45px -12px rgba(180, 83, 9, 0.18), 0 4px 12px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      z-index: 60;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      transform-origin: top right;
+      cursor: pointer;
+    }
+    .review-smart-tooltip::before {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      right: 36px;
+      border-width: 8px;
+      border-style: solid;
+      border-color: transparent transparent rgba(245, 158, 11, 0.35) transparent;
+    }
+    .review-smart-tooltip::after {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      right: 37px;
+      border-width: 7px;
+      border-style: solid;
+      border-color: transparent transparent #fffdf5 transparent;
+    }
+    .review-smart-tooltip .tooltip-close {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      background: none;
+      border: none;
+      color: #9ca3af;
+      font-size: 1.2rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 6px;
+    }
+    .review-smart-tooltip .tooltip-close:hover {
+      color: #111827;
+    }
+    .review-slide-box {
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 1rem;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .review-stars-row {
+      color: #f59e0b;
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+    .review-quote-text {
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.38;
+      font-size: 0.84rem;
+    }
+    .review-cta-final {
+      color: #1390f0;
+      font-weight: 700;
+      font-size: 0.86rem;
+      line-height: 1.35;
+    }
+    .review-dots-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 0.85rem;
+      padding-top: 0.25rem;
+    }
+    .review-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .review-dot.active {
+      width: 18px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #1cc191, #1390f0);
+      box-shadow: 0 2px 6px rgba(28, 193, 145, 0.35);
+    }
+
+    /* Top-right recent buyer toast: clean frosted white matching minimalist store aesthetic */
+    #buyerToast {
+      position: fixed;
+      right: 16px;
+      top: 178px;
+      z-index: 45;
+      max-width: min(320px, calc(100vw - 32px));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: 16px;
+      padding: 12px 15px;
+      box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(0, 0, 0, 0.04);
+      transform: translateX(calc(100% + 28px));
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    #buyerToast.is-visible {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="bg-[#F1F0EC] text-neutral-900 font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- Sticky Storefront Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-200/80">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <img
+          data-src="https://zindvera.github.io/affirzone/media/Affirzone-logo.png"
+          alt="Affirzone"
+          class="h-7 sm:h-8 w-auto object-contain opacity-0 transition-opacity duration-200"
+          onerror="this.onerror=null; this.style.display='none';"
+        />
+      </a>
+
+      <!-- Reviews Trigger Pill + Smart Popup Tooltip -->
+      <div class="relative inline-flex shrink-0">
+        <button
+          onclick="openReviewsModal()"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neutral-100 hover:bg-neutral-200/80 border border-neutral-200 text-sm sm:text-base font-semibold text-neutral-900 transition-colors cursor-pointer shrink-0"
+          aria-label="Reviews"
+        >
+          <svg class="w-4 h-4 text-amber-500 fill-amber-500" viewBox="0 0 24 24">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span>Reviews</span>
+        </button>
+
+        <div id="reviewSmartTooltip" class="review-smart-tooltip opacity-0 hidden" onclick="openReviewsModal()">
+          <button class="tooltip-close" onclick="dismissReviewTooltip(event)" aria-label="Dismiss">&times;</button>
+          <div class="review-slide-box" id="reviewSlideBox"></div>
+          <div class="review-dots-container">
+            <span class="review-dot active"></span>
+            <span class="review-dot"></span>
+            <span class="review-dot"></span>
+            <span class="review-dot"></span>
+            <span class="review-dot"></span>
           </div>
         </div>
       </div>
     </div>
+  </header>
 
-    <!-- Static Top Nav -->
-    <nav class="container pt-4 pb-2">
-      <div class="d-flex justify-content-between align-items-center">
-        <img src="media/Affirzone-logo.png" alt="Affirzone Logo" style="height: 36px; object-fit: contain;" />
-
-        <div class="review-btn-container">
-          <button class="review-nav-btn" onclick="openReviewsModal()" aria-label="Customer Feedback">
-            <svg class="star-icon" width="15" height="15" viewBox="0 0 24 24">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
-            <span>Reviews</span>
-            <span class="review-count-badge">5.0 ★</span>
-          </button>
-
-          <div id="reviewStaticTooltip" class="review-smart-tooltip opacity-0 d-none" onclick="openReviewsModal()">
-            <button class="tooltip-close" onclick="dismissReviewTooltip(event)" aria-label="Dismiss">&times;</button>
-            <div class="review-slide-box"></div>
-            <div class="review-dots-container">
-              <span class="review-dot active"></span>
-              <span class="review-dot"></span>
-              <span class="review-dot"></span>
-              <span class="review-dot"></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </nav>
-
-    <!-- Header -->
-    <header id="mainHeader" class="container text-center py-5 mb-3">
-      <h1 class="hero-title fw-bolder mb-0" style="letter-spacing: -0.02em; line-height: 1.2;">
-        Journals &amp; Trackers
-        <br class="d-none d-sm-block" />
-        <span class="brand-gradient-text mt-2">Documents</span>
-      </h1>
-    </header>
-
-    <!-- Dynamic Lazy-Loaded Feed (Trackers first, then Journals) -->
-    <main id="products-container" class="container pb-5"></main>
-
-    <!-- Footer with Prompts Link -->
-    <footer class="text-center text-muted py-5 mt-5 border-top border-light-subtle">
-      <div class="container">
-        <div class="footer-prompts-banner mb-5 text-start d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
-          <div>
-            <h6 class="fw-bold text-dark mb-1">Affirmations &amp; Journal Prompts</h6>
-            <p class="text-secondary small mb-0">Explore our curated collection of free guided prompts and topics designed to bring clarity to your daily routine.</p>
-          </div>
-          <a href="prompts.html" target="_blank" class="btn btn-sm btn-dark rounded-pill fw-semibold px-3 py-2 text-nowrap align-self-start align-self-sm-center d-flex align-items-center gap-1">
-            <span>Browse Prompts</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </a>
-        </div>
-
-        <div class="d-flex flex-column align-items-center gap-3">
-          <img src="media/Affirzone-logo.png" alt="Affirzone Logo" style="height: 24px; filter: grayscale(100%); opacity: 0.4;" />
-          <p class="text-uppercase fw-semibold mb-0" style="font-size: 0.75rem; letter-spacing: 0.1em;">
-            ©
-            <span id="year"></span>
-            Affirzone. All rights reserved.
+  <!-- Compact Shop Hero / Banner -->
+  <section class="bg-white border-b border-neutral-200/70">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-emerald-600 mb-2">Digital Stationery &amp; Spreadsheets</p>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-neutral-900 leading-tight">
+            Minimalist Journals &amp; Trackers
+          </h1>
+          <p class="text-base sm:text-lg text-neutral-500 mt-3 leading-relaxed">
+            Clean, distraction-free templates designed for clarity, daily reflection, and effortless budgeting.
           </p>
         </div>
-      </div>
-    </footer>
 
-    <!-- Customer Reviews Modal -->
-    <div id="reviewsModal" onclick="handleReviewsModalBackdrop(event)">
-      <div class="reviews-modal-dialog">
-        <div class="reviews-modal-header">
-          <div class="d-flex align-items-center gap-2">
-            <h5 class="mb-0 fw-bold">Customer Feedback</h5>
-            <span class="badge bg-dark text-white rounded-pill px-2.5 py-1">Ratings &amp; Messages</span>
+        <!-- Shop Stats -->
+        <div class="flex items-center gap-6 sm:gap-8 text-sm sm:text-base text-neutral-600 pt-4 md:pt-0 border-t md:border-t-0 border-neutral-100 shrink-0">
+          <div>
+            <span class="font-bold text-neutral-900 block text-lg sm:text-xl">8</span>
+            <span class="text-neutral-500 text-sm">Products</span>
           </div>
-          <button class="modal-close-btn-lg" onclick="closeReviewsModal()" aria-label="Close modal">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-
-        <div class="reviews-modal-body">
-          <div class="p-3 rounded-4 text-center mb-3" style="background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%); border: 1px solid #dcfce7;">
-            <p class="fw-bold mb-0 text-dark">Real Feedback Across Gumroad &amp; Messenger</p>
-            <span class="text-muted small">Honest 5-star ratings and direct message feedback from verified users</span>
+          <div class="h-8 w-px bg-neutral-200"></div>
+          <div>
+            <span class="font-bold text-neutral-900 block text-lg sm:text-xl flex items-center gap-1">
+              5.0
+              <svg class="w-4 h-4 text-amber-500 fill-amber-500 inline" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </span>
+            <span class="text-neutral-500 text-sm">Avg Rating</span>
           </div>
-
-          <div class="review-list-row">
-            <div class="mb-1">
-              <strong class="review-author-name text-dark d-block">Eileen</strong>
-            </div>
-            <p class="review-body-text mb-0">
-              "I thought the planner was very well thought out and very minimalist in keeping with the simplicity of life."
-            </p>
-            <div class="review-source-text">— on Messenger</div>
-          </div>
-
-          <div class="review-list-row">
-            <div class="mb-1">
-              <strong class="review-author-name text-dark d-block">Amalina</strong>
-            </div>
-            <p class="review-body-text mb-0">
-              "I like it very much. Very minimalist as I love and I will use it for my journal."
-            </p>
-            <div class="review-source-text">— on Messenger</div>
-          </div>
-
-          <div class="review-list-row">
-            <div class="d-flex align-items-center justify-content-between mb-1">
-              <strong class="review-author-name text-dark">Schuster</strong>
-              <div class="stars-row mb-0">★★★★★</div>
-            </div>
-            <p class="review-body-text mb-0">Schuster left a 5-star rating on Gumroad</p>
-            <div class="review-source-text">— on Gumroad</div>
-          </div>
-
-          <div class="review-list-row">
-            <div class="mb-1">
-              <strong class="review-author-name text-dark d-block">Megan</strong>
-            </div>
-            <p class="review-body-text mb-0">
-              "The journal is nice. The setup and navigation is simple, and I like the affirmations"
-            </p>
-            <div class="review-source-text">— on Messenger</div>
-          </div>
-
-          <div class="review-list-row">
-            <div class="d-flex align-items-center justify-content-between mb-1">
-              <strong class="review-author-name text-dark">Johani</strong>
-              <div class="stars-row mb-0">★★★★★</div>
-            </div>
-            <p class="review-body-text mb-0">Johani left a 5-star rating on Gumroad</p>
-            <div class="review-source-text">— on Gumroad</div>
-          </div>
-
-          <div class="review-list-row">
-            <div class="d-flex align-items-center justify-content-between mb-1">
-              <strong class="review-author-name text-dark">Gale</strong>
-              <div class="stars-row mb-0">★★★★★</div>
-            </div>
-            <p class="review-body-text mb-0">Gale left a 5-star rating on Gumroad</p>
-            <div class="review-source-text">— on Gumroad</div>
-          </div>
-
-          <div class="review-list-row">
-            <div class="mb-1">
-              <strong class="review-author-name text-dark d-block">Laura</strong>
-            </div>
-            <p class="review-body-text mb-0">
-              "I love it"
-            </p>
-            <div class="review-source-text">— on Messenger</div>
-          </div>
-
-          <div class="review-list-row">
-            <div class="d-flex align-items-center justify-content-between mb-1">
-              <strong class="review-author-name text-dark">Hamdlina</strong>
-              <div class="stars-row mb-0">★★★★★</div>
-            </div>
-            <p class="review-body-text mb-0">Hamdlina left a 5-star rating on Gumroad</p>
-            <div class="review-source-text">— on Gumroad</div>
-          </div>
-
-          <div class="review-list-row">
-            <div class="mb-1">
-              <strong class="review-author-name text-dark d-block">Sheree</strong>
-            </div>
-            <p class="review-body-text mb-0">
-              "It's great thanks"
-            </p>
-            <div class="review-source-text">— on Messenger</div>
+          <div class="h-8 w-px bg-neutral-200"></div>
+          <div>
+            <span class="font-bold text-neutral-900 block text-lg sm:text-xl">Instant</span>
+            <span class="text-neutral-500 text-sm">Gumroad PDF</span>
           </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- Full Image Viewer Modal -->
-    <div id="imageModal">
-      <div class="modal-controls">
-        <button class="modal-close-btn" onclick="closeModal()">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
+  <!-- Main Catalog Area -->
+  <main class="max-w-7xl mx-auto px-0 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+    <!-- Filter & Sort Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 px-4 sm:px-0">
+      <!-- Category Pills -->
+      <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0" id="filterBar">
+        <button data-filter="all" onclick="setFilter('all')" class="filter-btn px-5 py-2 rounded-full text-sm sm:text-base font-semibold whitespace-nowrap transition-all bg-neutral-900 text-white border border-neutral-900 cursor-pointer">
+          All Items (8)
+        </button>
+        <button data-filter="tracker" onclick="setFilter('tracker')" class="filter-btn px-5 py-2 rounded-full text-sm sm:text-base font-semibold whitespace-nowrap transition-all bg-white text-neutral-600 border border-neutral-200 hover:border-neutral-300 cursor-pointer">
+          Budget Trackers (2)
+        </button>
+        <button data-filter="journal" onclick="setFilter('journal')" class="filter-btn px-5 py-2 rounded-full text-sm sm:text-base font-semibold whitespace-nowrap transition-all bg-white text-neutral-600 border border-neutral-200 hover:border-neutral-300 cursor-pointer">
+          Affirmation Journals (6)
         </button>
       </div>
-      <button id="modalLeftArrow" class="modal-nav-arrow left d-none d-lg-block" onclick="slidePrev()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
-      </button>
-      <button id="modalRightArrow" class="modal-nav-arrow right d-none d-lg-block" onclick="slideNext()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
-      </button>
-      <div class="zoom-dock">
-        <button onclick="handleZoomOut()">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            <line x1="8" y1="11" x2="14" y2="11"></line>
-          </svg>
-        </button>
-        <span id="zoomLevelText" style="width: 48px; text-align: center; font-weight: bold;">100%</span>
-        <button onclick="handleZoomIn()">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            <line x1="11" y1="8" x2="11" y2="14"></line>
-            <line x1="8" y1="11" x2="14" y2="11"></line>
-          </svg>
-        </button>
-      </div>
-      <div id="modalPanArea">
-        <img id="modalImage" src="" alt="Preview Document" />
+
+      <!-- Result Count -->
+      <div class="text-sm sm:text-base text-neutral-500 font-medium" id="resultsCount">
+        Showing 4 of 8 digital products
       </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-      document.getElementById('year').textContent = new Date().getFullYear();
+    <!-- Product List: Always single-column vertical stack on mobile, tablet, and desktop -->
+    <div id="productGrid" class="grid grid-cols-1 gap-y-16 sm:gap-y-10">
+      <!-- Dynamically populated by JavaScript -->
+    </div>
+  </main>
 
-      // Exact image paths mapped from media/planner/ directory
-      const trackersData = [
-        {
-          id: 'budget-free',
-          kind: 'tracker',
-          label: 'Free',
-          labelColor: 'text-indigo-500',
-          title: 'Monthly Budget Planner',
-          price: 'Free',
-          btnText: 'Get Free Sheet',
-          isPro: false,
-          link: 'https://affirzone.gumroad.com/',
-          pages: [
-            'media/planner/free-budget-planner/1.png',
-            'media/planner/free-budget-planner/2.png',
-            'media/planner/free-budget-planner/3.png',
-            'media/planner/free-budget-planner/4.png'
-          ]
-        },
-        {
-          id: 'budget-pro',
-          kind: 'tracker',
-          label: 'Pro',
-          labelColor: 'text-emerald-500',
-          title: 'Monthly Budget Planner',
-          price: '$1.99',
-          originalPrice: '$2.99',
-          offerTag: '🎉 New Year Offer · Until Jan 5',
-          btnText: 'Get Pro Sheet',
-          isPro: true,
-          link: 'https://affirzone.gumroad.com/',
-          pages: [
-            'media/planner/pro-budget-planner/1.png',
-            'media/planner/pro-budget-planner/2.png',
-            'media/planner/pro-budget-planner/3.png',
-            'media/planner/pro-budget-planner/4.png',
-            'media/planner/pro-budget-planner/5.png',
-            'media/planner/pro-budget-planner/6.png'
-          ]
-        }
-      ];
+  <!-- Minimalist Store Footer -->
+  <footer class="mt-12 border-t border-neutral-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img
+          data-src="https://zindvera.github.io/affirzone/media/Affirzone-logo.png"
+          alt="Affirzone"
+          class="h-5 w-auto opacity-0 grayscale transition-opacity duration-200"
+          onerror="this.onerror=null; this.style.display='none';"
+        />
+        <span class="text-xs text-neutral-400">© <span id="year"></span> Affirzone. All rights reserved.</span>
+      </div>
+      <div class="flex items-center gap-5 text-xs font-medium text-neutral-500">
+        <button onclick="openReviewsModal()" class="hover:text-neutral-900 transition-colors cursor-pointer">Reviews</button>
+        <a href="https://affirzone.gumroad.com/" target="_blank" class="hover:text-neutral-900 transition-colors">Gumroad Shop</a>
+      </div>
+    </div>
+  </footer>
 
-      const productsData = [
-        {
-          id: '30-cursive',
-          kind: 'journal',
-          count: '30',
-          countColor: 'text-rose-500',
-          type: 'Cursive',
-          titleSuffix: 'Affirmations & Journal Prompts PDF',
-          price: 2.99,
-          linkLetter: 'https://affirzone.gumroad.com/l/30-affirmations-journal-cursive-minimalist-black-letter-pdf',
-          linkA4: 'https://affirzone.gumroad.com/l/30-affirmations-journal-cursive-minimalist-black-A4-pdf',
-          pages: ['media/journal/30 cursive/01-Journal-Cover.png', 'media/journal/30 cursive/02-Prompt-Showcase.png', 'media/journal/30 cursive/03-Writing-Space-Zoom.png', 'media/journal/30 cursive/04-Categories-Fan.png', 'media/journal/30 cursive/07-Complete-Bundle-Showcase.png', 'media/journal/30 cursive/08-App-Compatibility.png', 'media/journal/30 cursive/05-When-to-Use.png', 'media/journal/30 cursive/06-How-to-Use.png']
-        },
-        {
-          id: '30-normal',
-          kind: 'journal',
-          count: '30',
-          countColor: 'text-rose-500',
-          type: 'Normal',
-          titleSuffix: 'Affirmations & Journal Prompts PDF',
-          price: 2.99,
-          linkLetter: 'https://affirzone.gumroad.com/l/30-affirmations-journal-minimalist-black-letter-pdf',
-          linkA4: 'https://affirzone.gumroad.com/l/30-affirmations-journal-minimalist-black-A4-pdf',
-          pages: ['media/journal/30 normal/01-Journal-Cover.png', 'media/journal/30 normal/02-Prompt-Showcase.png', 'media/journal/30 normal/03-Writing-Space-Zoom.png', 'media/journal/30 normal/04-Categories-Fan.png', 'media/journal/30 normal/07-Complete-Bundle-Showcase.png', 'media/journal/30 normal/08-App-Compatibility.png', 'media/journal/30 normal/05-When-to-Use.png', 'media/journal/30 normal/06-How-to-Use.png']
-        },
-        {
-          id: '60-cursive',
-          kind: 'journal',
-          count: '60',
-          countColor: 'text-emerald-500',
-          type: 'Cursive',
-          titleSuffix: 'Affirmations & Journal Prompts PDF',
-          price: 3.99,
-          linkLetter: 'https://affirzone.gumroad.com/l/60-affirmations-journal-cursive-minimalist-black-letter-pdf',
-          linkA4: 'https://affirzone.gumroad.com/l/60-affirmations-journal-cursive-minimalist-black-A4-pdf',
-          pages: ['media/journal/60 cursive/01-Journal-Cover.png', 'media/journal/60 cursive/02-Prompt-Showcase.png', 'media/journal/60 cursive/03-Writing-Space-Zoom.png', 'media/journal/60 cursive/04-Categories-Fan.png', 'media/journal/60 cursive/07-Complete-Bundle-Showcase.png', 'media/journal/60 cursive/08-App-Compatibility.png', 'media/journal/60 cursive/05-When-to-Use.png', 'media/journal/60 cursive/06-How-to-Use.png']
-        },
-        {
-          id: '60-normal',
-          kind: 'journal',
-          count: '60',
-          countColor: 'text-emerald-500',
-          type: 'Normal',
-          titleSuffix: 'Affirmations & Journal Prompts PDF',
-          price: 3.99,
-          linkLetter: 'https://affirzone.gumroad.com/l/60-affirmations-journal-minimalist-black-letter-pdf',
-          linkA4: 'https://affirzone.gumroad.com/l/60-affirmations-journal-minimalist-black-A4-pdf',
-          pages: ['media/journal/60 normal/01-Journal-Cover.png', 'media/journal/60 normal/02-Prompt-Showcase.png', 'media/journal/60 normal/03-Writing-Space-Zoom.png', 'media/journal/60 normal/04-Categories-Fan.png', 'media/journal/60 normal/07-Complete-Bundle-Showcase.png', 'media/journal/60 normal/08-App-Compatibility.png', 'media/journal/60 normal/05-When-to-Use.png', 'media/journal/60 normal/06-How-to-Use.png']
-        },
-        {
-          id: '90-cursive',
-          kind: 'journal',
-          count: '90',
-          countColor: 'text-indigo-500',
-          type: 'Cursive',
-          titleSuffix: 'Affirmations & Journal Prompts PDF',
-          price: 4.99,
-          linkLetter: 'https://affirzone.gumroad.com/l/90-affirmations-journal-cursive-minimalist-black-letter-pdf',
-          linkA4: 'https://affirzone.gumroad.com/l/90-affirmations-journal-cursive-minimalist-black-A4-pdf',
-          pages: ['media/journal/90 cursive/01-Journal-Cover.png', 'media/journal/90 cursive/02-Prompt-Showcase.png', 'media/journal/90 cursive/03-Writing-Space-Zoom.png', 'media/journal/90 cursive/04-Categories-Fan.png', 'media/journal/90 cursive/07-Complete-Bundle-Showcase.png', 'media/journal/90 cursive/08-App-Compatibility.png', 'media/journal/90 cursive/05-When-to-Use.png', 'media/journal/90 cursive/06-How-to-Use.png']
-        },
-        {
-          id: '90-normal',
-          kind: 'journal',
-          count: '90',
-          countColor: 'text-indigo-500',
-          type: 'Normal',
-          titleSuffix: 'Affirmations & Journal Prompts PDF',
-          price: 4.99,
-          linkLetter: 'https://affirzone.gumroad.com/l/90-affirmations-journal-minimalist-black-letter-pdf',
-          linkA4: 'https://affirzone.gumroad.com/l/90-affirmations-journal-minimalist-black-A4-pdf',
-          pages: ['media/journal/90 normal/01-Journal-Cover.png', 'media/journal/90 normal/02-Prompt-Showcase.png', 'media/journal/90 normal/03-Writing-Space-Zoom.png', 'media/journal/90 normal/04-Categories-Fan.png', 'media/journal/90 normal/07-Complete-Bundle-Showcase.png', 'media/journal/90 normal/08-App-Compatibility.png', 'media/journal/90 normal/05-When-to-Use.png', 'media/journal/90 normal/06-How-to-Use.png']
-        }
-      ];
+  <!-- Fullscreen Lightbox Image Viewer Modal -->
+  <div id="imageModal" class="fixed inset-0 z-50 hidden bg-neutral-950/95 backdrop-blur-md flex-col items-center justify-center overflow-hidden">
+    <!-- Top Bar -->
+    <div class="absolute top-0 inset-x-0 h-16 px-4 flex items-center justify-between z-20 text-white">
+      <div class="text-sm font-medium opacity-80 truncate pr-4" id="modalTitle">Preview</div>
+      <button onclick="closeModal()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer" aria-label="Close">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
 
-      function getSortedJournals() {
-        let sorted = [...productsData];
-        const urlParams = new URLSearchParams(window.location.search);
-        const journalQuery = urlParams.get('journal');
-        if (journalQuery) {
-          const lowerQuery = journalQuery.toLowerCase().trim().replace(/\s+/g, ' ');
-          const mapping = {
-            '30 cursive affirmation journal letter': '30-cursive', '30 normal affirmation journal letter': '30-normal',
-            '60 cursive affirmation journal letter': '60-cursive', '60 normal affirmation journal letter': '60-normal',
-            '90 cursive affirmation journal letter': '90-cursive', '90 normal affirmation journal letter': '90-normal'
-          };
-          const targetId = mapping[lowerQuery];
-          if (targetId) {
-            const targetProduct = sorted.find(p => p.id === targetId);
-            if (targetProduct) { sorted = [targetProduct, ...sorted.filter(p => p.id !== targetId)]; }
+    <!-- Left / Right Nav Arrows -->
+    <button id="modalPrev" onclick="slidePrev()" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all disabled:opacity-20 disabled:cursor-default cursor-pointer" aria-label="Previous image">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <button id="modalNext" onclick="slideNext()" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all disabled:opacity-20 disabled:cursor-default cursor-pointer" aria-label="Next image">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+
+    <!-- Pan & Zoom Image Area -->
+    <div id="modalPanArea" class="w-full h-full flex items-center justify-center overflow-hidden touch-none select-none px-4 py-20">
+      <img
+        id="modalImage"
+        src=""
+        alt="Product Preview"
+        class="max-w-full max-h-full object-contain rounded-lg bg-white shadow-2xl pointer-events-none"
+        draggable="false"
+      />
+    </div>
+
+    <!-- Bottom Zoom & Counter Dock -->
+    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-2 rounded-full bg-neutral-900/90 backdrop-blur border border-white/15 text-white text-xs sm:text-sm font-medium shadow-xl">
+      <button type="button" onclick="handleZoomOut()" class="w-7 h-7 rounded-full hover:bg-white/15 flex items-center justify-center cursor-pointer" aria-label="Zoom out">&minus;</button>
+      <span id="zoomLevelText" class="min-w-[42px] text-center">100%</span>
+      <button type="button" onclick="handleZoomIn()" class="w-7 h-7 rounded-full hover:bg-white/15 flex items-center justify-center cursor-pointer" aria-label="Zoom in">+</button>
+      <div class="h-4 w-px bg-white/20 mx-0.5"></div>
+      <span id="modalCounter" class="text-white/75 min-w-[38px] text-center">1 / 1</span>
+    </div>
+  </div>
+
+  <!-- 1st-Visit-Only Buyer Notification -->
+  <div id="buyerToast" role="status" aria-live="polite">
+    <div class="flex items-center gap-3">
+      <div class="relative w-9 h-9 rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0 text-slate-700 shadow-sm">
+        <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-indigo-500 ring-2 ring-white"></span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+      </div>
+      <div class="min-w-0 flex-1 pr-2">
+        <p class="text-sm font-semibold text-slate-900 leading-snug" id="buyerToastText"></p>
+        <p class="text-[11px] font-medium text-slate-500 mt-0.5 tracking-wide">Verified download · Gumroad</p>
+      </div>
+      <button type="button" onclick="dismissBuyerToast()" class="text-slate-400 hover:text-slate-700 text-lg leading-none -mr-1 cursor-pointer" aria-label="Dismiss">&times;</button>
+    </div>
+  </div>
+
+  <!-- Customer Reviews Modal -->
+  <div id="reviewsModal" onclick="if(event.target === this) closeReviewsModal()" class="fixed inset-0 z-50 hidden bg-neutral-950/60 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xl max-h-[85vh] rounded-2xl shadow-2xl border border-neutral-200 flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-neutral-100 flex items-center justify-between bg-neutral-50/70">
+        <div class="flex items-center gap-2">
+          <h3 class="font-bold text-neutral-900">Customer Feedback</h3>
+          <span class="text-xs font-semibold bg-neutral-900 text-white px-2.5 py-0.5 rounded-full">5.0 ★</span>
+        </div>
+        <button onclick="closeReviewsModal()" class="w-9 h-9 rounded-full bg-neutral-200/70 hover:bg-neutral-300/80 flex items-center justify-center text-neutral-600 transition-colors cursor-pointer" aria-label="Close reviews">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto divide-y divide-neutral-100">
+        <div class="pb-4 text-center bg-emerald-50/60 border border-emerald-100 rounded-xl p-3 mb-4">
+          <p class="text-sm font-bold text-neutral-900">Verified Ratings &amp; Messages</p>
+          <p class="text-xs text-neutral-500 mt-0.5">Real feedback from Gumroad &amp; Messenger buyers</p>
+        </div>
+
+        <div class="py-4">
+          <div class="flex items-center justify-between mb-1"><strong class="text-sm text-neutral-900">Eileen</strong><span class="text-amber-500 text-xs tracking-wider">★★★★★</span></div>
+          <p class="text-sm text-neutral-600 leading-relaxed">"I thought the planner was very well thought out and very minimalist in keeping with the simplicity of life."</p>
+          <span class="text-[11px] text-neutral-400 mt-1 block">— on Messenger</span>
+        </div>
+        <div class="py-4">
+          <div class="flex items-center justify-between mb-1"><strong class="text-sm text-neutral-900">Amalina</strong><span class="text-amber-500 text-xs tracking-wider">★★★★★</span></div>
+          <p class="text-sm text-neutral-600 leading-relaxed">"I like it very much. Very minimalist as I love and I will use it for my journal."</p>
+          <span class="text-[11px] text-neutral-400 mt-1 block">— on Messenger</span>
+        </div>
+        <div class="py-4">
+          <div class="flex items-center justify-between mb-1"><strong class="text-sm text-neutral-900">Schuster</strong><span class="text-amber-500 text-xs tracking-wider">★★★★★</span></div>
+          <p class="text-sm text-neutral-600">Left a 5-star rating on Gumroad</p>
+          <span class="text-[11px] text-neutral-400 mt-1 block">— on Gumroad</span>
+        </div>
+        <div class="py-4">
+          <div class="flex items-center justify-between mb-1"><strong class="text-sm text-neutral-900">Megan</strong><span class="text-amber-500 text-xs tracking-wider">★★★★★</span></div>
+          <p class="text-sm text-neutral-600 leading-relaxed">"The journal is nice. The setup and navigation is simple, and I like the affirmations"</p>
+          <span class="text-[11px] text-neutral-400 mt-1 block">— on Messenger</span>
+        </div>
+        <div class="py-4">
+          <div class="flex items-center justify-between mb-1"><strong class="text-sm text-neutral-900">Johani</strong><span class="text-amber-500 text-xs tracking-wider">★★★★★</span></div>
+          <p class="text-sm text-neutral-600">Left a 5-star rating on Gumroad</p>
+          <span class="text-[11px] text-neutral-400 mt-1 block">— on Gumroad</span>
+        </div>
+        <div class="py-4">
+          <div class="flex items-center justify-between mb-1"><strong class="text-sm text-neutral-900">Gale</strong><span class="text-amber-500 text-xs tracking-wider">★★★★★</span></div>
+          <p class="text-sm text-neutral-600">Left a 5-star rating on Gumroad</p>
+          <span class="text-[11px] text-neutral-400 mt-1 block">— on Gumroad</span>
+        </div>
+        <div class="py-4">
+          <div class="flex items-center justify-between mb-1"><strong class="text-sm text-neutral-900">Laura</strong><span class="text-amber-500 text-xs tracking-wider">★★★★★</span></div>
+          <p class="text-sm text-neutral-600">"I love it"</p>
+          <span class="text-[11px] text-neutral-400 mt-1 block">— on Messenger</span>
+        </div>
+        <div class="py-4">
+          <div class="flex items-center justify-between mb-1"><strong class="text-sm text-neutral-900">Hamdlina</strong><span class="text-amber-500 text-xs tracking-wider">★★★★★</span></div>
+          <p class="text-sm text-neutral-600">Left a 5-star rating on Gumroad</p>
+          <span class="text-[11px] text-neutral-400 mt-1 block">— on Gumroad</span>
+        </div>
+        <div class="py-4">
+          <div class="flex items-center justify-between mb-1"><strong class="text-sm text-neutral-900">Sheree</strong><span class="text-amber-500 text-xs tracking-wider">★★★★★</span></div>
+          <p class="text-sm text-neutral-600">"It's great thanks"</p>
+          <span class="text-[11px] text-neutral-400 mt-1 block">— on Messenger</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Base URL for all hosted images & previews
+    const ASSET_BASE = 'https://zindvera.github.io/affirzone/';
+    const imgUrl = (path) => ASSET_BASE + path.replace(/ /g, '%20');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Complete Product Catalog
+    const products = [
+      {
+        id: 'budget-free',
+        kind: 'tracker',
+        badge: 'Freebie',
+        badgeClass: 'bg-indigo-600 text-white',
+        title: 'Monthly Budget Planner (Free)',
+        subtitle: 'Minimalist Google Sheets & Excel tracker',
+        price: 'Free',
+        originalPrice: null,
+        btnText: 'Get Free Sheet',
+        isPro: false,
+        link: 'https://affirzone.gumroad.com/',
+        pages: [
+          'media/planner/free-budget-planner/1.png',
+          'media/planner/free-budget-planner/2.png',
+          'media/planner/free-budget-planner/3.png',
+          'media/planner/free-budget-planner/4.png'
+        ]
+      },
+      {
+        id: 'budget-pro',
+        kind: 'tracker',
+        badge: 'New Year Offer',
+        badgeClass: 'bg-emerald-600 text-white',
+        title: 'Monthly Budget Planner (Pro)',
+        subtitle: 'Automated charts, cashflow & savings dashboard',
+        price: '$1.99',
+        originalPrice: '$3.99',
+        btnText: 'Get Pro Sheet',
+        isPro: true,
+        link: 'https://affirzone.gumroad.com/',
+        pages: [
+          'media/planner/pro-budget-planner/1.png',
+          'media/planner/pro-budget-planner/2.png',
+          'media/planner/pro-budget-planner/3.png',
+          'media/planner/pro-budget-planner/4.png',
+          'media/planner/pro-budget-planner/5.png',
+          'media/planner/pro-budget-planner/6.png'
+        ]
+      },
+      {
+        id: '30-cursive',
+        kind: 'journal',
+        badge: '30 Prompts',
+        badgeClass: 'bg-rose-50 text-rose-600 border border-rose-200',
+        title: '30 Cursive Affirmations Journal',
+        subtitle: 'Minimalist black PDF · Letter & A4 included',
+        price: '$2.99',
+        btnText: 'Get PDF',
+        linkLetter: 'https://affirzone.gumroad.com/l/30-affirmations-journal-cursive-minimalist-black-letter-pdf',
+        linkA4: 'https://affirzone.gumroad.com/l/30-affirmations-journal-cursive-minimalist-black-A4-pdf',
+        pages: [
+          'media/journal/30 cursive/01-Journal-Cover.png',
+          'media/journal/30 cursive/02-Prompt-Showcase.png',
+          'media/journal/30 cursive/03-Writing-Space-Zoom.png',
+          'media/journal/30 cursive/04-Categories-Fan.png',
+          'media/journal/30 cursive/07-Complete-Bundle-Showcase.png',
+          'media/journal/30 cursive/08-App-Compatibility.png',
+          'media/journal/30 cursive/05-When-to-Use.png',
+          'media/journal/30 cursive/06-How-to-Use.png'
+        ]
+      },
+      {
+        id: '30-normal',
+        kind: 'journal',
+        badge: '30 Prompts',
+        badgeClass: 'bg-rose-50 text-rose-600 border border-rose-200',
+        title: '30 Normal Affirmations Journal',
+        subtitle: 'Clean sans-serif PDF · Letter & A4 included',
+        price: '$2.99',
+        btnText: 'Get PDF',
+        linkLetter: 'https://affirzone.gumroad.com/l/30-affirmations-journal-minimalist-black-letter-pdf',
+        linkA4: 'https://affirzone.gumroad.com/l/30-affirmations-journal-minimalist-black-A4-pdf',
+        pages: [
+          'media/journal/30 normal/01-Journal-Cover.png',
+          'media/journal/30 normal/02-Prompt-Showcase.png',
+          'media/journal/30 normal/03-Writing-Space-Zoom.png',
+          'media/journal/30 normal/04-Categories-Fan.png',
+          'media/journal/30 normal/07-Complete-Bundle-Showcase.png',
+          'media/journal/30 normal/08-App-Compatibility.png',
+          'media/journal/30 normal/05-When-to-Use.png',
+          'media/journal/30 normal/06-How-to-Use.png'
+        ]
+      },
+      {
+        id: '60-cursive',
+        kind: 'journal',
+        badge: '60 Prompts',
+        badgeClass: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+        title: '60 Cursive Affirmations Journal',
+        subtitle: 'Minimalist black PDF · Letter & A4 included',
+        price: '$3.99',
+        btnText: 'Get PDF',
+        linkLetter: 'https://affirzone.gumroad.com/l/60-affirmations-journal-cursive-minimalist-black-letter-pdf',
+        linkA4: 'https://affirzone.gumroad.com/l/60-affirmations-journal-cursive-minimalist-black-A4-pdf',
+        pages: [
+          'media/journal/60 cursive/01-Journal-Cover.png',
+          'media/journal/60 cursive/02-Prompt-Showcase.png',
+          'media/journal/60 cursive/03-Writing-Space-Zoom.png',
+          'media/journal/60 cursive/04-Categories-Fan.png',
+          'media/journal/60 cursive/07-Complete-Bundle-Showcase.png',
+          'media/journal/60 cursive/08-App-Compatibility.png',
+          'media/journal/60 cursive/05-When-to-Use.png',
+          'media/journal/60 cursive/06-How-to-Use.png'
+        ]
+      },
+      {
+        id: '60-normal',
+        kind: 'journal',
+        badge: '60 Prompts',
+        badgeClass: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+        title: '60 Normal Affirmations Journal',
+        subtitle: 'Clean sans-serif PDF · Letter & A4 included',
+        price: '$3.99',
+        btnText: 'Get PDF',
+        linkLetter: 'https://affirzone.gumroad.com/l/60-affirmations-journal-minimalist-black-letter-pdf',
+        linkA4: 'https://affirzone.gumroad.com/l/60-affirmations-journal-minimalist-black-A4-pdf',
+        pages: [
+          'media/journal/60 normal/01-Journal-Cover.png',
+          'media/journal/60 normal/02-Prompt-Showcase.png',
+          'media/journal/60 normal/03-Writing-Space-Zoom.png',
+          'media/journal/60 normal/04-Categories-Fan.png',
+          'media/journal/60 normal/07-Complete-Bundle-Showcase.png',
+          'media/journal/60 normal/08-App-Compatibility.png',
+          'media/journal/60 normal/05-When-to-Use.png',
+          'media/journal/60 normal/06-How-to-Use.png'
+        ]
+      },
+      {
+        id: '90-cursive',
+        kind: 'journal',
+        badge: '90 Prompts',
+        badgeClass: 'bg-indigo-50 text-indigo-700 border border-indigo-200',
+        title: '90 Cursive Affirmations Journal',
+        subtitle: 'Minimalist black PDF · Letter & A4 included',
+        price: '$4.99',
+        btnText: 'Get PDF',
+        linkLetter: 'https://affirzone.gumroad.com/l/90-affirmations-journal-cursive-minimalist-black-letter-pdf',
+        linkA4: 'https://affirzone.gumroad.com/l/90-affirmations-journal-cursive-minimalist-black-A4-pdf',
+        pages: [
+          'media/journal/90 cursive/01-Journal-Cover.png',
+          'media/journal/90 cursive/02-Prompt-Showcase.png',
+          'media/journal/90 cursive/03-Writing-Space-Zoom.png',
+          'media/journal/90 cursive/04-Categories-Fan.png',
+          'media/journal/90 cursive/07-Complete-Bundle-Showcase.png',
+          'media/journal/90 cursive/08-App-Compatibility.png',
+          'media/journal/90 cursive/05-When-to-Use.png',
+          'media/journal/90 cursive/06-How-to-Use.png'
+        ]
+      },
+      {
+        id: '90-normal',
+        kind: 'journal',
+        badge: '90 Prompts',
+        badgeClass: 'bg-indigo-50 text-indigo-700 border border-indigo-200',
+        title: '90 Normal Affirmations Journal',
+        subtitle: 'Clean sans-serif PDF · Letter & A4 included',
+        price: '$4.99',
+        btnText: 'Get PDF',
+        linkLetter: 'https://affirzone.gumroad.com/l/90-affirmations-journal-minimalist-black-letter-pdf',
+        linkA4: 'https://affirzone.gumroad.com/l/90-affirmations-journal-minimalist-black-A4-pdf',
+        pages: [
+          'media/journal/90 normal/01-Journal-Cover.png',
+          'media/journal/90 normal/02-Prompt-Showcase.png',
+          'media/journal/90 normal/03-Writing-Space-Zoom.png',
+          'media/journal/90 normal/04-Categories-Fan.png',
+          'media/journal/90 normal/07-Complete-Bundle-Showcase.png',
+          'media/journal/90 normal/08-App-Compatibility.png',
+          'media/journal/90 normal/05-When-to-Use.png',
+          'media/journal/90 normal/06-How-to-Use.png'
+        ]
+      }
+    ];
+
+    // Track per-product selected thumbnail index and paper size
+    const cardState = {};
+    products.forEach(p => {
+      cardState[p.id] = { imgIdx: 0, size: 'letter' };
+    });
+
+    const INITIAL_SEGMENTS = 4;
+    const STEP_SEGMENTS = 2;
+
+    let currentFilter = 'all';
+    let renderedCount = INITIAL_SEGMENTS;
+    let nextTriggerIndex = 1;
+    let segmentObserver = null;
+    let autoSlideControllers = [];
+    let pageLoadedReady = false;
+
+    // Sequential image-loading queue (1 at a time, with priority support)
+    const imageQueue = [];
+    const queuedKeys = new Set();
+    let activeQueueWrap = null;
+    let queueDraining = false;
+
+    // Per-product image readiness callbacks
+    const slideReadyListeners = {};
+
+    function notifySlideReady(productId, idx) {
+      const list = slideReadyListeners[productId];
+      if (!list) return;
+      list.forEach(fn => fn(idx));
+    }
+
+    function isSlideLoaded(productId, idx) {
+      const card = document.getElementById(`card-${productId}`);
+      if (!card) return false;
+      const wraps = card.querySelectorAll('.lazy-img-wrap');
+      const wrap = wraps[idx];
+      if (!wrap) return false;
+      if (wrap.dataset.ready === '1') return true;
+      const img = wrap.querySelector('img');
+      return Boolean(img && img.complete && img.naturalWidth > 0);
+    }
+
+    function enqueueWrap(wrapEl, highPriority = false) {
+      if (!wrapEl || wrapEl.dataset.loaded === '1') return;
+      const key = `${wrapEl.dataset.productId}:${wrapEl.dataset.slideIdx}:${wrapEl.dataset.imgSrc}`;
+      if (queuedKeys.has(key)) {
+        if (highPriority) {
+          const existingIdx = imageQueue.findIndex(item => item.wrap === wrapEl);
+          if (existingIdx > 0) {
+            const [item] = imageQueue.splice(existingIdx, 1);
+            imageQueue.unshift(item);
           }
         }
-        return sorted;
+        return;
       }
+      queuedKeys.add(key);
+      if (highPriority) {
+        imageQueue.unshift({ wrap: wrapEl, key });
+      } else {
+        imageQueue.push({ wrap: wrapEl, key });
+      }
+      if (pageLoadedReady) {
+        drainImageQueue();
+      }
+    }
 
-      // Unified ordered feed: Trackers first, then Journals (supports URL param to promote any product to top)
-      function getSortedFeed() {
-        let sorted = [...trackersData, ...productsData];
-        const urlParams = new URLSearchParams(window.location.search);
-        const query = urlParams.get('journal') || urlParams.get('product') || urlParams.get('tracker');
-        if (query) {
-          const lowerQuery = query.toLowerCase().trim().replace(/\s+/g, ' ');
-          const mapping = {
-            'free monthly budget planner': 'budget-free',
-            'free budget planner': 'budget-free',
-            'budget free': 'budget-free',
-            'pro monthly budget planner': 'budget-pro',
-            'pro budget planner': 'budget-pro',
-            'budget pro': 'budget-pro',
-            '30 cursive affirmation journal letter': '30-cursive',
-            '30 normal affirmation journal letter': '30-normal',
-            '60 cursive affirmation journal letter': '60-cursive',
-            '60 normal affirmation journal letter': '60-normal',
-            '90 cursive affirmation journal letter': '90-cursive',
-            '90 normal affirmation journal letter': '90-normal'
-          };
-          const targetId = mapping[lowerQuery] || lowerQuery;
-          const targetItem = sorted.find(item => item.id.toLowerCase() === targetId);
-          if (targetItem) {
-            sorted = [targetItem, ...sorted.filter(item => item.id !== targetItem.id)];
-          }
+    function enqueueProductSegments(productList, highPriority = false) {
+      const items = [];
+      productList.forEach(p => {
+        const card = document.getElementById(`card-${p.id}`);
+        if (!card) return;
+        const wraps = Array.from(card.querySelectorAll('.lazy-img-wrap[data-loaded="0"]'));
+        wraps.forEach(wrap => items.push(wrap));
+      });
+      if (highPriority) {
+        for (let i = items.length - 1; i >= 0; i--) {
+          enqueueWrap(items[i], true);
         }
-        return sorted;
+      } else {
+        items.forEach(wrap => enqueueWrap(wrap, false));
       }
+    }
 
-      const allFeedItems = getSortedFeed();
-      const BATCH_SIZE = 4;
-      let loadedCount = 0;
-      let batchObserver = null;
-      let tooltipsInitialized = false;
+    function startLoadingWrapNow(wrapEl, onDone) {
+      if (!wrapEl || wrapEl.dataset.loaded === '1') {
+        if (onDone) onDone();
+        return;
+      }
+      wrapEl.dataset.loaded = '1';
+      activeQueueWrap = wrapEl;
 
-      window.scrollCarousel = function (btn, direction) {
-        const wrapper = btn.closest('.scroll-container-wrapper');
-        const section = wrapper ? wrapper.closest('.py-5') : null;
-        if (section && section._stopAutoSlide) section._stopAutoSlide();
-        const row = wrapper.querySelector('.image-scroll-row');
-        const cardWidth = row.querySelector('.page-card').offsetWidth;
-        const scrollAmount = (cardWidth + 24) * 2;
-        row.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
+      const productId = wrapEl.dataset.productId;
+      const slideIdx = Number(wrapEl.dataset.slideIdx);
+      const src = wrapEl.dataset.imgSrc;
+      const alt = wrapEl.dataset.imgAlt || 'Product Preview';
+
+      const img = document.createElement('img');
+      img.alt = alt;
+      img.decoding = 'async';
+      img.className = 'w-full h-auto block select-none rounded-lg bg-white shadow-md ring-1 ring-black/10 opacity-0 transition-opacity duration-200';
+
+      let finished = false;
+      const finish = (isError = false) => {
+        if (finished) return;
+        finished = true;
+        if (activeQueueWrap === wrapEl) activeQueueWrap = null;
+        if (isError) {
+          img.onerror = null;
+          img.src = 'https://placehold.co/600x450/f3f4f6/6b7280?text=Preview';
+        }
+        wrapEl.dataset.ready = '1';
+        img.classList.remove('opacity-0');
+        const loader = wrapEl.querySelector('.img-placeholder-box');
+        if (loader) loader.remove();
+        notifySlideReady(productId, slideIdx);
+        if (onDone) onDone();
       };
 
-      function updateCarouselArrows(wrapper) {
-        const row = wrapper.querySelector('.image-scroll-row');
-        const leftBtn = wrapper.querySelector('.scroll-arrow.left');
-        const rightBtn = wrapper.querySelector('.scroll-arrow.right');
-        if (!row || !leftBtn || !rightBtn) return;
+      img.onload = () => finish(false);
+      img.onerror = () => finish(true);
 
-        if (row.scrollLeft <= 5) leftBtn.classList.add('opacity-0', 'pe-none');
-        else leftBtn.classList.remove('opacity-0', 'pe-none');
+      wrapEl.appendChild(img);
+      img.src = src;
+    }
 
-        if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 5) rightBtn.classList.add('opacity-0', 'pe-none');
-        else rightBtn.classList.remove('opacity-0', 'pe-none');
+    function drainImageQueue() {
+      if (!pageLoadedReady || queueDraining || activeQueueWrap) return;
+      queueDraining = true;
 
-        updateActiveThumb(wrapper);
-      }
-
-      window.scrollToSlide = function (thumbBtn, slideIndex) {
-        const section = thumbBtn.closest('.py-5');
-        if (!section) return;
-        if (section._stopAutoSlide) section._stopAutoSlide();
-        const row = section.querySelector('.image-scroll-row');
-        const cards = row ? row.querySelectorAll('.page-card') : [];
-        const target = cards[slideIndex];
-        if (!row || !target) return;
-
-        const targetLeft = target.offsetLeft - (row.clientWidth - target.offsetWidth) / 2;
-        row.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
-
-        section.querySelectorAll('.thumb-item').forEach((t, i) => {
-          t.classList.toggle('active', i === slideIndex);
-        });
-        section.querySelectorAll('.carousel-dot').forEach((d, i) => {
-          d.classList.toggle('active', i === slideIndex);
-        });
-      };
-
-      function updateActiveThumb(wrapper) {
-        const section = wrapper.closest('.py-5');
-        if (!section) return;
-        const row = wrapper.querySelector('.image-scroll-row');
-        const thumbs = section.querySelectorAll('.thumb-item');
-        const dots = section.querySelectorAll('.carousel-dot');
-        const cards = row ? row.querySelectorAll('.page-card') : [];
-        if (!row || (!thumbs.length && !dots.length) || !cards.length) return;
-
-        const rowCenter = row.scrollLeft + row.clientWidth / 2;
-        let closestIndex = 0;
-        let closestDist = Infinity;
-
-        cards.forEach((card, idx) => {
-          const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-          const dist = Math.abs(cardCenter - rowCenter);
-          if (dist < closestDist) {
-            closestDist = dist;
-            closestIndex = idx;
-          }
-        });
-
-        thumbs.forEach((t, idx) => {
-          t.classList.toggle('active', idx === closestIndex);
-        });
-        dots.forEach((d, idx) => {
-          d.classList.toggle('active', idx === closestIndex);
-        });
-      }
-
-      function buildTrackerHtml(tracker, isLast) {
-        let imagesHtml = '';
-        let dotsHtml = '';
-
-        tracker.pages.forEach((imgUrl, iIndex) => {
-          imagesHtml += `<div class="page-card tracker-card" onclick="openModal('${tracker.id}', ${iIndex})">
-                           <img src="${imgUrl}" alt="${tracker.title} Preview ${iIndex + 1}" loading="lazy">
-                         </div>`;
-          dotsHtml += `<button type="button" class="carousel-dot ${iIndex === 0 ? 'active' : ''}" onclick="scrollToSlide(this, ${iIndex})" aria-label="Slide ${iIndex + 1}"></button>`;
-        });
-
-        const btnStyle = tracker.isPro
-          ? 'background: linear-gradient(90deg, var(--brand-green), var(--brand-blue)); border: none; color: #ffffff;'
-          : '';
-
-        const priceHtml = tracker.originalPrice
-          ? `<div class="d-flex align-items-baseline gap-2">
-               <span class="fs-2 fw-bold text-muted" style="position: relative; display: inline-block; line-height: 1;">${tracker.originalPrice}<span style="position: absolute; left: -3px; right: -3px; top: 50%; height: 1.5px; background-color: currentColor; transform: rotate(-12deg); transform-origin: center; pointer-events: none;"></span></span>
-               <span class="display-5 fw-black text-dark lh-1">${tracker.price}</span>
-             </div>`
-          : `<span class="display-5 fw-black text-dark lh-1">${tracker.price}</span>`;
-
-        const offerLabel = tracker.offerTag
-          ? `<span class="fw-bold mb-1 d-inline-flex align-items-center gap-1" style="font-size: 14px; letter-spacing: 0.3px; color: var(--brand-green);"><span style="font-size: 18px; line-height: 1;">🎉</span>${tracker.offerTag.replace('🎉 ', '')}</span>`
-          : `<span class="text-uppercase fw-bold text-muted mb-1" style="font-size: 11px; letter-spacing: 1px;">Instant Download</span>`;
-
-        const proIconHtml = tracker.isPro
-          ? `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--brand-green); flex-shrink: 0; align-self: center;"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path></svg>`
-          : '';
-
-        const sectionClasses = tracker.isPro
-          ? 'py-5 my-3 pro-tracker-section'
-          : `py-5 border-bottom ${isLast ? 'border-0' : 'border-light-subtle'}`;
-
-        return `
-          <div id="tracker-card-${tracker.id}" class="${sectionClasses}">
-            <div class="px-0 px-md-4 mx-auto" style="max-width: 1060px;">
-              <h2 class="display-6 mb-4 d-flex flex-wrap align-items-baseline gap-2 px-3 px-md-0">
-                <span class="d-inline-flex align-items-center gap-1 fw-black ${tracker.labelColor}" style="font-weight: 900;">${proIconHtml}${tracker.label}</span>
-                <span class="fs-4 fw-medium text-secondary">${tracker.title}</span>
-              </h2>
-              <div class="scroll-container-wrapper">
-                <button class="scroll-arrow left d-none d-lg-flex opacity-0 pe-none" onclick="scrollCarousel(this, -1)">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                </button>
-                <button class="scroll-arrow right d-none d-lg-flex" onclick="scrollCarousel(this, 1)">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                </button>
-                <div class="scroll-fade-left"></div>
-                <div class="scroll-fade-right"></div>
-                <div class="image-scroll-row">${imagesHtml}<div style="flex-shrink: 0; width: 1px;"></div></div>
-              </div>
-              <div class="text-center"><div class="carousel-dots">${dotsHtml}</div></div>
-              <div class="bg-glass rounded-4 p-3 p-md-5 mx-3 mx-md-0 d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 gap-md-5">
-                <div class="text-center text-md-end d-flex flex-column align-items-center align-items-md-end">
-                  ${offerLabel}
-                  ${priceHtml}
-                </div>
-                <div class="d-none d-md-block border-end border-2" style="height: 50px; border-color: rgba(0,0,0,0.05) !important;"></div>
-                <div class="d-flex gap-2 gap-md-3 w-100 justify-content-center" style="max-width: 360px;">
-                  <a href="${tracker.link}" target="_blank" class="btn btn-dark fw-bold py-2 py-md-3 px-4 flex-grow-1 d-flex align-items-center justify-content-center gap-2 text-nowrap" style="${btnStyle}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> ${tracker.btnText}
-                  </a>
-                </div>
-              </div>
-              <div class="text-center cta-subtext">Available on Gumroad</div>
-            </div>
-          </div>`;
-      }
-
-      function buildJournalHtml(product, isFirstJournal, isLast) {
-        const isCursive = product.type === 'Cursive';
-        const typeClasses = isCursive ? "font-cursive fw-bold text-decoration-underline" : "fw-bolder text-dark";
-        const typeStyle = isCursive ? "text-underline-offset: 6px; text-decoration-thickness: 2px;" : "";
-
-        let imagesHtml = '';
-        let dotsHtml = '';
-        product.pages.forEach((imgUrl, iIndex) => {
-          imagesHtml += `<div class="page-card" onclick="openModal('${product.id}', ${iIndex})">
-                           <img src="${imgUrl}" alt="Page ${iIndex + 1}" loading="lazy">
-                         </div>`;
-          dotsHtml += `<button type="button" class="carousel-dot ${iIndex === 0 ? 'active' : ''}" onclick="scrollToSlide(this, ${iIndex})" aria-label="Slide ${iIndex + 1}"></button>`;
-        });
-
-        return `
-          <div id="product-card-${product.id}" data-size="letter" class="py-5 border-bottom ${isLast ? 'border-0' : 'border-light-subtle'}">
-            <div class="px-0 px-md-4 mx-auto" style="max-width: 1060px;">
-              <h2 class="display-6 mb-4 d-flex flex-wrap align-items-baseline gap-2 px-3 px-md-0">
-                <span class="fw-black ${product.countColor}" style="font-weight: 900;">${product.count}</span>
-                <span class="${typeClasses}" style="${typeStyle}">${product.type}</span>
-                <span class="fs-4 fw-medium text-secondary">${product.titleSuffix}</span>
-              </h2>
-              <div class="scroll-container-wrapper">
-                <button class="scroll-arrow left d-none d-lg-flex opacity-0 pe-none" onclick="scrollCarousel(this, -1)">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                </button>
-                <button class="scroll-arrow right d-none d-lg-flex" onclick="scrollCarousel(this, 1)">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                </button>
-                <div class="scroll-fade-left"></div>
-                <div class="scroll-fade-right"></div>
-                <div class="image-scroll-row">${imagesHtml}<div style="flex-shrink: 0; width: 1px;"></div></div>
-              </div>
-              <div class="text-center"><div class="carousel-dots">${dotsHtml}</div></div>
-
-              <div class="d-flex justify-content-center justify-content-md-start px-3 px-md-0 position-relative">
-                <div class="size-pills">
-                  <button class="size-pill active" onclick="toggleSize(this, '${product.id}', 'letter')">US Letter</button>
-                  <button class="size-pill" onclick="toggleSize(this, '${product.id}', 'a4')">A4 Size</button>
-                  ${isFirstJournal ? `<div id="format-tooltip" class="format-tooltip opacity-0 d-none"><button class="tooltip-close" aria-label="Dismiss">&times;</button><div class="pt-1 pb-1">Select your paper format!</div></div>` : ''}
-                </div>
-              </div>
-
-              <div class="bg-glass rounded-4 p-3 p-md-5 mx-3 mx-md-0 d-flex flex-column flex-md-row align-items-center justify-content-center gap-3 gap-md-5">
-                <div class="text-center text-md-end d-flex flex-column align-items-center align-items-md-end">
-                  <span class="text-uppercase fw-bold text-muted mb-1" style="font-size: 11px; letter-spacing: 1px;">Instant Download</span>
-                  <div class="d-flex align-items-center gap-3">
-                    <span class="display-5 fw-black text-dark lh-1">$${product.price}</span>
-                  </div>
-                </div>
-
-                <div class="d-none d-md-block border-end border-2" style="height: 50px; border-color: rgba(0,0,0,0.05) !important;"></div>
-                <div class="d-flex gap-2 gap-md-3 w-100 justify-content-center" style="max-width: 400px;">
-                  <div class="preview-btn-wrapper">
-                    <button class="btn w-100 btn-light border fw-bold py-2 py-md-3 px-2 px-md-4 d-flex align-items-center justify-content-center gap-2 text-nowrap" onclick="openPreview('${product.id}', this)">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> Preview
-                    </button>
-                    ${isFirstJournal ? `<div id="preview-tooltip" class="custom-tooltip opacity-0 d-none"><button class="tooltip-close" aria-label="Dismiss">&times;</button><div class="pt-1 pb-1">Take a peek inside the PDF before downloading!</div></div>` : ''}
-                  </div>
-                  <a id="gumroad-link-${product.id}" href="${product.linkLetter}" target="_blank" class="btn btn-dark fw-bold py-2 py-md-3 px-2 px-md-4 flex-grow-1 d-flex align-items-center justify-content-center gap-2 text-nowrap">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Get PDF
-                  </a>
-                </div>
-              </div>
-
-              <div class="text-center cta-subtext">Available on Gumroad</div>
-            </div>
-          </div>`;
-      }
-
-      // Dynamic Lazy Loader:
-      // Loads first 4 products on page load.
-      // When the 2nd product in the newly loaded batch becomes visible in viewport, loads next 4 products, and so on.
-      function loadNextBatch() {
-        if (loadedCount >= allFeedItems.length) return;
-
-        const container = document.getElementById('products-container');
-        const batchStart = loadedCount;
-        const batchEnd = Math.min(batchStart + BATCH_SIZE, allFeedItems.length);
-        const batch = allFeedItems.slice(batchStart, batchEnd);
-        const insertedElements = [];
-
-        batch.forEach((item, idx) => {
-          const globalIdx = batchStart + idx;
-          const isLast = globalIdx === allFeedItems.length - 1;
-          const temp = document.createElement('div');
-
-          if (item.kind === 'tracker') {
-            temp.innerHTML = buildTrackerHtml(item, isLast).trim();
-          } else {
-            const isFirstJournal = item.id === allFeedItems.find(x => x.kind === 'journal').id;
-            temp.innerHTML = buildJournalHtml(item, isFirstJournal, isLast).trim();
-          }
-
-          const el = temp.firstElementChild;
-          container.appendChild(el);
-          insertedElements.push(el);
-
-          const row = el.querySelector('.image-scroll-row');
-          if (row) {
-            row.addEventListener('scroll', () => updateCarouselArrows(row.closest('.scroll-container-wrapper')));
-            updateCarouselArrows(row.closest('.scroll-container-wrapper'));
-            initSectionAutoSlide(el);
-          }
-        });
-
-        loadedCount = batchEnd;
-
-        if (!tooltipsInitialized && document.getElementById('preview-tooltip')) {
-          tooltipsInitialized = true;
-          initTooltips();
-        }
-
-        // Observe the 2nd product in the current batch to lazy-load the next 4
-        if (batchEnd < allFeedItems.length && insertedElements.length >= 2) {
-          const triggerEl = insertedElements[1];
-          if (batchObserver) batchObserver.disconnect();
-          batchObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-              if (entry.isIntersecting) {
-                batchObserver.disconnect();
-                loadNextBatch();
-              }
+      const step = () => {
+        while (imageQueue.length > 0) {
+          const next = imageQueue.shift();
+          queuedKeys.delete(next.key);
+          const wrap = next.wrap;
+          if (wrap && wrap.isConnected && wrap.dataset.loaded === '0') {
+            startLoadingWrapNow(wrap, () => {
+              setTimeout(step, 30);
             });
-          }, { threshold: 0.2 });
-          batchObserver.observe(triggerEl);
-        }
-      }
-
-      // Auto-slide each product carousel:
-      // Starts 3s after the carousel enters viewport AND its images finish loading,
-      // smoothly glides to the next slide, and holds each slide for 3s.
-      // Permanently stops on any user interaction.
-      function initSectionAutoSlide(section) {
-        const wrapper = section.querySelector('.scroll-container-wrapper');
-        const row = section.querySelector('.image-scroll-row');
-        const cards = row ? row.querySelectorAll('.page-card') : [];
-        if (!wrapper || !row || cards.length <= 1) return;
-
-        const imgs = Array.from(row.querySelectorAll('img'));
-        let stoppedPermanently = false;
-        let isInViewport = false;
-        let startTimer = null;
-        let holdTimer = null;
-        let animFrameId = null;
-        let currentIndex = 0;
-
-        // Returns true once all images in this carousel have actually loaded (and decoded)
-        function areImagesLoaded() {
-          return imgs.every(img => img.complete && img.naturalWidth > 0);
-        }
-
-        function stopAutoSlide() {
-          if (stoppedPermanently) return;
-          stoppedPermanently = true;
-          clearTimeout(startTimer);
-          clearTimeout(holdTimer);
-          if (animFrameId) cancelAnimationFrame(animFrameId);
-          startTimer = null;
-          holdTimer = null;
-          animFrameId = null;
-          row.style.scrollSnapType = 'x mandatory';
-        }
-
-        // Expose so arrow clicks & dot clicks stop auto-slide permanently
-        section._stopAutoSlide = stopAutoSlide;
-
-        // Permanently stop on user touch/drag (do NOT listen to 'wheel' so page scrolling doesn't kill auto-slide)
-        row.addEventListener('touchstart', stopAutoSlide, { passive: true });
-        row.addEventListener('pointerdown', stopAutoSlide, { passive: true });
-
-        function smoothScrollTo(targetLeft, duration, onComplete) {
-          const startLeft = row.scrollLeft;
-          const distance = targetLeft - startLeft;
-          const startTime = performance.now();
-
-          // Temporarily disable scroll-snap so the eased glide is completely smooth
-          row.style.scrollSnapType = 'none';
-
-          function step(now) {
-            if (stoppedPermanently) return;
-            const elapsed = now - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            // Smooth cubic ease-in-out
-            const eased = progress < 0.5
-              ? 4 * progress * progress * progress
-              : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-
-            row.scrollLeft = startLeft + distance * eased;
-
-            if (progress < 1) {
-              animFrameId = requestAnimationFrame(step);
-            } else {
-              row.style.scrollSnapType = 'x mandatory';
-              animFrameId = null;
-              if (onComplete) onComplete();
-            }
-          }
-
-          animFrameId = requestAnimationFrame(step);
-        }
-
-        function scheduleNextSlide() {
-          if (stoppedPermanently || !isInViewport) return;
-          holdTimer = setTimeout(() => {
-            if (stoppedPermanently || !isInViewport) return;
-            currentIndex = (currentIndex + 1) % cards.length;
-            const target = cards[currentIndex];
-            const targetLeft = Math.max(0, target.offsetLeft - (row.clientWidth - target.offsetWidth) / 2);
-            smoothScrollTo(targetLeft, 650, scheduleNextSlide);
-          }, 3000);
-        }
-
-        function tryStartCountdown() {
-          if (stoppedPermanently || !isInViewport || startTimer || holdTimer || animFrameId) return;
-          if (!areImagesLoaded()) return;
-
-          currentIndex = 0;
-          clearTimeout(startTimer);
-          startTimer = setTimeout(() => {
-            startTimer = null;
-            if (stoppedPermanently || !isInViewport) return;
-            currentIndex = (currentIndex + 1) % cards.length;
-            const target = cards[currentIndex];
-            const targetLeft = Math.max(0, target.offsetLeft - (row.clientWidth - target.offsetWidth) / 2);
-            smoothScrollTo(targetLeft, 650, scheduleNextSlide);
-          }, 3000);
-        }
-
-        // Wait for any pending images to load before starting the 3s countdown
-        imgs.forEach(img => {
-          if (!(img.complete && img.naturalWidth > 0)) {
-            img.addEventListener('load', tryStartCountdown, { once: true });
-          }
-        });
-
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (stoppedPermanently) {
-              observer.disconnect();
-              return;
-            }
-            isInViewport = entry.isIntersecting;
-            if (entry.isIntersecting) {
-              tryStartCountdown();
-            } else {
-              clearTimeout(startTimer);
-              clearTimeout(holdTimer);
-              if (animFrameId) cancelAnimationFrame(animFrameId);
-              startTimer = null;
-              holdTimer = null;
-              animFrameId = null;
-              currentIndex = 0;
-              row.style.scrollSnapType = 'x mandatory';
-            }
-          });
-        }, { threshold: 0.5 });
-
-        observer.observe(wrapper);
-      }
-
-      window.openPreview = function (productId, btnElement) {
-        const container = btnElement.closest('.py-5');
-        const activeSizePill = container.querySelector('.size-pill.active').textContent;
-        const sizeKey = activeSizePill.includes('A4') ? 'A4' : 'letter';
-        window.open(`preview/${productId.replace('-', '+')}+${sizeKey}.pdf`, '_blank');
-      };
-
-      function initFirstTimeScrollPeek() {
-        if (sessionStorage.getItem('firstTimePeekSeen') === 'true') return;
-
-        let peekTimer = null;
-        let hasTriggered = false;
-
-        function checkViewportsAndRun() {
-          if (hasTriggered || sessionStorage.getItem('firstTimePeekSeen') === 'true') return;
-
-          const wrappers = document.querySelectorAll('.scroll-container-wrapper');
-          for (const wrapper of wrappers) {
-            const row = wrapper.querySelector('.image-scroll-row');
-            if (!row || row.scrollLeft > 10) continue;
-
-            const rect = wrapper.getBoundingClientRect();
-            const vHeight = window.innerHeight || document.documentElement.clientHeight;
-
-            const visibleTop = Math.max(0, rect.top);
-            const visibleBottom = Math.min(vHeight, rect.bottom);
-            const visibleHeight = Math.max(0, visibleBottom - visibleTop);
-            const visibilityRatio = visibleHeight / rect.height;
-
-            if (visibilityRatio >= 0.8) {
-              if (peekTimer) clearTimeout(peekTimer);
-
-              peekTimer = setTimeout(() => {
-                if (hasTriggered || sessionStorage.getItem('firstTimePeekSeen') === 'true') return;
-
-                const checkRect = wrapper.getBoundingClientRect();
-                const checkTop = Math.max(0, checkRect.top);
-                const checkBottom = Math.min(vHeight, checkRect.bottom);
-                const checkHeight = Math.max(0, checkBottom - checkTop);
-
-                if ((checkHeight / checkRect.height) >= 0.75 && row.scrollLeft <= 10) {
-                  hasTriggered = true;
-                  sessionStorage.setItem('firstTimePeekSeen', 'true');
-                  window.removeEventListener('scroll', handleScrollIdle);
-
-                  row.style.scrollSnapType = 'none';
-                  row.style.transition = 'scroll-left 0.4s ease';
-
-                  const peekAmount = Math.min(row.clientWidth * 0.38, 150);
-                  row.scrollTo({ left: peekAmount, behavior: 'smooth' });
-
-                  setTimeout(() => {
-                    row.scrollTo({ left: 0, behavior: 'smooth' });
-                    setTimeout(() => {
-                      row.style.scrollSnapType = 'x mandatory';
-                      row.style.transition = '';
-                    }, 450);
-                  }, 600);
-                }
-              }, 1000);
-              return;
-            }
-          }
-        }
-
-        let scrollDebounce = null;
-        function handleScrollIdle() {
-          if (hasTriggered || sessionStorage.getItem('firstTimePeekSeen') === 'true') {
-            window.removeEventListener('scroll', handleScrollIdle);
             return;
           }
-          if (peekTimer) {
-            clearTimeout(peekTimer);
-            peekTimer = null;
-          }
-          if (scrollDebounce) clearTimeout(scrollDebounce);
-          scrollDebounce = setTimeout(checkViewportsAndRun, 150);
         }
+        queueDraining = false;
+      };
 
-        window.addEventListener('scroll', handleScrollIdle, { passive: true });
-        setTimeout(checkViewportsAndRun, 400);
+      step();
+    }
+
+    function startDeferredImageLoading() {
+      pageLoadedReady = true;
+
+      document.querySelectorAll('img[data-src]').forEach(img => {
+        if (img.dataset.started) return;
+        img.dataset.started = '1';
+        img.onload = () => img.classList.remove('opacity-0');
+        img.src = img.dataset.src;
+      });
+
+      // Enqueue all images of the currently rendered segments one by one (irrespective of viewport)
+      const filtered = getFilteredProducts();
+      enqueueProductSegments(filtered.slice(0, renderedCount), false);
+      drainImageQueue();
+    }
+
+    function getFilteredProducts() {
+      return currentFilter === 'all'
+        ? products
+        : products.filter(p => p.kind === currentFilter);
+    }
+
+    function getSlideStepWidth(track) {
+      const firstSlide = track.querySelector('.card-slide');
+      return firstSlide ? firstSlide.getBoundingClientRect().width : track.clientWidth;
+    }
+
+    function buildProductCardHtml(p) {
+      const state = cardState[p.id];
+      const buyLink = p.kind === 'journal'
+        ? (state.size === 'a4' ? p.linkA4 : p.linkLetter)
+        : p.link;
+
+      const ctaClass = p.isPro
+        ? 'bg-neutral-900 hover:bg-neutral-800 text-white shadow-sm'
+        : 'bg-neutral-900 hover:bg-neutral-800 text-white';
+
+      const slidesHtml = p.pages.map((pg, idx) => `
+        <div class="card-slide cursor-zoom-in p-3.5 sm:p-2.5 lg:p-3" onclick="openModal('${p.id}', ${idx})">
+          <div class="lazy-img-wrap" data-loaded="0" data-ready="0" data-product-id="${p.id}" data-slide-idx="${idx}" data-img-src="${imgUrl(pg)}" data-img-alt="${p.title} Preview ${idx + 1}">
+            <div class="img-placeholder-box">
+              <div class="round-grey-spinner" aria-hidden="true"></div>
+              <span class="text-xs font-medium text-neutral-500">loading image</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const dotsHtml = p.pages.map((pg, idx) => `
+        <button
+          type="button"
+          data-dot-idx="${idx}"
+          onclick="switchCardThumb('${p.id}', ${idx})"
+          class="slider-dot ${idx === state.imgIdx ? 'is-active' : ''}"
+          aria-label="Go to slide ${idx + 1}"
+        ></button>
+      `).join('');
+
+      const sizeSelector = p.kind === 'journal' ? `
+        <div class="inline-flex bg-neutral-100 p-1 rounded-xl border border-neutral-200/70 mb-5 sm:mb-0">
+          <button
+            type="button"
+            onclick="switchSize('${p.id}', 'letter')"
+            class="px-4 py-2 text-sm font-semibold rounded-lg transition-all cursor-pointer ${state.size === 'letter' ? 'bg-white text-neutral-900 shadow-sm' : 'text-neutral-500 hover:text-neutral-800'}"
+          >US Letter</button>
+          <button
+            type="button"
+            onclick="switchSize('${p.id}', 'a4')"
+            class="px-4 py-2 text-sm font-semibold rounded-lg transition-all cursor-pointer ${state.size === 'a4' ? 'bg-white text-neutral-900 shadow-sm' : 'text-neutral-500 hover:text-neutral-800'}"
+          >A4 Size</button>
+        </div>
+      ` : '';
+
+      const previewBtn = p.kind === 'journal' ? `
+        <a
+          href="${ASSET_BASE}preview/${p.id.replace('-', '+')}+${state.size === 'a4' ? 'A4' : 'letter'}.pdf"
+          target="_blank"
+          class="px-4 py-3 rounded-xl border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-800 text-base font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          Preview
+        </a>
+      ` : '';
+
+      const proCardClasses = p.isPro
+        ? 'pro-card-surface border-emerald-200/90 shadow-md shadow-emerald-900/10'
+        : 'bg-white border-neutral-300/70 shadow-sm hover:shadow-lg hover:shadow-neutral-300/50';
+
+      const proTopStripe = p.isPro
+        ? `<div class="h-1 w-full bg-gradient-to-r from-[#1cc191] to-[#1390f0]"></div>`
+        : '';
+
+      const headerTitleHtml = p.isPro
+        ? `<div class="flex flex-col gap-1">
+             <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-emerald-600">
+               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path></svg>
+               Pro Edition
+             </span>
+             <h2 class="font-bold text-neutral-900 text-xl sm:text-2xl leading-snug"><span class="pro-title-text" id="proTitleText-${p.id}">Monthly Budget Planner</span></h2>
+           </div>`
+        : `<div class="flex items-start justify-between gap-3">
+             <h2 class="font-bold text-neutral-900 text-xl sm:text-2xl leading-snug">${p.title}</h2>
+             <span class="shrink-0 text-xs sm:text-sm font-bold px-3 py-1 rounded-full shadow-sm whitespace-nowrap ${p.badgeClass}">
+               ${p.badge}
+             </span>
+           </div>`;
+
+      const priceBlockHtml = p.isPro
+        ? `<div class="flex flex-col sm:items-end">
+             <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 mb-0.5">
+               <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+               ${p.badge}
+             </span>
+             <div class="flex items-baseline gap-2.5">
+               <span class="text-2xl sm:text-3xl font-extrabold text-neutral-900">${p.price}</span>
+               ${p.originalPrice ? `<span class="price-strike-tilt text-lg sm:text-xl font-semibold text-neutral-500">${p.originalPrice}</span>` : ''}
+             </div>
+           </div>`
+        : `<div class="flex items-baseline gap-2.5">
+             <span class="text-2xl sm:text-3xl font-extrabold text-neutral-900">${p.price}</span>
+             ${p.originalPrice ? `<span class="price-strike-tilt text-lg sm:text-xl font-semibold text-neutral-500">${p.originalPrice}</span>` : ''}
+           </div>`;
+
+      return `
+        <article id="card-${p.id}" class="group rounded-none sm:rounded-2xl border-y sm:border overflow-hidden flex flex-col hover:-translate-y-0.5 transition-all duration-200 ${proCardClasses}">
+          ${proTopStripe}
+
+          <!-- Dedicated Product Card Header -->
+          <div class="px-4 py-4 sm:px-6 sm:py-5 border-b ${p.isPro ? 'border-emerald-100/80 bg-white' : 'border-neutral-100 bg-neutral-50/60'}">
+            ${headerTitleHtml}
+            <p class="text-sm sm:text-base text-neutral-500 mt-1.5 leading-relaxed">${p.subtitle}</p>
+          </div>
+
+          <!-- Horizontal Image Carousel Strip (2 large + 3rd peeking for trackers on tablet/desktop) -->
+          <div class="relative w-full bg-[#E8E7E3] border-y border-black/5 overflow-hidden sm:px-2 lg:px-3 sm:py-2">
+            <div id="track-${p.id}" class="card-track" data-product-id="${p.id}" data-kind="${p.kind}">
+              ${slidesHtml}
+            </div>
+
+            <!-- Tablet & Desktop Carousel Arrow Controls (Larger light-grey circles & bold arrows) -->
+            <button
+              type="button"
+              onclick="stepCardSlide('${p.id}', -1)"
+              class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-neutral-200/95 hover:bg-neutral-300 border border-neutral-300 text-neutral-900 items-center justify-center shadow-md hover:scale-105 transition-all cursor-pointer z-10"
+              aria-label="Previous slide"
+            >
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button
+              type="button"
+              onclick="stepCardSlide('${p.id}', 1)"
+              class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-neutral-200/95 hover:bg-neutral-300 border border-neutral-300 text-neutral-900 items-center justify-center shadow-md hover:scale-105 transition-all cursor-pointer z-10"
+              aria-label="Next slide"
+            >
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+
+            <!-- Zoom Icon -->
+            <button
+              type="button"
+              onclick="openModal('${p.id}', cardState['${p.id}'].imgIdx)"
+              class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-white/95 backdrop-blur border border-neutral-200/80 flex items-center justify-center text-neutral-700 shadow-sm cursor-pointer z-10"
+              aria-label="Open full preview"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            </button>
+          </div>
+
+          <!-- Minimalist Pill-Dot Slider Indicator -->
+          <div class="px-4 sm:px-6 pt-3.5 pb-1.5 flex items-center justify-center">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-neutral-100/90 border border-neutral-200/70">
+              ${dotsHtml}
+            </div>
+          </div>
+
+          <!-- Card Footer: Size Selector (left) + Price & CTA (right on tablet/desktop) -->
+          <div class="px-4 py-4 sm:px-6 sm:py-5 flex flex-col flex-grow">
+            <div class="mt-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div class="sm:mr-auto">
+                ${sizeSelector}
+              </div>
+
+              <!-- Price + CTA Row -->
+              <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3 sm:gap-5 sm:ml-auto ${p.kind === 'journal' ? 'pt-4 sm:pt-0 border-t sm:border-t-0' : 'pt-1 sm:pt-0'} border-neutral-100">
+                ${priceBlockHtml}
+                <div class="flex items-center gap-2.5">
+                  ${previewBtn}
+                  <a
+                    href="${buyLink}"
+                    target="_blank"
+                    class="px-5 py-3 rounded-xl text-base font-semibold inline-flex items-center justify-center gap-2 transition-all whitespace-nowrap ${ctaClass}"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    ${p.btnText}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function updateResultsCount(filtered) {
+      const shown = Math.min(renderedCount, filtered.length);
+      document.getElementById('resultsCount').textContent =
+        `Showing ${shown} of ${filtered.length} digital ${filtered.length === 1 ? 'product' : 'products'}`;
+    }
+
+    function armNextSegmentTrigger(filtered) {
+      if (segmentObserver) {
+        segmentObserver.disconnect();
+        segmentObserver = null;
       }
 
-      function toggleSize(btn, productId, sizeFormat) {
-        const pillsContainer = btn.parentElement;
-        pillsContainer.querySelectorAll('.size-pill').forEach(el => { el.classList.remove('active'); });
-        btn.classList.add('active');
+      if (renderedCount >= filtered.length) return;
 
-        const productCard = document.getElementById(`product-card-${productId}`);
-        if (productCard) { productCard.setAttribute('data-size', sizeFormat); }
+      const triggerIdx = Math.min(nextTriggerIndex, renderedCount - 1);
+      const triggerProduct = filtered[triggerIdx];
+      if (!triggerProduct) return;
 
-        const product = productsData.find(p => p.id === productId);
-        const gumroadLink = document.getElementById(`gumroad-link-${productId}`);
+      const triggerEl = document.getElementById(`card-${triggerProduct.id}`);
+      if (!triggerEl) return;
 
-        if (gumroadLink && product) {
-          gumroadLink.href = sizeFormat === 'a4' ? product.linkA4 : product.linkLetter;
-        }
-      }
-
-      function initTooltips() {
-        if (localStorage.getItem('previewTooltipDismissed') !== 'true') {
-          const previewTooltip = document.getElementById('preview-tooltip');
-          if (previewTooltip) {
-            previewTooltip.classList.remove('d-none');
-            const observer1 = new IntersectionObserver((entries) => {
-              entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                  setTimeout(() => previewTooltip.classList.remove('opacity-0'), 1300);
-                  observer1.disconnect();
-                }
-              });
-            }, { threshold: 0.5 });
-            observer1.observe(previewTooltip.parentElement);
-
-            previewTooltip.querySelector('.tooltip-close').addEventListener('click', (e) => {
-              e.stopPropagation();
-              previewTooltip.classList.add('opacity-0');
-              setTimeout(() => previewTooltip.classList.add('d-none'), 500);
-              localStorage.setItem('previewTooltipDismissed', 'true');
-            });
-          }
-        }
-
-        if (localStorage.getItem('formatTooltipDismissed') !== 'true') {
-          const formatTooltip = document.getElementById('format-tooltip');
-          if (formatTooltip) {
-            formatTooltip.classList.remove('d-none');
-            const observer2 = new IntersectionObserver((entries) => {
-              entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                  setTimeout(() => formatTooltip.classList.remove('opacity-0'), 1000);
-                  observer2.disconnect();
-                }
-              });
-            }, { threshold: 0.5 });
-            observer2.observe(formatTooltip.parentElement);
-
-            formatTooltip.querySelector('.tooltip-close').addEventListener('click', (e) => {
-              e.stopPropagation();
-              formatTooltip.classList.add('opacity-0');
-              setTimeout(() => formatTooltip.classList.add('d-none'), 500);
-              localStorage.setItem('formatTooltipDismissed', 'true');
-            });
-          }
-        }
-      }
-
-      const reviewSnippets = [
-        { showStars: false, text: '"I thought the planner was very well thought out and very minimalist in keeping with the simplicity of life."' },
-        { showStars: false, text: '"I like it very much. Very minimalist as I love and I will use it for my journal."' },
-        { showStars: true, stars: '★★★★★', text: 'Schuster left a 5-star rating on Gumroad' },
-        { showStars: false, text: '"The journal is nice. The setup and navigation is simple, and I like the affirmations"' },
-        { isCta: true, text: 'Tap here to see all customer reviews & ratings ↗' }
-      ];
-
-      let reviewAnimationTimer = null;
-      let reviewStepIndex = 0;
-      let isReviewTooltipActive = false;
-
-      function startReviewTooltipSequence() {
-        if (localStorage.getItem('reviewTooltipDismissed') === 'true') return;
-
-        setTimeout(() => {
-          if (localStorage.getItem('reviewTooltipDismissed') === 'true') return;
-          isReviewTooltipActive = true;
-          syncActiveReviewTooltip();
-          runReviewSlideStep();
-        }, 7000);
-      }
-
-      function syncActiveReviewTooltip() {
-        if (!isReviewTooltipActive) return;
-        const stickyNav = document.getElementById('stickyNav');
-        const isStickyVisible = stickyNav && stickyNav.classList.contains('visible');
-
-        const staticTip = document.getElementById('reviewStaticTooltip');
-        const stickyTip = document.getElementById('reviewStickyTooltip');
-
-        if (isStickyVisible) {
-          if (staticTip) { staticTip.classList.add('opacity-0', 'd-none'); }
-          if (stickyTip) {
-            stickyTip.classList.remove('d-none');
-            setTimeout(() => stickyTip.classList.remove('opacity-0'), 20);
-          }
-        } else {
-          if (stickyTip) { stickyTip.classList.add('opacity-0', 'd-none'); }
-          if (staticTip) {
-            staticTip.classList.remove('d-none');
-            setTimeout(() => staticTip.classList.remove('opacity-0'), 20);
-          }
-        }
-      }
-
-      function updateReviewDots(activeIndex) {
-        document.querySelectorAll('.review-dots-container').forEach(container => {
-          const dots = container.querySelectorAll('.review-dot');
-          dots.forEach((dot, idx) => {
-            dot.classList.toggle('active', idx === activeIndex);
-          });
+      segmentObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          segmentObserver.disconnect();
+          segmentObserver = null;
+          appendNextSegments();
         });
+      }, { threshold: 0.25 });
+
+      segmentObserver.observe(triggerEl);
+    }
+
+    function appendNextSegments() {
+      const filtered = getFilteredProducts();
+      if (renderedCount >= filtered.length) return;
+
+      const grid = document.getElementById('productGrid');
+      const start = renderedCount;
+      const end = Math.min(start + STEP_SEGMENTS, filtered.length);
+      const slice = filtered.slice(start, end);
+
+      grid.insertAdjacentHTML('beforeend', slice.map(buildProductCardHtml).join(''));
+
+      slice.forEach(p => {
+        const ctrl = initCardAutoSlide(p.id, p.pages.length, p.isPro);
+        if (ctrl) autoSlideControllers.push(ctrl);
+      });
+
+      renderedCount = end;
+      nextTriggerIndex += STEP_SEGMENTS;
+      updateResultsCount(filtered);
+
+      if (pageLoadedReady) {
+        enqueueProductSegments(slice, false);
+        drainImageQueue();
       }
 
-      function runReviewSlideStep() {
-        if (!isReviewTooltipActive) return;
+      armNextSegmentTrigger(filtered);
+    }
 
-        const staticTip = document.getElementById('reviewStaticTooltip');
-        const stickyTip = document.getElementById('reviewStickyTooltip');
+    function cleanupAllObservers() {
+      autoSlideControllers.forEach(ctrl => ctrl.destroy());
+      autoSlideControllers = [];
+      imageQueue.length = 0;
+      queuedKeys.clear();
+      if (segmentObserver) {
+        segmentObserver.disconnect();
+        segmentObserver = null;
+      }
+    }
 
-        if (reviewStepIndex >= reviewSnippets.length) {
-          if (staticTip) staticTip.classList.add('opacity-0');
-          if (stickyTip) stickyTip.classList.add('opacity-0');
-          setTimeout(() => {
-            if (staticTip) staticTip.classList.add('d-none');
-            if (stickyTip) stickyTip.classList.add('d-none');
-            isReviewTooltipActive = false;
-            localStorage.setItem('reviewTooltipDismissed', 'true');
-          }, 500);
+    function renderGrid() {
+      cleanupAllObservers();
+      const grid = document.getElementById('productGrid');
+      const filtered = getFilteredProducts();
+
+      renderedCount = Math.min(INITIAL_SEGMENTS, filtered.length);
+      nextTriggerIndex = 1;
+
+      const initialSlice = filtered.slice(0, renderedCount);
+      grid.innerHTML = initialSlice.map(buildProductCardHtml).join('');
+      updateResultsCount(filtered);
+
+      initialSlice.forEach(p => {
+        const ctrl = initCardAutoSlide(p.id, p.pages.length, p.isPro);
+        if (ctrl) autoSlideControllers.push(ctrl);
+      });
+
+      if (pageLoadedReady) {
+        enqueueProductSegments(initialSlice, false);
+        drainImageQueue();
+      }
+
+      armNextSegmentTrigger(filtered);
+    }
+
+    function updateThumbActiveUI(productId, activeIdx) {
+      const card = document.getElementById(`card-${productId}`);
+      if (!card) return;
+      card.querySelectorAll('.slider-dot').forEach((btn, idx) => {
+        btn.classList.toggle('is-active', idx === activeIdx);
+      });
+    }
+
+    function scrollCardTo(productId, idx, smooth = true) {
+      const track = document.getElementById(`track-${productId}`);
+      if (!track) return;
+      const stepWidth = getSlideStepWidth(track);
+      cardState[productId].imgIdx = idx;
+      track.scrollTo({ left: idx * stepWidth, behavior: smooth ? 'smooth' : 'auto' });
+      updateThumbActiveUI(productId, idx);
+    }
+
+    function stepCardSlide(productId, delta) {
+      const p = products.find(item => item.id === productId);
+      const track = document.getElementById(`track-${productId}`);
+      if (!p || !track) return;
+      if (track._pauseAndResume) track._pauseAndResume();
+
+      const maxScrollLeft = Math.max(0, track.scrollWidth - track.clientWidth);
+      const stepWidth = getSlideStepWidth(track);
+
+      if (window.innerWidth >= 640 && maxScrollLeft > 10) {
+        if (delta > 0 && track.scrollLeft >= maxScrollLeft - 8) {
+          scrollCardTo(productId, 0, true);
+          return;
+        }
+        if (delta < 0 && track.scrollLeft <= 8) {
+          const lastIdx = p.pages.length - 1;
+          cardState[productId].imgIdx = lastIdx;
+          track.scrollTo({ left: maxScrollLeft, behavior: 'smooth' });
+          updateThumbActiveUI(productId, lastIdx);
+          return;
+        }
+        const targetLeft = Math.max(0, Math.min(maxScrollLeft, track.scrollLeft + delta * stepWidth));
+        const approxIdx = Math.max(0, Math.min(p.pages.length - 1, Math.round(targetLeft / stepWidth)));
+        cardState[productId].imgIdx = approxIdx;
+        track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        updateThumbActiveUI(productId, approxIdx);
+        return;
+      }
+
+      const nextIdx = (cardState[productId].imgIdx + delta + p.pages.length) % p.pages.length;
+      const nextWrap = track.querySelectorAll('.lazy-img-wrap')[nextIdx];
+      if (nextWrap) enqueueWrap(nextWrap, true);
+      scrollCardTo(productId, nextIdx, true);
+    }
+
+    function switchCardThumb(productId, idx) {
+      const track = document.getElementById(`track-${productId}`);
+      if (track && track._pauseAndResume) track._pauseAndResume();
+      const targetWrap = track ? track.querySelectorAll('.lazy-img-wrap')[idx] : null;
+      if (targetWrap) enqueueWrap(targetWrap, true);
+      scrollCardTo(productId, idx, true);
+    }
+
+    function switchSize(productId, size) {
+      cardState[productId].size = size;
+      const p = products.find(item => item.id === productId);
+      const existingCard = document.getElementById(`card-${productId}`);
+      if (p && existingCard) {
+        const temp = document.createElement('div');
+        temp.innerHTML = buildProductCardHtml(p);
+        const newCard = temp.firstElementChild;
+        existingCard.replaceWith(newCard);
+
+        const ctrl = initCardAutoSlide(p.id, p.pages.length, p.isPro);
+        if (ctrl) autoSlideControllers.push(ctrl);
+
+        if (pageLoadedReady) {
+          enqueueProductSegments([p], true);
+          drainImageQueue();
+        }
+        armNextSegmentTrigger(getFilteredProducts());
+      } else {
+        renderGrid();
+      }
+    }
+
+    function initCardAutoSlide(productId, totalSlides, isPro = false) {
+      const card = document.getElementById(`card-${productId}`);
+      const track = document.getElementById(`track-${productId}`);
+      if (!card || !track || totalSlides <= 1) return null;
+
+      if (cardState[productId].imgIdx > 0) {
+        track.scrollLeft = cardState[productId].imgIdx * getSlideStepWidth(track);
+      }
+
+      const wraps = Array.from(track.querySelectorAll('.lazy-img-wrap'));
+      let inViewport = false;
+      let isTouching = false;
+      let isHighlighting = false;
+      let slideTimer = null;
+      let resumeTimer = null;
+      let highlightTimer = null;
+      let waitingForSlideIdx = null;
+
+      function clearTimers() {
+        if (slideTimer) { clearTimeout(slideTimer); slideTimer = null; }
+        if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
+        if (highlightTimer) { clearTimeout(highlightTimer); highlightTimer = null; }
+      }
+
+      function tryAdvanceWhenReady(targetIdx, delayMs = 2000) {
+        if (window.innerWidth >= 640 || !inViewport || isTouching || isHighlighting) return;
+
+        if (wraps[targetIdx]) enqueueWrap(wraps[targetIdx], true);
+
+        if (!isSlideLoaded(productId, targetIdx)) {
+          waitingForSlideIdx = targetIdx;
           return;
         }
 
-        const currentIdx = reviewStepIndex;
-        const current = reviewSnippets[currentIdx];
-
-        const slideBoxes = document.querySelectorAll('.review-slide-box');
-        slideBoxes.forEach(box => {
-          box.style.opacity = '0';
-          box.style.transform = 'translateY(4px)';
-        });
-
-        setTimeout(() => {
-          slideBoxes.forEach(box => {
-            if (current.isCta) {
-              box.innerHTML = `<div class="review-cta-final"><span>${current.text}</span></div>`;
-            } else if (current.showStars) {
-              box.innerHTML = `<div class="stars-row">${current.stars}</div><div class="review-quote-text">${current.text}</div>`;
-            } else {
-              box.innerHTML = `<div class="review-quote-text">${current.text}</div>`;
-            }
-            box.style.opacity = '1';
-            box.style.transform = 'translateY(0)';
-          });
-
-          updateReviewDots(currentIdx);
-
-          reviewStepIndex++;
-          const duration = current.isCta ? 3200 : 2500;
-          reviewAnimationTimer = setTimeout(runReviewSlideStep, duration);
-        }, 250);
-      }
-
-      window.dismissReviewTooltip = function(e) {
-        if (e) e.stopPropagation();
-        isReviewTooltipActive = false;
-        clearTimeout(reviewAnimationTimer);
-
-        ['reviewStaticTooltip', 'reviewStickyTooltip'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) {
-            el.classList.add('opacity-0');
-            setTimeout(() => el.classList.add('d-none'), 400);
+        waitingForSlideIdx = null;
+        if (slideTimer) { clearTimeout(slideTimer); slideTimer = null; }
+        slideTimer = setTimeout(() => {
+          slideTimer = null;
+          if (window.innerWidth >= 640 || !inViewport || isTouching || isHighlighting) return;
+          if (!isSlideLoaded(productId, targetIdx)) {
+            waitingForSlideIdx = targetIdx;
+            return;
           }
-        });
-        localStorage.setItem('reviewTooltipDismissed', 'true');
-      };
+          scrollCardTo(productId, targetIdx, true);
 
-      const reviewsModal = document.getElementById('reviewsModal');
-      let isReviewsModalOpen = false;
-
-      window.openReviewsModal = function() {
-        dismissReviewTooltip();
-        reviewsModal.classList.add('show');
-        document.body.style.overflow = 'hidden';
-        if (!isReviewsModalOpen) {
-          history.pushState({ reviewsModalOpen: true }, "");
-          isReviewsModalOpen = true;
-        }
-      };
-
-      window.closeReviewsModal = function(fromHistory = false) {
-        reviewsModal.classList.remove('show');
-        document.body.style.overflow = '';
-        if (isReviewsModalOpen && !fromHistory) {
-          history.back();
-        }
-        isReviewsModalOpen = false;
-      };
-
-      window.handleReviewsModalBackdrop = function(e) {
-        if (e.target === reviewsModal) closeReviewsModal();
-      };
-
-      const modal = document.getElementById('imageModal');
-      const modalImage = document.getElementById('modalImage');
-      const zoomLevelText = document.getElementById('zoomLevelText');
-      const modalPanArea = document.getElementById('modalPanArea');
-      const modalLeftArrow = document.getElementById('modalLeftArrow');
-      const modalRightArrow = document.getElementById('modalRightArrow');
-
-      let currentModalImages = [];
-      let currentModalIndex = 0;
-      let isModalOpen = false;
-
-      let scale = 1, posX = 0, posY = 0, isDragging = false, hasMoved = false;
-      let startX = 0, startY = 0, dragStartX = 0, dragStartY = 0;
-      let initialDistance = null, initialScale = 1, lastTapTime = 0;
-      const ZOOM_MAX = 1.6;
-
-      function loadModalImage() {
-        modalImage.src = currentModalImages[currentModalIndex];
-        scale = 1; posX = 0; posY = 0;
-        updateTransform(false);
-
-        modalLeftArrow.disabled = currentModalIndex === 0;
-        modalRightArrow.disabled = currentModalIndex === currentModalImages.length - 1;
-      }
-
-      window.slideNext = function () {
-        if (currentModalIndex < currentModalImages.length - 1) { currentModalIndex++; loadModalImage(); }
-      };
-      window.slidePrev = function () {
-        if (currentModalIndex > 0) { currentModalIndex--; loadModalImage(); }
-      };
-
-      window.openModal = function (productId, index) {
-        const product = allFeedItems.find(item => item.id === productId);
-        if (!product) return;
-        currentModalImages = product.pages;
-        currentModalIndex = index;
-        loadModalImage();
-
-        modal.classList.add('show');
-        document.body.style.overflow = 'hidden';
-
-        if (!isModalOpen) {
-          history.pushState({ modalOpen: true }, "");
-          isModalOpen = true;
-        }
-      };
-
-      window.closeModal = function (fromHistory = false) {
-        modal.classList.remove('show');
-        document.body.style.overflow = '';
-        setTimeout(() => { modalImage.src = ''; }, 200);
-
-        if (isModalOpen && !fromHistory) history.back();
-        isModalOpen = false;
-      };
-
-      window.addEventListener('popstate', () => {
-        if (isModalOpen) closeModal(true);
-        if (isReviewsModalOpen || reviewsModal.classList.contains('show')) closeReviewsModal(true);
-      });
-
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          if (reviewsModal.classList.contains('show')) closeReviewsModal();
-          if (modal.classList.contains('show')) closeModal();
-        }
-      });
-
-      function updateTransform(smooth = false) {
-        modalImage.style.transition = smooth ? 'transform 0.2s ease-out' : 'none';
-        modalImage.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
-        zoomLevelText.innerText = Math.round(scale * 100) + '%';
-      }
-
-      function constrainBounds() {
-        if (scale === 1) { posX = 0; posY = 0; return; }
-
-        const imgW = modalImage.clientWidth * scale;
-        const imgH = modalImage.clientHeight * scale;
-        const vW = window.innerWidth;
-        const vH = window.innerHeight;
-
-        const maxX = imgW > vW ? (imgW - vW) / 2 : 0;
-        const maxY = imgH > vH ? (imgH - vH) / 2 : 0;
-
-        posX = Math.min(Math.max(posX, -maxX), maxX);
-        posY = Math.min(Math.max(posY, -maxY), maxY);
-      }
-
-      function handleDoubleTap(e) {
-        if (scale > 1 || posX !== 0 || posY !== 0) {
-          scale = 1; posX = 0; posY = 0;
-        } else {
-          scale = ZOOM_MAX;
-          const rect = modalImage.getBoundingClientRect();
-          const imgCenterX = rect.left + rect.width / 2;
-          const imgCenterY = rect.top + rect.height / 2;
-
-          posX = -(e.clientX - imgCenterX) * (ZOOM_MAX - 1);
-          posY = -(e.clientY - imgCenterY) * (ZOOM_MAX - 1);
-        }
-        constrainBounds();
-        updateTransform(true);
-      }
-
-      window.handleZoomIn = function () { scale = Math.min(scale + 0.2, 3); constrainBounds(); updateTransform(true); };
-      window.handleZoomOut = function () { scale = Math.max(scale - 0.2, 0.5); constrainBounds(); updateTransform(true); };
-
-      modalPanArea.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0 && e.pointerType === 'mouse') return;
-        if (e.target.closest('.modal-nav-arrow') || e.target.closest('.zoom-dock')) return;
-        e.preventDefault();
-        isDragging = true; hasMoved = false;
-        dragStartX = e.clientX; dragStartY = e.clientY;
-        startX = e.clientX - posX; startY = e.clientY - posY;
-      });
-
-      window.addEventListener('pointermove', (e) => {
-        if (!isDragging || !isModalOpen) return;
-        if (Math.abs(e.clientX - dragStartX) > 8 || Math.abs(e.clientY - dragStartY) > 8) hasMoved = true;
-
-        if (scale > 1) {
-          posX = e.clientX - startX;
-          posY = e.clientY - startY;
-          constrainBounds();
-          updateTransform(false);
-        }
-      });
-
-      window.addEventListener('pointerup', (e) => {
-        if (!isDragging || !isModalOpen) return;
-
-        if (scale === 1 && hasMoved) {
-          const diffX = e.clientX - dragStartX;
-          if (diffX > 50) slidePrev();
-          else if (diffX < -50) slideNext();
-        }
-
-        if (!hasMoved) {
-          const currentTime = new Date().getTime();
-          const tapLength = currentTime - lastTapTime;
-          if (tapLength > 0 && tapLength < 350) {
-            handleDoubleTap(e);
-            lastTapTime = 0;
+          const upcomingIdx = (targetIdx + 1) % totalSlides;
+          if (wraps[upcomingIdx]) enqueueWrap(wraps[upcomingIdx], true);
+          if (isSlideLoaded(productId, upcomingIdx)) {
+            tryAdvanceWhenReady(upcomingIdx, 2000);
           } else {
-            lastTapTime = currentTime;
+            waitingForSlideIdx = upcomingIdx;
+          }
+        }, delayMs);
+      }
+
+      function startPhoneAutoScrollIfReady(delayMs = 2000) {
+        if (window.innerWidth >= 640 || !inViewport || isTouching || isHighlighting) return;
+
+        if (wraps[0]) enqueueWrap(wraps[0], true);
+        if (!isSlideLoaded(productId, 0)) {
+          waitingForSlideIdx = 0;
+          return;
+        }
+
+        const nextIdx = (cardState[productId].imgIdx + 1) % totalSlides;
+        tryAdvanceWhenReady(nextIdx, delayMs);
+      }
+
+      function onSlideReady(readyIdx) {
+        if (window.innerWidth >= 640 || !inViewport || isTouching || isHighlighting) return;
+
+        if (readyIdx === 0 && waitingForSlideIdx === 0) {
+          waitingForSlideIdx = null;
+          if (isPro && localStorage.getItem('proHighlightSeen') !== 'true') {
+            runProHighlightThenStart();
+          } else {
+            startPhoneAutoScrollIfReady(2000);
+          }
+          return;
+        }
+
+        if (waitingForSlideIdx === readyIdx) {
+          tryAdvanceWhenReady(readyIdx, 2000);
+        }
+      }
+
+      if (!slideReadyListeners[productId]) slideReadyListeners[productId] = [];
+      slideReadyListeners[productId].push(onSlideReady);
+
+      function handleInteractionStart() {
+        isTouching = true;
+        clearTimers();
+      }
+
+      function handleInteractionEnd() {
+        if (!isTouching) return;
+        isTouching = false;
+        clearTimers();
+        if (window.innerWidth >= 640 || !inViewport || isHighlighting) return;
+        resumeTimer = setTimeout(() => {
+          resumeTimer = null;
+          if (window.innerWidth < 640 && inViewport && !isTouching && !isHighlighting) {
+            const nextIdx = (cardState[productId].imgIdx + 1) % totalSlides;
+            tryAdvanceWhenReady(nextIdx, 0);
+          }
+        }, 4000);
+      }
+
+      function pauseAndResumeLater() {
+        isTouching = false;
+        clearTimers();
+        if (window.innerWidth >= 640 || !inViewport || isHighlighting) return;
+        resumeTimer = setTimeout(() => {
+          resumeTimer = null;
+          if (window.innerWidth < 640 && inViewport && !isTouching && !isHighlighting) {
+            const nextIdx = (cardState[productId].imgIdx + 1) % totalSlides;
+            tryAdvanceWhenReady(nextIdx, 0);
+          }
+        }, 4000);
+      }
+
+      function runProHighlightThenStart() {
+        if (window.innerWidth >= 640) return;
+        if (!isPro || localStorage.getItem('proHighlightSeen') === 'true') {
+          startPhoneAutoScrollIfReady(2000);
+          return;
+        }
+        if (wraps[0]) enqueueWrap(wraps[0], true);
+        if (!isSlideLoaded(productId, 0)) {
+          waitingForSlideIdx = 0;
+          return;
+        }
+
+        isHighlighting = true;
+        clearTimers();
+
+        highlightTimer = setTimeout(() => {
+          if (!inViewport || isTouching) {
+            isHighlighting = false;
+            highlightTimer = null;
+            return;
+          }
+
+          localStorage.setItem('proHighlightSeen', 'true');
+          const firstImg = track.querySelector('.card-slide:first-child img');
+          const titleEl = document.getElementById(`proTitleText-${productId}`);
+
+          if (firstImg) firstImg.classList.add('pro-highlight-img');
+          if (titleEl) titleEl.classList.add('pro-highlight-title');
+
+          highlightTimer = setTimeout(() => {
+            if (firstImg) firstImg.classList.remove('pro-highlight-img');
+            if (titleEl) titleEl.classList.remove('pro-highlight-title');
+            isHighlighting = false;
+            highlightTimer = null;
+            if (inViewport && !isTouching) {
+              const nextIdx = (cardState[productId].imgIdx + 1) % totalSlides;
+              tryAdvanceWhenReady(nextIdx, 1500);
+            }
+          }, 1600);
+        }, 1700);
+      }
+
+      track._pauseAndResume = pauseAndResumeLater;
+
+      track.addEventListener('touchstart', handleInteractionStart, { passive: true });
+      track.addEventListener('touchend', handleInteractionEnd, { passive: true });
+      track.addEventListener('touchcancel', handleInteractionEnd, { passive: true });
+      track.addEventListener('pointerdown', handleInteractionStart, { passive: true });
+      window.addEventListener('pointerup', handleInteractionEnd, { passive: true });
+
+      let scrollRaf = null;
+      track.addEventListener('scroll', () => {
+        if (scrollRaf) return;
+        scrollRaf = requestAnimationFrame(() => {
+          scrollRaf = null;
+          const stepWidth = getSlideStepWidth(track);
+          if (stepWidth > 0) {
+            const idx = Math.round(track.scrollLeft / stepWidth);
+            const clamped = Math.max(0, Math.min(idx, totalSlides - 1));
+            if (cardState[productId].imgIdx !== clamped) {
+              cardState[productId].imgIdx = clamped;
+              updateThumbActiveUI(productId, clamped);
+              if (window.innerWidth < 640 && inViewport && !isTouching && !isHighlighting) {
+                const nextIdx = (clamped + 1) % totalSlides;
+                tryAdvanceWhenReady(nextIdx, 2000);
+              }
+            }
+          }
+        });
+      }, { passive: true });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.intersectionRatio >= 0.55) {
+            if (!inViewport) {
+              inViewport = true;
+              const pObj = products.find(item => item.id === productId);
+              if (pObj && pageLoadedReady) {
+                enqueueProductSegments([pObj], true);
+                drainImageQueue();
+              }
+              if (window.innerWidth < 640) {
+                scrollCardTo(productId, 0, false);
+                runProHighlightThenStart();
+              }
+            }
+          } else if (entry.intersectionRatio < 0.5) {
+            if (inViewport) {
+              inViewport = false;
+              isTouching = false;
+              waitingForSlideIdx = null;
+              if (!isHighlighting) {
+                clearTimers();
+              }
+            }
+          }
+        });
+      }, { threshold: [0, 0.5, 0.55, 0.85] });
+
+      observer.observe(card);
+
+      return {
+        destroy: () => {
+          clearTimers();
+          window.removeEventListener('pointerup', handleInteractionEnd);
+          observer.disconnect();
+          if (slideReadyListeners[productId]) {
+            slideReadyListeners[productId] = slideReadyListeners[productId].filter(fn => fn !== onSlideReady);
           }
         }
+      };
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === filter;
+        btn.className = isActive
+          ? 'filter-btn px-5 py-2 rounded-full text-sm sm:text-base font-semibold whitespace-nowrap transition-all bg-neutral-900 text-white border border-neutral-900 cursor-pointer'
+          : 'filter-btn px-5 py-2 rounded-full text-sm sm:text-base font-semibold whitespace-nowrap transition-all bg-white text-neutral-600 border border-neutral-200 hover:border-neutral-300 cursor-pointer';
+      });
+      renderGrid();
+    }
+
+    // Lightbox Viewer State
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalCounter = document.getElementById('modalCounter');
+    const zoomLevelText = document.getElementById('zoomLevelText');
+    const modalPrev = document.getElementById('modalPrev');
+    const modalNext = document.getElementById('modalNext');
+    const modalPanArea = document.getElementById('modalPanArea');
+
+    let currentModalImages = [];
+    let currentModalIndex = 0;
+    let modalPushedHistory = false;
+    let scale = 1, posX = 0, posY = 0, isDragging = false, hasMoved = false;
+    let startX = 0, startY = 0, dragStartX = 0, dragStartY = 0;
+    let initialPinchDist = null, initialPinchScale = 1, lastTapTime = 0;
+    let pinchMidX = 0, pinchMidY = 0;
+    const ZOOM_MAX = 3;
+    const DOUBLE_TAP_ZOOM = 2;
+
+    function openModal(productId, index) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      currentModalImages = product.pages;
+      currentModalIndex = index;
+      modalTitle.textContent = product.title;
+      loadModalImage();
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+
+      if (!modalPushedHistory) {
+        history.pushState({ affirzoneModal: true }, '');
+        modalPushedHistory = true;
+      }
+    }
+
+    function closeModal(fromPopstate = false) {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+
+      if (fromPopstate) {
+        modalPushedHistory = false;
+      } else if (modalPushedHistory) {
+        modalPushedHistory = false;
+        history.back();
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      if (modal.classList.contains('show')) {
+        closeModal(true);
+      }
+    });
+
+    function slidePrev() {
+      if (currentModalIndex > 0) {
+        currentModalIndex--;
+        loadModalImage();
+      }
+    }
+
+    function slideNext() {
+      if (currentModalIndex < currentModalImages.length - 1) {
+        currentModalIndex++;
+        loadModalImage();
+      }
+    }
+
+    function openReviewsModal() {
+      dismissReviewTooltip();
+      document.getElementById('reviewsModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReviewsModal() {
+      document.getElementById('reviewsModal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    // Floating Top Reviews Smart Tooltip (saves seen state in localStorage)
+    const reviewSnippets = [
+      {
+        showStars: false,
+        text: '"I thought the planner was very well thought out and very minimalist in keeping with the simplicity of life."'
+      },
+      {
+        showStars: false,
+        text: '"I like it very much. Very minimalist as I love and I will use it for my journal."'
+      },
+      {
+        showStars: true,
+        stars: '★★★★★',
+        text: 'Schuster left a 5-star rating on Gumroad'
+      },
+      {
+        showStars: false,
+        text: '"The journal is nice. The setup and navigation is simple, and I like the affirmations"'
+      },
+      {
+        isCta: true,
+        text: 'Tap here to see all customer reviews & ratings ↗'
+      }
+    ];
+
+    let reviewAnimationTimer = null;
+    let reviewStepIndex = 0;
+    let isReviewTooltipActive = false;
+
+    function startReviewTooltipSequence() {
+      if (localStorage.getItem('reviewTooltipDismissed') === 'true') return;
+
+      setTimeout(() => {
+        if (localStorage.getItem('reviewTooltipDismissed') === 'true') return;
+        const tip = document.getElementById('reviewSmartTooltip');
+        if (!tip) return;
+        isReviewTooltipActive = true;
+        tip.classList.remove('hidden');
+        setTimeout(() => tip.classList.remove('opacity-0'), 20);
+        runReviewSlideStep();
+      }, 7000);
+    }
+
+    function updateReviewDots(activeIndex) {
+      document.querySelectorAll('.review-dots-container .review-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === activeIndex);
+      });
+    }
+
+    function runReviewSlideStep() {
+      if (!isReviewTooltipActive) return;
+      const tip = document.getElementById('reviewSmartTooltip');
+      const box = document.getElementById('reviewSlideBox');
+      if (!tip || !box) return;
+
+      if (reviewStepIndex >= reviewSnippets.length) {
+        tip.classList.add('opacity-0');
+        setTimeout(() => {
+          tip.classList.add('hidden');
+          isReviewTooltipActive = false;
+          localStorage.setItem('reviewTooltipDismissed', 'true');
+        }, 450);
+        return;
+      }
+
+      const currentIdx = reviewStepIndex;
+      const current = reviewSnippets[currentIdx];
+
+      box.style.opacity = '0';
+      box.style.transform = 'translateY(4px)';
+
+      setTimeout(() => {
+        if (!isReviewTooltipActive) return;
+        if (current.isCta) {
+          box.innerHTML = `<div class="review-cta-final">${current.text}</div>`;
+        } else if (current.showStars) {
+          box.innerHTML = `<div class="review-stars-row">${current.stars}</div><div class="review-quote-text">${current.text}</div>`;
+        } else {
+          box.innerHTML = `<div class="review-quote-text">${current.text}</div>`;
+        }
+        box.style.opacity = '1';
+        box.style.transform = 'translateY(0)';
+        updateReviewDots(currentIdx);
+
+        reviewStepIndex++;
+        const duration = current.isCta ? 3200 : 2500;
+        reviewAnimationTimer = setTimeout(runReviewSlideStep, duration);
+      }, 250);
+    }
+
+    function dismissReviewTooltip(e) {
+      if (e) e.stopPropagation();
+      isReviewTooltipActive = false;
+      clearTimeout(reviewAnimationTimer);
+      const tip = document.getElementById('reviewSmartTooltip');
+      if (tip) {
+        tip.classList.add('opacity-0');
+        setTimeout(() => tip.classList.add('hidden'), 400);
+      }
+      localStorage.setItem('reviewTooltipDismissed', 'true');
+    }
+
+    function updateTransform(smooth = false) {
+      modalImage.style.transition = smooth ? 'transform 0.2s ease-out' : 'none';
+      modalImage.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
+      zoomLevelText.textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function constrainBounds() {
+      if (scale <= 1) { posX = 0; posY = 0; return; }
+      const imgW = modalImage.clientWidth * scale;
+      const imgH = modalImage.clientHeight * scale;
+      const vW = window.innerWidth;
+      const vH = window.innerHeight;
+      const maxX = imgW > vW ? (imgW - vW) / 2 + 24 : 0;
+      const maxY = imgH > vH ? (imgH - vH) / 2 + 24 : 0;
+      posX = Math.min(Math.max(posX, -maxX), maxX);
+      posY = Math.min(Math.max(posY, -maxY), maxY);
+    }
+
+    function zoomAtPoint(clientX, clientY, targetScale, smooth = false) {
+      const nextScale = Math.min(Math.max(targetScale, 1), ZOOM_MAX);
+      if (nextScale === 1) {
+        scale = 1; posX = 0; posY = 0;
+      } else {
+        const rect = modalImage.getBoundingClientRect();
+        const imgCenterX = rect.left + rect.width / 2;
+        const imgCenterY = rect.top + rect.height / 2;
+        const factor = nextScale / scale;
+        posX = posX - (clientX - imgCenterX) * (factor - 1);
+        posY = posY - (clientY - imgCenterY) * (factor - 1);
+        scale = nextScale;
+      }
+      constrainBounds();
+      updateTransform(smooth);
+    }
+
+    function loadModalImage() {
+      modalImage.src = imgUrl(currentModalImages[currentModalIndex]);
+      modalCounter.textContent = `${currentModalIndex + 1} / ${currentModalImages.length}`;
+      modalPrev.disabled = currentModalIndex === 0;
+      modalNext.disabled = currentModalIndex === currentModalImages.length - 1;
+      scale = 1; posX = 0; posY = 0;
+      updateTransform(false);
+    }
+    function handleZoomIn() {
+      zoomAtPoint(window.innerWidth / 2, window.innerHeight / 2, scale + 0.3, true);
+    }
+    function handleZoomOut() {
+      zoomAtPoint(window.innerWidth / 2, window.innerHeight / 2, scale - 0.3, true);
+    }
+
+    // Pointer pan + swipe + double-tap to zoom at tap point
+    modalPanArea.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      isDragging = true;
+      hasMoved = false;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      startX = e.clientX - posX;
+      startY = e.clientY - posY;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging || !modal.classList.contains('show')) return;
+      if (Math.abs(e.clientX - dragStartX) > 6 || Math.abs(e.clientY - dragStartY) > 6) {
+        hasMoved = true;
+      }
+      if (scale > 1) {
+        posX = e.clientX - startX;
+        posY = e.clientY - startY;
+        constrainBounds();
+        updateTransform(false);
+      }
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!isDragging || !modal.classList.contains('show')) return;
+      isDragging = false;
+
+      if (scale === 1 && hasMoved) {
+        const diffX = e.clientX - dragStartX;
+        if (diffX > 50) slidePrev();
+        else if (diffX < -50) slideNext();
+        return;
+      }
+
+      if (!hasMoved) {
+        const now = Date.now();
+        if (now - lastTapTime < 320) {
+          if (scale > 1) zoomAtPoint(e.clientX, e.clientY, 1, true);
+          else zoomAtPoint(e.clientX, e.clientY, DOUBLE_TAP_ZOOM, true);
+          lastTapTime = 0;
+        } else {
+          lastTapTime = now;
+        }
+      }
+    });
+
+    // Two-finger pinch-to-zoom centered on the midpoint between fingers
+    modalPanArea.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
         isDragging = false;
-      });
+        const t1 = e.touches[0], t2 = e.touches[1];
+        initialPinchDist = Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
+        initialPinchScale = scale;
+        pinchMidX = (t1.clientX + t2.clientX) / 2;
+        pinchMidY = (t1.clientY + t2.clientY) / 2;
+      }
+    }, { passive: false });
 
-      modalPanArea.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 2) {
-          initialDistance = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-          initialScale = scale;
+    modalPanArea.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && initialPinchDist) {
+        e.preventDefault();
+        const t1 = e.touches[0], t2 = e.touches[1];
+        const currentDist = Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
+        const midX = (t1.clientX + t2.clientX) / 2;
+        const midY = (t1.clientY + t2.clientY) / 2;
+        const targetScale = initialPinchScale * (currentDist / initialPinchDist);
+        zoomAtPoint(midX, midY, targetScale, false);
+        pinchMidX = midX;
+        pinchMidY = midY;
+      }
+    }, { passive: false });
+
+    modalPanArea.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) {
+        initialPinchDist = null;
+        if (scale < 1.05) {
+          scale = 1; posX = 0; posY = 0;
+          updateTransform(true);
         }
-      }, { passive: false });
+      }
+    });
 
-      modalPanArea.addEventListener('touchmove', (e) => {
-        if (e.touches.length === 2 && initialDistance) {
-          e.preventDefault();
-          const currentDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-          scale = Math.min(Math.max(initialScale * (currentDist / initialDistance), 0.5), 3);
-          constrainBounds();
-          updateTransform(false);
+    // Initial Render: first 4 product segments only (NO image requests yet)
+    renderGrid();
+    startReviewTooltipSequence();
+
+    // Start sequential image queue ONLY after initial page load completes
+    if (document.readyState === 'complete') {
+      setTimeout(startDeferredImageLoading, 0);
+    } else {
+      window.addEventListener('load', () => {
+        setTimeout(startDeferredImageLoading, 0);
+      }, { once: true });
+    }
+
+    // 1st-Visit-Only Recent Buyer Toast Sequence
+    const recentBuyers = [
+      { name: 'Priya', product: 'Monthly Budget Planner (Pro)' },
+      { name: 'Hannah', product: '30 Cursive Affirmations Journal' },
+      { name: 'Sophia', product: '60 Normal Affirmations Journal' },
+      { name: 'Chloe', product: 'Monthly Budget Planner (Free)' },
+      { name: 'Nadia', product: '90 Cursive Affirmations Journal' },
+      { name: 'Rachel', product: '30 Normal Affirmations Journal' },
+      { name: 'Maya', product: '60 Cursive Affirmations Journal' },
+      { name: 'Tessa', product: '90 Normal Affirmations Journal' }
+    ];
+
+    let buyerToastDismissed = false;
+    let buyerToastTimer = null;
+
+    function dismissBuyerToast() {
+      buyerToastDismissed = true;
+      if (buyerToastTimer) clearTimeout(buyerToastTimer);
+      const toast = document.getElementById('buyerToast');
+      if (toast) toast.classList.remove('is-visible');
+      localStorage.setItem('buyerPopupSeen', 'true');
+    }
+
+    function startBuyerToastSequence() {
+      if (localStorage.getItem('buyerPopupSeen') === 'true') return;
+      const toast = document.getElementById('buyerToast');
+      const textEl = document.getElementById('buyerToastText');
+      if (!toast || !textEl || recentBuyers.length < 3) return;
+
+      const pool = [...recentBuyers];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const picks = pool.slice(0, 3);
+
+      const startDelays = [6000, 3500, 4500];
+      const stayDuration = 2800;
+
+      let step = 0;
+      function showNext() {
+        if (buyerToastDismissed || step >= picks.length) {
+          localStorage.setItem('buyerPopupSeen', 'true');
+          return;
         }
-      }, { passive: false });
-      modalPanArea.addEventListener('touchend', () => { initialDistance = null; });
+        const entry = picks[step];
+        textEl.textContent = `${entry.name} downloaded from Affirzone`;
+        toast.classList.add('is-visible');
 
-      const stickyNav = document.getElementById('stickyNav');
-      const mainHeader = document.getElementById('mainHeader');
-      window.addEventListener('scroll', () => {
-        const headerRect = mainHeader.getBoundingClientRect();
-        const shouldBeVisible = headerRect.bottom < -50;
-        const wasVisible = stickyNav.classList.contains('visible');
+        buyerToastTimer = setTimeout(() => {
+          toast.classList.remove('is-visible');
+          step++;
+          if (step >= picks.length) {
+            localStorage.setItem('buyerPopupSeen', 'true');
+          } else {
+            buyerToastTimer = setTimeout(showNext, startDelays[step]);
+          }
+        }, stayDuration);
+      }
 
-        stickyNav.classList.toggle('visible', shouldBeVisible);
+      buyerToastTimer = setTimeout(showNext, startDelays[0]);
+    }
 
-        if (shouldBeVisible !== wasVisible) {
-          syncActiveReviewTooltip();
-        }
-      });
-
-      // Kick off first 4 products (honoring any URL parameter), scroll peek & reviews tooltip
-      loadNextBatch();
-      initFirstTimeScrollPeek();
-      startReviewTooltipSequence();
-    </script>
-  </body>
+    startBuyerToastSequence();
+  </script>
+</body>
 </html>
