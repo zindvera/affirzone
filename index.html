@@ -58,6 +58,7 @@
     /* Smooth swipeable product image track */
     .card-track {
       display: flex;
+      align-items: stretch;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
@@ -72,6 +73,8 @@
       width: 100%;
       scroll-snap-align: center;
       scroll-snap-stop: always;
+      display: flex;
+      align-items: stretch;
     }
 
     /* Tablet: ~2.35 images visible side-by-side so the next peeks at the edge */
@@ -108,13 +111,33 @@
       }
     }
 
-    /* Deferred image loader box (light grey round spinner + "loading image") */
-    .img-placeholder-box {
+    /* Default container matches its product's natural aspect ratio */
+    .lazy-img-wrap {
+      position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
       border-radius: 0.5rem;
+      overflow: hidden;
       background-color: #f3f4f6;
       border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Measured aspect ratios from reference assets */
+    .card-track[data-kind="tracker"] .lazy-img-wrap {
+      aspect-ratio: 3 / 2; /* matches horizontal planner mockups */
+    }
+
+    .card-track[data-kind="journal"] .lazy-img-wrap {
+      aspect-ratio: 3 / 4; /* matches portrait journal mockups */
+    }
+
+    /* Loader sits INSIDE the reserved space instead of stacking below the image */
+    .img-placeholder-box {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #f3f4f6;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -122,7 +145,20 @@
       gap: 0.6rem;
       color: #6b7280;
       user-select: none;
+      z-index: 2;
+      transition: opacity 0.2s ease;
     }
+
+    .lazy-img-wrap > img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background-color: #ffffff;
+    }
+
     @keyframes spinRoundLoader {
       to { transform: rotate(360deg); }
     }
@@ -843,7 +879,7 @@
       const img = document.createElement('img');
       img.alt = alt;
       img.decoding = 'async';
-      img.className = 'w-full h-auto block select-none rounded-lg bg-white shadow-md ring-1 ring-black/10 opacity-0 transition-opacity duration-200';
+      img.className = 'w-full h-full object-cover block select-none opacity-0 transition-opacity duration-200';
 
       let finished = false;
       const finish = (isError = false) => {
@@ -855,14 +891,27 @@
           img.src = 'https://placehold.co/600x450/f3f4f6/6b7280?text=Preview';
         }
         wrapEl.dataset.ready = '1';
-        img.classList.remove('opacity-0');
         const loader = wrapEl.querySelector('.img-placeholder-box');
-        if (loader) loader.remove();
+        requestAnimationFrame(() => {
+          img.classList.remove('opacity-0');
+          if (loader) {
+            loader.style.opacity = '0';
+            setTimeout(() => loader.remove(), 220);
+          }
+        });
         notifySlideReady(productId, slideIdx);
         if (onDone) onDone();
       };
 
-      img.onload = () => finish(false);
+      const revealDecoded = (isError = false) => {
+        if (isError || !img.decode) {
+          finish(isError);
+          return;
+        }
+        img.decode().then(() => finish(false)).catch(() => finish(false));
+      };
+
+      img.onload = () => revealDecoded(false);
       img.onerror = () => finish(true);
 
       wrapEl.appendChild(img);
@@ -901,7 +950,6 @@
         img.src = img.dataset.src;
       });
 
-      // Enqueue all images of the currently rendered segments one by one (irrespective of viewport)
       const filtered = getFilteredProducts();
       enqueueProductSegments(filtered.slice(0, renderedCount), false);
       drainImageQueue();
